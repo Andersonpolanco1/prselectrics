@@ -1,0 +1,40 @@
+---
+// BORRADOR general: debe revisarlo un abogado antes de publicar (ver README).
+import Texto from '../layouts/Texto.astro';
+import { NEGOCIO, enlaceWhatsApp } from '../datos/negocio';
+---
+<Texto titulo="Política de privacidad | PRS Electrics" descripcion="Qué datos usamos cuando pides una cotización, para qué y con qué servicios de terceros." h1="Política de privacidad" actualizado="30 de noviembre de 2026">
+  <p>Esta política explica qué información usamos cuando visitas este sitio o pides una cotización a {NEGOCIO.nombreLegal} («PRS Electrics»).</p>
+
+  <h2>Qué datos usamos</h2>
+  <p>Solo los que tú escribes en el formulario de cotización:</p>
+  <ul>
+    <li>Tipo de servicio y servicios que necesitas, tipo de inmueble, día y franja preferidos.</li>
+    <li>Ciudad y sector, y un punto de referencia si lo escribes.</li>
+    <li>Tu nombre y tu teléfono.</li>
+    <li>Un detalle del problema, si lo agregas.</li>
+    <li>Tu ubicación en el mapa, <strong>solo si decides elegirla</strong>.</li>
+  </ul>
+
+  <h2>Cómo se envían y para qué se usan</h2>
+  <p>El formulario <strong>no guarda tus datos en un servidor del sitio</strong>. Al pulsar «Enviar por WhatsApp», tu navegador arma un mensaje y abre WhatsApp: el mensaje solo llega a nosotros si tú lo envías allí. Usamos esos datos únicamente para responderte, cotizar y coordinar el servicio.</p>
+
+  <h2>Tu ubicación</h2>
+  <p>Si eliges una ubicación en el mapa, se agrega al mensaje como enlaces de mapas y coordenadas, para que el técnico pueda llegar. Si usas «Usar mi ubicación actual», tu navegador te pedirá permiso y puedes negarlo. El sitio no almacena tu ubicación.</p>
+
+  <h2>Servicios de terceros</h2>
+  <ul>
+    <li><strong>WhatsApp (Meta):</strong> al enviar el mensaje, aplican sus propias condiciones de privacidad.</li>
+    <li><strong>OpenStreetMap:</strong> al abrir el mapa o buscar un lugar, tu navegador se conecta a sus servidores para mostrar el mapa y los resultados.</li>
+    <li><strong>Instagram:</strong> algunos enlaces y videos llevan a nuestra cuenta; al abrirlos aplican las condiciones de Instagram.</li>
+  </ul>
+
+  <h2>Cookies y almacenamiento</h2>
+  <p>Este sitio no usa cookies de seguimiento ni herramientas de analítica. Solo recuerda, durante tu visita, que cerraste el mensaje de ayuda del botón de WhatsApp.</p>
+
+  <h2>Tus derechos y contacto</h2>
+  <p>Puedes pedirnos que eliminemos los datos que nos hayas enviado por WhatsApp o que corrijamos lo que esté mal. Escríbenos por <a href={enlaceWhatsApp('Hola, quiero consultar sobre mis datos personales.')}>WhatsApp</a>.</p>
+
+  <h2>Cambios</h2>
+  <p>Si esta política cambia, publicaremos la nueva versión en esta página con su fecha.</p>
+</Texto>

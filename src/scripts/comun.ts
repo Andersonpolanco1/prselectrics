@@ -39,7 +39,7 @@ if (gancho) {
 // Encabezado: sombra al bajar.
 const enc = document.getElementById('encabezado');
 if (enc) {
-  const sombra = () => enc.classList.toggle('shadow-md', scrollY > 8);
+  const sombra = () => { enc.dataset.scrolled = String(scrollY > 24); };
   sombra();
   addEventListener('scroll', sombra, { passive: true });
 }
@@ -52,8 +52,7 @@ if (secciones.length) {
     if (!x.isIntersecting) return;
     enlaces.forEach((a) => {
       const on = a.hash === '#' + x.target.id;
-      a.classList.toggle('text-azul', on);
-      a.classList.toggle('underline', on);
+      a.dataset.activo = String(on);
     });
   }), { rootMargin: '-45% 0px -50% 0px' });
   secciones.forEach((s) => activo.observe(s));

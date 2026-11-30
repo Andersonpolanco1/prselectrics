@@ -1,0 +1,3 @@
+# Vista previa del sitio: no indexar. Al publicar de verdad, borrar esta regla y quitar PROVISIONAL en src/datos/resultados.ts.
+User-agent: *
+Disallow: /

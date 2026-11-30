@@ -114,3 +114,17 @@ export const MAPA_SERVICIOS: Record<string, string[]> = {
   'Compra de un equipo': [],
   'No estoy seguro / otro': ['Necesito que me orienten'],
 };
+
+// Resumen de cada categoría en la portada (las opciones exactas están en el formulario de cotización) y su guía de La escuelita.
+export const DESTACADOS: Record<string, string[]> = {
+  climatizacion: ['Instalación, traslado y desinstalación de aires', 'Mantenimiento básico, profundo y de compresor', 'Diagnóstico y reparación', 'Carga de gas, vacío y detección de fugas'],
+  electricidad: ['Fallas, tableros y breakers', 'Cableado, iluminación y tomacorrientes', 'Inversores y sistemas de respaldo', 'Reparación de equipos electrónicos'],
+  'agua-gas': ['Plomería, filtraciones y bombas presurizadoras', 'Calentadores de agua eléctricos y a gas', 'Filtros de agua y ósmosis', 'Revisión por olor o fuga de gas'],
+  seguridad: ['Instalación de controles de acceso', 'Configuración y ajuste'],
+};
+export const CORTO: Record<string, string> = { climatizacion: 'climatización', electricidad: 'electricidad', 'agua-gas': 'agua y gas', seguridad: 'seguridad' };
+export const GUIAS: Record<string, { texto: string; enlace: string }> = {
+  climatizacion: { texto: 'Qué le pasa a tu aire', enlace: '/escuelita/#aires' },
+  electricidad: { texto: 'Señales de que necesitas ayuda', enlace: '/escuelita/#electricidad' },
+  'agua-gas': { texto: 'Señales y qué hacer', enlace: '/escuelita/#agua-gas' },
+};

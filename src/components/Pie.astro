@@ -2,6 +2,7 @@
 // Pie de página, botón flotante de WhatsApp (escritorio) y barra inferior (móvil). Compartidos por todas las páginas.
 import Icono from './Icono.astro';
 import IconoKarateka from './IconoKarateka.astro';
+import Logo from './Logo.astro';
 import { NEGOCIO, enlaceWhatsApp, telefonoLlamada, telefonoVisible } from '../datos/negocio';
 import { CATEGORIAS } from '../datos/servicios';
 import { REDES } from '../datos/redes';
@@ -15,6 +16,8 @@ const ICONO_WA = ['M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21
 const GANCHOS = {
   inicio: { titulo: '¿Necesitas un técnico?', texto: 'Cotiza por WhatsApp', mensaje: 'Hola, vi la web y quiero cotizar.' },
   precios: { titulo: '¿Dudas con los precios?', texto: 'Pregúntanos por WhatsApp', mensaje: 'Hola, vi los precios en la web y tengo una duda.' },
+  equipos: { titulo: '¿Buscas un equipo?', texto: 'Pregunta precio y disponibilidad', mensaje: 'Hola, vi los equipos en la web y quiero precio y disponibilidad.' },
+  herramientas: { titulo: '¿Ya sabes qué aire necesitas?', texto: 'Cotízalo por WhatsApp', mensaje: 'Hola, usé la calculadora de la web y quiero cotizar.' },
   escuelita: { titulo: '¿Tu equipo está fallando?', texto: 'Cuéntanos y te orientamos', mensaje: 'Hola, vi la escuelita y quiero que revisen mi equipo.' },
 };
 const { gancho = 'inicio' } = Astro.props as { gancho?: keyof typeof GANCHOS };
@@ -24,33 +27,38 @@ const waGancho = enlaceWhatsApp(g.mensaje);
 <footer class="bg-azul-noche pb-20 text-white/75 md:pb-0">
   <div class="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-3">
     <div>
-      <img src="/logo-recortado.png" alt="PRS Electrics" class="h-14 w-auto rounded-lg bg-white p-1.5" width="912" height="725" />
+      <Logo fondo="oscuro" class="h-16 w-auto" />
       <p class="mt-4 text-sm">{NEGOCIO.nombreLegal}</p>
       <p class="mt-1 flex items-center gap-1.5 text-sm font-bold text-amarillo"><IconoKarateka class="size-4" /> Cinta negra en climatización</p>
       <div class="mt-4 flex gap-2.5">
         {REDES.map((r) => <a href={r.enlace} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-amarillo hover:text-azul-noche"><Icono paths={r.icono} class="size-5" /></a>)}
       </div>
-      <p class="mt-2 text-sm"><a class="hover:text-amarillo" href={NEGOCIO.instagram} target="_blank" rel="noopener">{NEGOCIO.instagramUsuario}</a></p>
+      <p class="mt-2 text-sm"><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href={NEGOCIO.instagram} target="_blank" rel="noopener">{NEGOCIO.instagramUsuario}</a></p>
     </div>
     <div class="text-sm">
       <p class="font-bold text-white">Contacto</p>
-      <ul class="mt-3 space-y-1.5">
-        <li><a class="hover:text-amarillo" href={waGeneral}>WhatsApp</a></li>
-        <li><a class="hover:text-amarillo" href={tel}>Llamar al {telefonoVisible()}</a></li>
-        {NEGOCIO.correo && <li><a class="hover:text-amarillo" href={`mailto:${NEGOCIO.correo}`}>{NEGOCIO.correo}</a></li>}
+      <ul class="mt-2 space-y-0 md:mt-3 md:space-y-1.5">
+        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href={waGeneral}>WhatsApp</a></li>
+        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href={tel}>Llamar al {telefonoVisible()}</a></li>
+        {NEGOCIO.correo && <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href={`mailto:${NEGOCIO.correo}`}>{NEGOCIO.correo}</a></li>}
         {NEGOCIO.zona && <li>{NEGOCIO.zona}</li>}
       </ul>
     </div>
     <div class="text-sm">
-      <p class="font-bold text-white">Servicios</p>
-      <ul class="mt-3 space-y-1.5">
-        {CATEGORIAS.map((c) => <li><a class="hover:text-amarillo" href={`/#cat-${c.id}`}>{c.titulo}</a></li>)}
-        <li><a class="font-bold text-amarillo hover:underline" href="/precios/">Ver precios</a></li>
-        <li><a class="font-bold text-amarillo hover:underline" href="/escuelita/">La escuelita</a></li>
+      <p class="font-bold text-white">Explora</p>
+      <ul class="mt-2 space-y-0 md:mt-3 md:space-y-1.5">
+        {CATEGORIAS.map((c) => <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href={`/#cat-${c.id}`}>{c.titulo}</a></li>)}
+        <li class="pt-2"><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/precios/">Precios</a></li>
+        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/equipos/">Equipos en venta</a></li>
+        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/herramientas/">Calculadoras</a></li>
+        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/escuelita/">La escuelita</a></li>
       </ul>
     </div>
   </div>
-  <p class="border-t border-white/10 py-5 text-center text-xs">© {new Date().getFullYear()} {NEGOCIO.nombre}. Todos los derechos reservados.</p>
+  <div class="border-t border-white/10 py-5 text-center text-xs">
+    <p>© {new Date().getFullYear()} {NEGOCIO.nombre}. Todos los derechos reservados.</p>
+    <p class="mt-1 flex flex-wrap justify-center gap-x-5"><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/privacidad/">Política de privacidad</a><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/terminos/">Términos de uso</a></p>
+  </div>
 </footer>
 
 <a href={waGancho} aria-label="Escribir por WhatsApp" class="fixed bottom-5 right-5 z-40 hidden size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-xl transition hover:scale-105 md:grid">
@@ -65,7 +73,7 @@ const waGancho = enlaceWhatsApp(g.mensaje);
       <p class="font-heading text-base font-extrabold leading-tight text-azul-oscuro">{g.titulo}</p>
       <p class="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-[#128c4a]"><span class="size-2 rounded-full bg-[#25d366]"></span>{g.texto}</p>
     </a>
-    <button type="button" id="gancho-cerrar" aria-label="Cerrar el mensaje" class="absolute right-1.5 top-1.5 grid size-8 place-items-center rounded-full text-tinta/50 transition hover:bg-hielo hover:text-azul-oscuro active:scale-90">
+    <button type="button" id="gancho-cerrar" aria-label="Cerrar el mensaje" class="absolute right-0 top-0 grid size-11 place-items-center rounded-full text-tinta/50 transition hover:bg-hielo hover:text-azul-oscuro active:scale-90">
       <Icono paths={['M6 6l12 12', 'M18 6 6 18']} class="size-4" />
     </button>
     <span class="absolute -bottom-1.5 right-6 size-3 rotate-45 bg-white ring-1 ring-azul/10 md:-rotate-45 [clip-path:polygon(100%_0,100%_100%,0_100%)] md:-right-1.5 md:bottom-auto md:top-1/2 md:-translate-y-1/2" aria-hidden="true"></span>

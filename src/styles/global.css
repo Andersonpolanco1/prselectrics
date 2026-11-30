@@ -14,7 +14,9 @@
   --font-sans: 'Inter Variable', system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+@media (min-width: 768px) { html { font-size: 106.25%; } } /* escritorio: texto base de 17 px */
+body { line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body { font-family: var(--font-sans); color: var(--color-tinta); background: #fff; }
 input, select, textarea { font-size: 1rem; min-height: 3rem; } /* 16 px: iOS no hace zoom al enfocar */
 textarea { min-height: 6rem; }
@@ -122,3 +124,7 @@ input[data-valido="true"]:not(:focus) { border-color: rgb(16 185 129 / .65); }
   .paneles > [data-resultado], .paneles > [data-resultado][data-activo="true"] { transition: none; transform: none; }
   .paneles > [data-resultado][data-activo="true"] li, .chip-sintoma.pop { animation: none; }
 }
+
+/* Las bandas oscuras de arriba dejan sitio al encabezado fijo (4.5 rem) */
+.bajo-enc { padding-top: calc(4.5rem + 2.25rem); }
+@media (min-width: 768px) { .bajo-enc { padding-top: calc(4.5rem + 3.5rem); } }
