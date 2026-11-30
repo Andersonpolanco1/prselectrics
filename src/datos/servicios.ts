@@ -128,3 +128,75 @@ export const GUIAS: Record<string, { texto: string; enlace: string }> = {
   electricidad: { texto: 'Señales de que necesitas ayuda', enlace: '/escuelita/#electricidad' },
   'agua-gas': { texto: 'Señales y qué hacer', enlace: '/escuelita/#agua-gas' },
 };
+
+// «Ten esto a mano»: lo que el cliente debería tener listo según la categoría que elige en el formulario (y el ejemplo del campo «cuéntanos el problema»).
+// Solo se afirman reglas de cobro que el negocio ya publicó (piso, distancia a la corriente y desagüe, de aires); lo demás es orientación práctica.
+export type Previa = { titulo: string; ejemplo: string; items: [string, string][] };
+export const PREVIA: Record<string, Previa> = {
+  climatizacion: {
+    titulo: 'Para tu aire acondicionado',
+    ejemplo: 'Ej.: Mi mini split de 12,000 BTU en la sala no enfría y gotea. Es en un segundo piso.',
+    items: [
+      ['Marca y modelo del equipo', 'Están en la etiqueta de la unidad interior.'],
+      ['Capacidad en BTU', 'Si no la sabes, la calculadora de la sección Herramientas te da una idea.'],
+      ['En qué piso está', 'Primero, segundo, tercero o último: el precio cambia según el piso.'],
+      ['Dónde está la corriente', 'Si queda a más de un metro del aire, la electricidad se cobra aparte.'],
+      ['Si hay un desagüe cercano', 'Si hay que hacer un desagüe nuevo, también se cobra aparte.'],
+      ['Una foto del equipo y del lugar', 'Envíala por WhatsApp: cotizamos más rápido y sin sorpresas.'],
+    ],
+  },
+  electricidad: {
+    titulo: 'Para tu instalación eléctrica',
+    ejemplo: 'Ej.: En la cocina salta el breaker cada vez que uso el microondas y la nevera a la vez.',
+    items: [
+      ['Qué pasa y desde cuándo', 'Si salta el breaker, se va la luz en una zona o algo huele a quemado.'],
+      ['Una foto del tablero', 'Con la tapa abierta, para ver los breakers y su estado.'],
+      ['Qué equipos usas en esa línea', 'Aire, nevera, bomba o inversor: así vemos si aguanta la carga.'],
+      ['Marca y modelo del inversor o las baterías', 'Si tu caso es de respaldo de energía: están en la etiqueta del equipo.'],
+      ['Si hay chispas u olor a quemado', 'Apaga el breaker general y escríbenos como urgencia, sin esperar la cita.'],
+    ],
+  },
+  'agua-gas': {
+    titulo: 'Para agua y gas',
+    ejemplo: 'Ej.: El calentador eléctrico no calienta y gotea por debajo.',
+    items: [
+      ['Qué pasa y dónde', 'Fuga, poca presión, agua fría… y en qué parte de la casa.'],
+      ['Tipo de calentador', 'Eléctrico, de paso, de tanque o a gas; con marca y modelo si los ves.'],
+      ['Una foto o un video corto', 'De la fuga, la tubería o el equipo: cotizamos más rápido.'],
+      ['Si hay una fuga de agua', 'Cierra la llave de paso mientras llegamos.'],
+      ['Si hueles a gas', 'No enciendas nada, ventila, cierra la llave del gas y escríbenos como urgencia desde afuera.'],
+    ],
+  },
+  seguridad: {
+    titulo: 'Para tu control de acceso',
+    ejemplo: 'Ej.: Portón corredizo de un edificio con 12 apartamentos; queremos abrir con tarjeta.',
+    items: [
+      ['Qué quieres controlar', 'Una puerta, un portón, un garaje o la entrada de un edificio.'],
+      ['Cuántas personas lo usan', 'Para saber cuántas tarjetas, huellas o códigos hacen falta.'],
+      ['Tipo de puerta o portón', 'Material, tamaño y si abre con motor o con cerradura eléctrica.'],
+      ['Marca y modelo del control actual', 'Si ya tienes uno y quieres repararlo o cambiarlo.'],
+      ['Una foto de la entrada', 'Y de dónde llega la corriente más cercana.'],
+    ],
+  },
+  equipos: {
+    titulo: 'Para comprar un equipo',
+    ejemplo: 'Ej.: Quiero un aire inverter de 12,000 BTU para un cuarto de 15 m², con instalación.',
+    items: [
+      ['Qué equipo buscas', 'Aire, calentador, inversor o accesorio, y la capacidad que necesitas.'],
+      ['Para qué espacio es', 'Los metros cuadrados ayudan a elegir; la calculadora de Herramientas te orienta.'],
+      ['Si quieres que lo instalemos', 'Indícalo y te cotizamos el equipo y la instalación juntos.'],
+      ['Dónde va a quedar', 'Piso y distancia a la corriente: influyen en la instalación.'],
+      ['Una foto del lugar', 'Para ver si hay que preparar algo antes.'],
+    ],
+  },
+  otro: {
+    titulo: 'Para orientarte mejor',
+    ejemplo: 'Cuéntanos con tus palabras qué está pasando; nosotros te decimos qué servicio necesitas.',
+    items: [
+      ['Qué ocurre, con tus palabras', 'No hace falta saber el término técnico.'],
+      ['Desde cuándo pasa', 'Y si empeora o va y viene.'],
+      ['Qué equipo o instalación es', 'Aire, calentador, luz, agua, portón… lo que sea.'],
+      ['Una foto o un video corto', 'Una imagen explica más que mil palabras.'],
+    ],
+  },
+};
