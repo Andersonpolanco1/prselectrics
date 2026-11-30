@@ -1,0 +1,99 @@
+---
+// Reseña de un cliente real: solo se abre con el enlace único que el negocio envía al terminar el servicio.
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import { enlaceWhatsApp } from '../datos/negocio';
+import { ENLACE_GOOGLE } from '../datos/resenas';
+---
+<Base noindex={true} titulo="Tu opinión | PRS Electrics" descripcion="Cuéntanos cómo te fue con tu servicio.">
+  <Encabezado />
+  <main id="contenido">
+    <section class="relative overflow-hidden bg-azul-noche text-white">
+      <div class="rejilla absolute inset-0" aria-hidden="true"></div>
+      <div class="bajo-enc relative mx-auto max-w-3xl px-5 pb-14 md:pb-20">
+        <p class="text-sm font-extrabold uppercase tracking-[.2em] text-amarillo">Tu opinión</p>
+        <h1 class="mt-3 font-heading text-4xl font-extrabold leading-[1.05] sm:text-6xl">Cuéntanos <span class="text-amarillo">cómo te fue.</span></h1>
+        <p class="mt-4 max-w-xl text-lg text-white/75">La escribes tú, con tus palabras. Nosotros solo decidimos si se publica; no podemos cambiar lo que dices.</p>
+      </div>
+    </section>
+    <section class="bg-hielo py-12 md:py-16">
+      <div class="mx-auto max-w-2xl px-5">
+        <p id="estado" class="hidden rounded-2xl bg-white p-6 text-tinta/80 ring-1 ring-azul/10"></p>
+        <form id="f-res" class="hidden space-y-6 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-azul/10 sm:p-9" novalidate>
+          <p id="quien" class="text-tinta/70"></p>
+          <fieldset>
+            <legend class="mb-2 font-bold">¿Qué tal fue el servicio?</legend>
+            <div id="estrellas" class="flex gap-1" role="radiogroup" aria-label="Puntuación de 1 a 5 estrellas">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button type="button" role="radio" aria-checked="false" aria-label={`${n} ${n === 1 ? 'estrella' : 'estrellas'}`} data-n={n} class="grid size-12 place-items-center rounded-xl text-4xl leading-none text-azul/30 transition hover:scale-110 aria-checked:text-amarillo">★</button>
+              ))}
+            </div>
+            <p id="e-txt" class="mt-1 min-h-5 text-sm font-semibold text-azul"></p>
+          </fieldset>
+          <div>
+            <label for="texto" class="mb-1.5 block font-bold">Tu reseña</label>
+            <textarea id="texto" rows="5" maxlength="700" placeholder="Qué hicieron, cómo fue el trato, si llegaron a tiempo, cómo quedó el trabajo…" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3"></textarea>
+            <p class="mt-1 text-right text-xs text-tinta/50"><span id="cuenta">0</span> / 700 · mínimo 20</p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="nombre" class="mb-1.5 block font-bold">Cómo quieres que aparezca tu nombre</label><input id="nombre" maxlength="40" placeholder="Ej.: María R." class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" /></div>
+            <div><label for="ciudad" class="mb-1.5 block font-bold">Ciudad <span class="font-normal text-tinta/60">(opcional)</span></label><input id="ciudad" maxlength="60" placeholder="Ej.: Santo Domingo" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" /></div>
+          </div>
+          <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
+          <p id="err" class="hidden rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700" role="alert"></p>
+          <button id="enviar" class="w-full rounded-full bg-azul px-8 py-4 font-extrabold text-white transition hover:bg-azul-oscuro active:scale-[.98] disabled:opacity-60">Enviar mi reseña</button>
+          <p class="text-xs text-tinta/55">Se publica con tu nombre, tu puntuación y el servicio realizado, con la insignia «Servicio verificado». No mostramos tu teléfono ni tu dirección.</p>
+        </form>
+        <div id="gracias" class="hidden rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-azul/10 sm:p-12">
+          <p class="text-5xl text-amarillo" aria-hidden="true">★</p>
+          <h2 class="mt-3 font-heading text-3xl font-extrabold">¡Gracias por tu opinión!</h2>
+          <p class="mx-auto mt-3 max-w-md text-tinta/70">La revisamos y, si todo está bien, aparecerá en la web en poco tiempo.</p>
+          {ENLACE_GOOGLE && <a href={ENLACE_GOOGLE} target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full border-2 border-azul px-6 py-3 font-extrabold text-azul transition hover:bg-azul hover:text-white">¿Nos dejas también una reseña en Google?</a>}
+          <a href="/" class="mt-4 block font-bold text-azul underline underline-offset-4">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Pie />
+  <script define:vars={{ WA: enlaceWhatsApp('Hola, quisiera dejar una reseña de mi servicio.') }}>
+    const $ = (id) => document.getElementById(id);
+    const t = new URLSearchParams(location.search).get('t') ?? '';
+    const aviso = (txt, wa) => { const e = $('estado'); e.textContent = txt + ' '; if (wa) { const a = document.createElement('a'); a.href = WA; a.className = 'font-bold text-azul underline underline-offset-4'; a.textContent = 'Escríbenos por WhatsApp'; e.append(a, '.'); } e.classList.remove('hidden'); };
+    const FRASES = ['', 'Fue una mala experiencia', 'Podría mejorar', 'Estuvo bien', 'Muy bueno', 'Excelente'];
+    let n = 0;
+    (async () => {
+      if (!t) return aviso('Las reseñas se escriben con el enlace personal que enviamos al terminar tu servicio. ¿No lo tienes?', true);
+      try {
+        const r = await fetch('/api/resena?t=' + encodeURIComponent(t));
+        if (!r.ok) return aviso('No pudimos abrir el formulario ahora. Intenta más tarde o', true);
+        const d = await r.json();
+        if (d.usada) return aviso('Este enlace ya se usó: tu reseña está en revisión. ¡Gracias!', false);
+        if (!d.valida) return aviso('Este enlace no es válido. Pídenos uno nuevo.', true);
+        $('quien').textContent = 'Hola, ' + d.nombre + '. ' + (d.servicio ? 'Servicio: ' + d.servicio + '.' : '');
+        $('nombre').value = d.nombre;
+        $('f-res').classList.remove('hidden');
+      } catch { aviso('No pudimos abrir el formulario ahora. Intenta más tarde o', true); }
+    })();
+    const pintar = () => document.querySelectorAll('#estrellas button').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.n) <= n)));
+    document.querySelectorAll('#estrellas button').forEach((b) => b.addEventListener('click', () => { n = Number(b.dataset.n); pintar(); $('e-txt').textContent = FRASES[n]; }));
+    $('texto').addEventListener('input', () => ($('cuenta').textContent = String($('texto').value.length)));
+    $('f-res').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('err'); err.classList.add('hidden');
+      const fallo = (m) => { err.textContent = m; err.classList.remove('hidden'); };
+      if (!n) return fallo('Elige cuántas estrellas das.');
+      if ($('texto').value.trim().length < 20) return fallo('Cuéntanos un poco más (mínimo 20 caracteres).');
+      if ($('nombre').value.trim().length < 2) return fallo('Escribe cómo quieres que aparezca tu nombre.');
+      const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+      try {
+        const r = await fetch('/api/resena', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, estrellas: n, texto: $('texto').value, nombre: $('nombre').value, ciudad: $('ciudad').value, web: $('web').value }) });
+        if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error || 'error'); }
+        $('f-res').classList.add('hidden'); $('gracias').classList.remove('hidden'); scrollTo({ top: 0 });
+      } catch (x) { fallo('No se pudo enviar (' + x.message + '). Inténtalo de nuevo.'); b.disabled = false; b.textContent = 'Enviar mi reseña'; }
+    });
+  </script>
+  <script>
+    import '../scripts/comun';
+  </script>
+</Base>

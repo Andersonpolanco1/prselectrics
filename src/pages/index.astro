@@ -14,7 +14,7 @@ import { CHEQUEO, rd } from '../datos/precios';
 import { EQUIPOS } from '../datos/equipos';
 import { PROMOCIONES } from '../datos/promociones';
 import { DUENO } from '../datos/equipo';
-import { RESENAS, ENLACE_GOOGLE } from '../datos/resenas';
+import { ENLACE_GOOGLE } from '../datos/resenas';
 
 // La urgencia llega con una plantilla para completar: el dueño recibe lo esencial sin preguntar.
 const wa = enlaceWhatsApp('URGENCIA\nProblema: \nCiudad y sector: \nNombre: ');
@@ -48,7 +48,9 @@ const preguntas = [
   { p: '¿Atienden urgencias?', r: 'Sí: si huele a gas, hay un corto o te quedaste sin luz, usa el botón de urgencias (te abre WhatsApp con tres datos para completar) o llámanos. Si no contestamos enseguida es porque estamos en un trabajo; te respondemos apenas podamos.' },
   { p: '¿Atienden proyectos residenciales y comerciales?', r: 'Sí, ambos. Instalamos y damos mantenimiento en viviendas, apartamentos, oficinas, locales comerciales y edificios.' },
   { p: '¿Cuánto cuesta?', r: 'En la página de precios están las tarifas de referencia de instalación, mantenimiento y desinstalación de aires split (solo mano de obra). Para otros trabajos escríbenos y te cotizamos.' },
-  { p: '¿Qué pasa si no me gusta el trabajo?', r: 'Si no te gusta el trabajo, te devolvemos el dinero.' },
+  { p: '¿Qué pasa si algo no queda bien?', r: 'Escríbenos y lo revisamos. El trabajo tiene garantía de satisfacción; su alcance y sus plazos se te detallan al confirmar cada servicio, antes de empezar.' },
+  { p: '¿Cómo sigo el estado de mi servicio?', r: 'Al reservar recibes un código (por ejemplo PRS-AB12-CD34). Con él, en la página de seguimiento ves si tu solicitud está recibida, confirmada, con el técnico en camino o terminada.' },
+  { p: '¿Las opiniones de la web son reales?', r: 'Sí. Cada reseña la escribe el propio cliente con un enlace personal que enviamos al terminar su servicio. Nosotros solo decidimos si se publica; no podemos editar lo que dice.' },
   { p: '¿Qué marcas de aire acondicionado atienden?', r: 'Trabajamos con los equipos más comunes del mercado. Cuéntanos la marca y el modelo en el formulario y te confirmamos.' },
 ];
 const hoy = new Date();
@@ -126,7 +128,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <ul class="mx-auto grid max-w-6xl divide-y divide-azul/10 px-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
         {[
           ['Precios publicados', 'Tarifas de referencia a la vista, antes de escribir.', '/precios/', ['M12 2v20', 'M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6']],
-          ['Garantía de satisfacción', 'Si no te gusta el trabajo, te devolvemos el dinero.', '', ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'M9 12l2 2 4-4']],
+          ['Garantía de satisfacción', 'Respaldamos el trabajo; las condiciones se te detallan al confirmar.', '', ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'M9 12l2 2 4-4']],
           ['Todo el país', 'Sin local: vamos a donde estás.', '', ['M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z', 'M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z']],
           ['Urgencias', 'Escríbenos o llámanos; respondemos apenas podamos.', '', ['M13 2 3 14h9l-1 8 10-12h-9l1-8z']],
         ].map(([t, d, h, ic]) => (
@@ -227,7 +229,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <div class="mx-auto max-w-6xl px-5">
         <div class="revelar max-w-2xl">
           <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Antes de decidir</p>
-          <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">Información para decidir con confianza.</h2>
+          <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">Herramientas para decidir bien.</h2>
         </div>
         <ul class="mt-10 grid gap-5 md:grid-cols-3">
           {[
@@ -264,6 +266,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             </li>
           ))}
         </ol>
+        <p class="mt-8 text-white/75">¿Ya reservaste? <a href="/seguimiento/" class="font-extrabold text-amarillo underline underline-offset-4">Consulta el estado de tu servicio con tu código →</a></p>
       </div>
     </section>
 
@@ -291,6 +294,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         </div>
 
         <form id="reserva" data-mapa={JSON.stringify(MAPA_SERVICIOS)} class="revelar space-y-5 rounded-3xl border border-azul/15 bg-hielo p-5 shadow-sm sm:p-8" novalidate>
+          <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
           <fieldset id="categoria" class="rounded-xl transition-shadow">
             <legend class="mb-2 text-sm font-bold">1. ¿Qué tipo de servicio necesitas?</legend>
             <div class="grid grid-cols-2 gap-2">
@@ -408,6 +412,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           <div id="listo-caja" class="plegable !m-0" data-abierto="false" inert><div class="plegable-in"><div class="pb-5"><div id="listo" class="rounded-xl bg-white p-4 text-sm ring-2 ring-azul" role="status">
             <p class="font-extrabold text-azul-oscuro">¡Listo! Se abrió WhatsApp con tu solicitud.</p>
             <p class="mt-1 text-tinta/75">Pulsa <strong>enviar</strong> allá para que la recibamos. ¿No se abrió?</p>
+            <p id="codigo-seg" class="mt-3 hidden rounded-lg bg-hielo p-3">Tu código: <strong data-cod class="tracking-widest text-azul-oscuro"></strong> · <a href="/seguimiento/" class="font-bold text-azul underline underline-offset-4">Ver el estado de tu servicio</a></p>
             <div class="mt-3 flex flex-wrap gap-2"><a id="reabrir" href="#" target="_blank" rel="noopener" class="rounded-full bg-azul px-4 py-2 font-bold text-white">Abrir WhatsApp</a><button id="copiar" type="button" class="rounded-full border border-azul/30 px-4 py-2 font-bold text-azul">Copiar mensaje</button></div>
           </div></div></div></div>
           <button id="enviar" type="submit" data-listo="false" aria-disabled="true" class="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-azul px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-azul/25 transition hover:bg-azul-oscuro active:scale-[.98] disabled:opacity-70">
@@ -423,8 +428,8 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <div class="mx-auto max-w-6xl px-5">
         <div class="revelar max-w-2xl">
           <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Portafolio</p>
-          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Trabajos realizados.</h2>
-          <p class="mt-4 text-lg text-tinta/70">Trabajos realizados por nuestro equipo. Toca una imagen para ver el video completo en Instagram.</p>
+          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Trabajo real, a la vista.</h2>
+          <p class="mt-4 text-lg text-tinta/70">Instalaciones, diagnósticos y reparaciones de nuestro equipo, tal como quedaron. Toca una imagen para ver el video completo en Instagram.</p>
         </div>
         <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
           {NEGOCIO.fotos.map((fo) => (
@@ -466,27 +471,21 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       </section>
     )}
 
-    <!-- Opiniones de clientes (solo si hay reseñas reales en src/datos/resenas.ts) -->
-    {RESENAS.length > 0 && (
-      <section id="opiniones" class="bg-hielo py-24 md:py-28">
-        <div class="mx-auto max-w-6xl px-5">
-          <div class="revelar max-w-2xl">
-            <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Opiniones</p>
-            <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">Lo que dicen nuestros clientes.</h2>
+    <!-- Opiniones: solo de clientes reales (enlace único tras el servicio) y aprobadas por el dueño. Se cargan de /api/resenas; sin reseñas la sección no aparece. -->
+    <section id="opiniones" class="hidden bg-hielo py-24 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Opiniones verificadas</p>
+            <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">Lo dicen quienes ya nos contrataron.</h2>
           </div>
-          <ul class="mt-12 grid gap-6 md:grid-cols-3">
-            {RESENAS.map((r) => (
-              <li class="revelar flex flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgba(6,31,63,.06),0_16px_36px_-20px_rgba(6,31,63,.28)] ring-1 ring-azul/10">
-                <p class="text-lg leading-relaxed">«{r.texto}»</p>
-                <p class="mt-auto pt-6 font-bold">{r.nombre}</p>
-                <p class="text-sm text-tinta/60">{r.detalle}</p>
-              </li>
-            ))}
-          </ul>
-          {ENLACE_GOOGLE && <a href={ENLACE_GOOGLE} target="_blank" rel="noopener" class="mt-10 inline-flex rounded-full border-2 border-azul px-6 py-3 font-extrabold text-azul transition hover:bg-azul hover:text-white">Ver todas las reseñas en Google</a>}
+          <p id="op-resumen" class="rounded-2xl bg-white px-6 py-4 font-heading shadow-sm ring-1 ring-azul/10"><span id="op-media" class="text-4xl font-extrabold text-azul"></span><span class="ml-1 text-amarillo" aria-hidden="true">★</span><span id="op-total" class="mt-0.5 block text-sm font-semibold text-tinta/60"></span></p>
         </div>
-      </section>
-    )}
+        <ul id="op-lista" class="mt-12 grid gap-6 md:grid-cols-3"></ul>
+        <p class="mt-8 max-w-2xl text-sm text-tinta/60">Cada reseña la escribe el cliente con un enlace personal que enviamos al terminar su servicio. Nosotros solo decidimos si se publica: no editamos su texto.</p>
+        {ENLACE_GOOGLE && <a href={ENLACE_GOOGLE} target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full border-2 border-azul px-6 py-3 font-extrabold text-azul transition hover:bg-azul hover:text-white">Ver todas las reseñas en Google</a>}
+      </div>
+    </section>
 
     <!-- Preguntas -->
     <section id="preguntas" class="mx-auto max-w-3xl px-5 py-24 md:py-28">
@@ -505,9 +504,9 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     <section class="bg-azul py-16 text-white">
       <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 md:flex-row md:items-center">
         <div>
-          <p class="font-heading text-lg italic text-amarillo">Tu confort es nuestra energía</p>
-          <h2 class="text-3xl font-extrabold">¿Listo para un trabajo nivel cinta negra?</h2>
-          <p class="mt-1 text-white/80">Reserva tu visita o escríbenos directo.</p>
+          <p class="text-sm font-extrabold uppercase tracking-[.2em] text-amarillo">Sin pagar para reservar</p>
+          <h2 class="mt-2 text-3xl font-extrabold">Reserva hoy. Sigue cada paso con tu código.</h2>
+          <p class="mt-1 text-white/80">Te confirmamos por WhatsApp y ves el estado de tu servicio en cualquier momento.</p>
         </div>
         <div class="flex flex-wrap gap-3">
           <a href="#reservar" class="rounded-full bg-amarillo px-7 py-3.5 font-extrabold text-azul-noche transition hover:brightness-95">Reservar visita</a>
@@ -812,7 +811,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     }));
 
     let ultimoTexto = '';
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (enviando) return;
       if (!listoParaEnviar) {
@@ -834,7 +833,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       abrir(errorCaja, false);
       const d = new FormData(form);
       const v = (k: string) => String(d.get(k) ?? '').trim();
-      ultimoTexto = [
+      const partes = [
         'Hola ' + NEGOCIO.nombre + ', quiero reservar una visita.',
         'Tipo de servicio: ' + (radiosCat.find((r) => r.checked)!.nextElementSibling as HTMLElement).textContent,
         'Servicios: ' + checks.filter((c) => c.checked).map((c) => c.value).join(', '),
@@ -846,14 +845,38 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         'Nombre: ' + v('nombre'),
         'Teléfono: ' + v('telefono'),
         v('detalle') && 'Detalle: ' + v('detalle'),
-      ].filter(Boolean).join(NL);
-      const url = enlaceWhatsApp(ultimoTexto);
+      ];
       enviando = true;
       boton.disabled = true;
-      textoBoton.textContent = 'Abriendo WhatsApp…';
+      textoBoton.textContent = 'Enviando…';
       iconoEnviar.classList.add('hidden');
       giroEnviar.classList.remove('hidden');
-      window.open(url, '_blank', 'noopener');
+      // Se abre la ventana ya (con el toque del usuario) para que el navegador no la bloquee mientras se guarda la solicitud.
+      const ventana = window.open('', '_blank');
+      let codigo = '';
+      try {
+        const r = await fetch('/api/solicitud', {
+          method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(5000),
+          body: JSON.stringify({
+            categoria: (radiosCat.find((x) => x.checked)!.nextElementSibling as HTMLElement).textContent, servicios: checks.filter((c) => c.checked).map((c) => c.value),
+            tipo: v('lugar'), fecha: v('fecha'), franja: v('franja'), sector: v('sector'), referencia: v('referencia'), ubicacion: bloqueUbicacion(),
+            nombre: v('nombre'), telefono: v('telefono'), detalle: v('detalle'), web: v('web'),
+          }),
+        });
+        if (r.ok) { const j = await r.json(); codigo = String(j.codigo); }
+      } catch { /* sin servidor: la solicitud igual llega por WhatsApp */ }
+      if (codigo) {
+        const c = 'PRS-' + codigo.slice(0, 4) + '-' + codigo.slice(4);
+        partes.push('Código de seguimiento: ' + c, 'Seguimiento: ' + location.origin + '/seguimiento?c=' + codigo);
+        const caja = document.getElementById('codigo-seg')!;
+        caja.classList.remove('hidden');
+        (caja.querySelector('[data-cod]') as HTMLElement).textContent = c;
+        (caja.querySelector('a') as HTMLAnchorElement).href = '/seguimiento?c=' + codigo;
+      }
+      ultimoTexto = partes.filter(Boolean).join(NL);
+      const url = enlaceWhatsApp(ultimoTexto);
+      textoBoton.textContent = 'Abriendo WhatsApp…';
+      if (ventana) { ventana.opener = null; ventana.location.href = url; } else window.open(url, '_blank', 'noopener');
       (document.getElementById('reabrir') as HTMLAnchorElement).href = url;
       setTimeout(() => {
         enviando = false;
@@ -899,6 +922,27 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     car.addEventListener('pointerdown', (e) => { x0 = e.clientX; car.classList.add('pausa'); });
     car.addEventListener('pointerup', (e) => { const dx = e.clientX - x0; if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1)); if (e.pointerType === 'touch') car.classList.remove('pausa'); });
     ir(0);
+
+    // Opiniones verificadas: se pintan con textContent (el texto lo escribe un cliente, nunca se interpreta como HTML).
+    fetch('/api/resenas').then((r) => (r.ok ? r.json() : { resenas: [] })).then(({ resenas }: { resenas: any[] }) => {
+      if (!resenas?.length) return;
+      const sec = document.getElementById('opiniones')!;
+      const lista = document.getElementById('op-lista')!;
+      resenas.slice(0, 6).forEach((r) => {
+        const li = document.createElement('li');
+        li.className = 'flex flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgba(6,31,63,.06),0_16px_36px_-20px_rgba(6,31,63,.28)] ring-1 ring-azul/10';
+        const st = document.createElement('p'); st.className = 'text-xl text-amarillo'; st.setAttribute('aria-label', r.estrellas + ' de 5 estrellas'); st.textContent = '★'.repeat(r.estrellas) + '☆'.repeat(5 - r.estrellas);
+        const tx = document.createElement('p'); tx.className = 'mt-3 text-lg leading-relaxed'; tx.textContent = '«' + r.texto + '»';
+        const nm = document.createElement('p'); nm.className = 'mt-auto pt-6 font-bold'; nm.textContent = r.nombre + (r.ciudad ? ' · ' + r.ciudad : '');
+        const sv = document.createElement('p'); sv.className = 'text-sm text-tinta/60'; sv.textContent = r.servicio;
+        const vf = document.createElement('p'); vf.className = 'mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-hielo px-3 py-1 text-xs font-extrabold text-azul'; vf.textContent = '✓ Servicio verificado';
+        li.append(st, tx, nm, sv, vf); lista.append(li);
+      });
+      const media = resenas.reduce((a, r) => a + r.estrellas, 0) / resenas.length;
+      document.getElementById('op-media')!.textContent = media.toFixed(1).replace('.', ',');
+      document.getElementById('op-total')!.textContent = resenas.length + (resenas.length === 1 ? ' opinión' : ' opiniones');
+      sec.classList.remove('hidden');
+    }).catch(() => {});
 
     // Promociones con fecha: se ocultan solas al vencer.
     document.querySelectorAll<HTMLElement>('.promo[data-hasta]').forEach((p) => { if (new Date(p.dataset.hasta + 'T23:59:59') < new Date()) p.remove(); });

@@ -13,6 +13,7 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/vercel": "^11.0.22",
     "@fontsource-variable/inter": "^5.2.0",
     "@fontsource-variable/raleway": "^5.2.0",
     "@tailwindcss/vite": "^4.3.3",

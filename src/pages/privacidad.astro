@@ -17,15 +17,21 @@ import { NEGOCIO, enlaceWhatsApp } from '../datos/negocio';
   </ul>
 
   <h2>Cómo se envían y para qué se usan</h2>
-  <p>El formulario <strong>no guarda tus datos en un servidor del sitio</strong>. Al pulsar «Enviar por WhatsApp», tu navegador arma un mensaje y abre WhatsApp: el mensaje solo llega a nosotros si tú lo envías allí. Usamos esos datos únicamente para responderte, cotizar y coordinar el servicio.</p>
+  <p>Al pulsar «Enviar por WhatsApp», <strong>guardamos tu solicitud en nuestra base de datos</strong> y se abre WhatsApp con un mensaje ya armado y un código de seguimiento. Así podemos atenderte aunque no llegues a pulsar enviar en WhatsApp. El equipo recibe un aviso interno de la nueva solicitud. Usamos tus datos únicamente para responderte, cotizar, coordinar el servicio y darte seguimiento.</p>
+  <p>La página de seguimiento solo muestra, a quien tenga el código, el estado de la solicitud, el primer nombre y los servicios pedidos; nunca tu teléfono ni tu dirección. Conservamos la solicitud mientras sea necesaria para el servicio y su garantía.</p>
+
+  <h2>Reseñas</h2>
+  <p>Si recibes un enlace para dejar una reseña, lo que escribas se publica con el nombre que elijas, tu ciudad (si la pones), tu puntuación y el servicio realizado. No publicamos tu teléfono ni tu dirección. Solo nosotros decidimos si una reseña se publica u oculta y no editamos su texto.</p>
 
   <h2>Tu ubicación</h2>
-  <p>Si eliges una ubicación en el mapa, se agrega al mensaje como enlaces de mapas y coordenadas, para que el técnico pueda llegar. Si usas «Usar mi ubicación actual», tu navegador te pedirá permiso y puedes negarlo. El sitio no almacena tu ubicación.</p>
+  <p>Si eliges una ubicación en el mapa, se agrega al mensaje como enlaces de mapas y coordenadas, para que el técnico pueda llegar. Si usas «Usar mi ubicación actual», tu navegador te pedirá permiso y puedes negarlo. Se guarda únicamente dentro de tu solicitud, para coordinar la visita.</p>
 
   <h2>Servicios de terceros</h2>
   <ul>
     <li><strong>WhatsApp (Meta):</strong> al enviar el mensaje, aplican sus propias condiciones de privacidad.</li>
     <li><strong>OpenStreetMap:</strong> al abrir el mapa o buscar un lugar, tu navegador se conecta a sus servidores para mostrar el mapa y los resultados.</li>
+    <li><strong>Vercel y Upstash:</strong> alojan el sitio y la base de datos donde se guardan las solicitudes y reseñas.</li>
+    <li><strong>Mensajería interna:</strong> el aviso de nueva solicitud para el equipo se envía por un servicio de mensajería (Telegram).</li>
     <li><strong>Instagram:</strong> algunos enlaces y videos llevan a nuestra cuenta; al abrirlos aplican las condiciones de Instagram.</li>
   </ul>
 
@@ -33,7 +39,7 @@ import { NEGOCIO, enlaceWhatsApp } from '../datos/negocio';
   <p>Este sitio no usa cookies de seguimiento ni herramientas de analítica. Solo recuerda, durante tu visita, que cerraste el mensaje de ayuda del botón de WhatsApp.</p>
 
   <h2>Tus derechos y contacto</h2>
-  <p>Puedes pedirnos que eliminemos los datos que nos hayas enviado por WhatsApp o que corrijamos lo que esté mal. Escríbenos por <a href={enlaceWhatsApp('Hola, quiero consultar sobre mis datos personales.')}>WhatsApp</a>.</p>
+  <p>Puedes pedirnos que eliminemos o corrijamos los datos de tu solicitud o tu reseña, y los que nos hayas enviado por WhatsApp. Escríbenos por <a href={enlaceWhatsApp('Hola, quiero consultar sobre mis datos personales.')}>WhatsApp</a>.</p>
 
   <h2>Cambios</h2>
   <p>Si esta política cambia, publicaremos la nueva versión en esta página con su fecha.</p>

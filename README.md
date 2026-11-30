@@ -43,3 +43,24 @@ Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirma
 - [ ] Confirmar los pasos de «Cómo funciona» (confirmación por WhatsApp, visita de un técnico) y las respuestas de las preguntas frecuentes.
 - [ ] Dominio, y publicar (Cloudflare Pages).
 - [ ] Texto de privacidad si se agregan analíticas o formulario con servidor.
+
+## Plataforma: reservas, seguimiento y reseñas verificadas
+
+Además de la web, hay un pequeño servidor (rutas `/api/*`, Astro + adaptador de Vercel):
+
+- **Reserva:** el formulario guarda la solicitud, genera un código (`PRS-XXXX-XXXX`) y abre WhatsApp con el mensaje y el código. Si el servidor no responde, sigue funcionando solo por WhatsApp.
+- **Seguimiento** (`/seguimiento`): el cliente ve el estado con su código (recibida → confirmada → en camino → terminada). Solo expone estado, primer nombre y servicios.
+- **Reseñas verificadas** (`/resena?t=…`): solo se escriben con un enlace único (un solo uso) que el dueño envía al terminar el servicio. El dueño solo puede **publicar u ocultar**, nunca editar. Se muestran en la portada con «Servicio verificado»; sin reseñas aprobadas la sección no aparece.
+- **Panel del dueño** (`/admin`, pensado para el celular): solicitudes con acciones (WhatsApp, confirmar, en camino, terminado, pedir reseña), moderar reseñas y crear enlaces de reseña sueltos.
+
+### Configuración en Vercel (una sola vez)
+
+1. **Storage → Create → Upstash Redis** y conectarlo al proyecto (crea `KV_REST_API_URL` y `KV_REST_API_TOKEN`).
+2. **Settings → Environment Variables:** `ADMIN_TOKEN` = una clave larga (mínimo 8 caracteres; es la del panel). Opcional: `SITE_URL` (p. ej. `https://prselectrics.com`) y, para avisos al celular del dueño, `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (bot creado con @BotFather).
+3. Redeploy. Sin Redis conectado, las APIs responden 503 y la web sigue funcionando solo con WhatsApp.
+
+En desarrollo se usa memoria (se pierde al reiniciar) y `ADMIN_TOKEN` se lee de `.env` (ignorado por git).
+
+### Por confirmar con el dueño
+- **Garantía:** el texto ahora dice «garantía de satisfacción, condiciones al confirmar». Si de verdad devuelven el dinero, decirlo y definir las condiciones.
+- **Chequeo RD$ 1,000:** viene de flyers de 2024–2025; confirmar que sigue vigente.
