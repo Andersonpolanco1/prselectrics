@@ -13,6 +13,8 @@ Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirma
 
 ## Por confirmar con el cliente (no vienen de Instagram)
 
+- [ ] **Mapa para elegir la ubicación** (formulario de cotización): usa **Leaflet + OpenStreetMap**, que no necesita claves ni facturación. El mapa interactivo de Google exige una clave con facturación; si el cliente la quiere, se cambia solo ese bloque del script de `index.astro`. Dos usos de servicios gratuitos de OpenStreetMap: los mosaicos (`tile.openstreetmap.org`) y la búsqueda de lugares (`nominatim.openstreetmap.org`). Su política permite un uso ligero con atribución (ya visible en el mapa); si el sitio llega a tener mucho tráfico, conviene un proveedor de mosaicos y de búsqueda propio. La ubicación elegida llega por WhatsApp con enlaces de **Google Maps, Apple Maps y Waze** y las coordenadas en texto, para que abra en cualquier app. Si el cliente pega un enlace corto de Google Maps (maps.app.goo.gl), va tal cual porque el navegador no puede resolverlo.
+
 - [ ] **La escuelita por categorías** (`src/datos/escuelita.ts`): el contenido propio del dueño en Instagram es casi todo de aires; para calentadores solo hay su lista (filtro, válvulas, tubería, mangueras, piezas inoxidables). Lo de **electricidad, inversores y agua/gas es consejo general** (marcado `origen: 'general'` en el archivo, incluidas las indicaciones de seguridad ante olor a gas o breakers que se disparan): que el dueño lo revise y lo ajuste antes de publicar.
 - [ ] **Servicios del formulario** (`CATEGORIAS_FORM` en `src/datos/servicios.ts`): cada servicio exacto es una opción propia y se pueden combinar. Salen de sus tarifas y de su Instagram; los de **seguridad y acceso** no tienen ningún trabajo publicado: confirmar si los ofrece.
 
