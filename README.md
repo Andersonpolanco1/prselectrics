@@ -15,6 +15,7 @@ Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirma
 - [ ] Confirmar que 18098773377 es el WhatsApp que quieren para reservas (sale del enlace wa.link de su bio).
 - [ ] Fotos reales de trabajos (antes y después) → `negocio.fotos`.
 - [ ] Años de experiencia, garantía, marcas que atienden y licencia/certificación: **no se afirma nada hasta que lo confirmen.**
-- [ ] Revisar que los ítems de cada servicio (`servicios.ts`) sean los que realmente ofrecen.
+- [ ] Que el dueño revise y tache lo que no hace en `servicios.ts` (4 categorías). Vienen de su bio y sus reels, pero los sub-ítems (p. ej. «Fallas eléctricas y electrónicas del aire», «Revisión de la instalación» de gas, «Para casas, edificios y negocios») no están verificados.
+- [ ] Confirmar los pasos de «Cómo funciona» (confirmación por WhatsApp, visita de un técnico) y las respuestas de las preguntas frecuentes.
 - [ ] Dominio, y publicar (Cloudflare Pages).
 - [ ] Texto de privacidad si se agregan analíticas o formulario con servidor.

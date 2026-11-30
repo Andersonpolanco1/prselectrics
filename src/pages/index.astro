@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import { NEGOCIO, enlaceWhatsApp } from '../datos/negocio';
-import { SERVICIOS, OPCIONES_RESERVA } from '../datos/servicios';
+import { CATEGORIAS, OPCIONES_RESERVA } from '../datos/servicios';
 
 const wa = enlaceWhatsApp('Hola, necesito ayuda con una urgencia.');
 const waGeneral = enlaceWhatsApp('Hola, quiero información de sus servicios.');
@@ -30,14 +30,14 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
   <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-amarillo focus:px-3 focus:py-2 focus:font-bold">Saltar al contenido</a>
 
   <!-- Encabezado -->
-  <header class="sticky top-0 z-40 border-b border-azul/10 bg-white/90 backdrop-blur">
+  <header id="encabezado" class="sticky top-0 z-40 border-b border-azul/10 bg-white/90 backdrop-blur transition-shadow">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2.5">
       <a href="#inicio" aria-label="PRS Electrics, inicio"><img src="/logo-recortado.png" alt="PRS Electrics, electricidad y climatización" width="912" height="725" class="h-11 w-auto sm:h-12" /></a>
       <nav class="hidden items-center gap-7 text-sm font-semibold text-azul-oscuro md:flex" aria-label="Principal">
-        <a href="#servicios" class="hover:text-azul">Servicios</a>
-        <a href="#como-funciona" class="hover:text-azul">Cómo funciona</a>
-        <a href="#trabajos" class="hover:text-azul">Trabajos</a>
-        <a href="#preguntas" class="hover:text-azul">Preguntas</a>
+        <a href="#servicios" data-nav class="hover:text-azul">Servicios</a>
+        <a href="#como-funciona" data-nav class="hover:text-azul">Cómo funciona</a>
+        <a href="#trabajos" data-nav class="hover:text-azul">Trabajos</a>
+        <a href="#preguntas" data-nav class="hover:text-azul">Preguntas</a>
       </nav>
       <a href="#reservar" class="rounded-full bg-amarillo px-5 py-2.5 text-sm font-extrabold text-azul-noche shadow-sm transition hover:brightness-95">Reservar visita</a>
     </div>
@@ -50,28 +50,28 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <div class="absolute inset-0 bg-[radial-gradient(60%_80%_at_85%_20%,rgba(13,76,147,.7),transparent)]" aria-hidden="true"></div>
       <div class="relative mx-auto grid max-w-6xl gap-10 px-5 pb-20 pt-16 md:grid-cols-[1.25fr_1fr] md:pb-28 md:pt-24">
         <div>
-          <p class="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-amarillo ring-1 ring-white/20">
+          <p style="--i:0" class="entra mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-amarillo ring-1 ring-white/20">
             <Icono paths={['M13 2 3 14h9l-1 8 10-12h-9l1-8z']} class="size-4" /> Electricidad y climatización{NEGOCIO.zona ? ` · ${NEGOCIO.zona}` : ''}
           </p>
-          <h1 class="text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
+          <h1 style="--i:1" class="entra text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
             Aires, electricidad y más <span class="text-amarillo">en tu casa o negocio.</span>
           </h1>
-          <p class="mt-6 max-w-xl text-lg text-white/80">
+          <p style="--i:2" class="entra mt-6 max-w-xl text-lg text-white/80">
             Instalamos, reparamos y damos mantenimiento en todo el país. Reserva tu visita en línea en un minuto y te confirmamos por WhatsApp.
           </p>
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div style="--i:3" class="entra mt-8 flex flex-wrap gap-3">
             <a href="#reservar" class="rounded-full bg-amarillo px-7 py-3.5 text-base font-extrabold text-azul-noche shadow-lg shadow-amarillo/20 transition hover:brightness-95">Reservar una visita</a>
             <a href={wa} class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-base font-bold text-white transition hover:bg-white/10">
               <Icono paths={['M13 2 3 14h9l-1 8 10-12h-9l1-8z']} class="size-5 text-amarillo" /> Urgencia ahora
             </a>
           </div>
-          <ul class="mt-8 flex flex-wrap gap-2 text-sm font-semibold" aria-label="Qué hacemos">
+          <ul style="--i:4" class="entra mt-8 flex flex-wrap gap-2 text-sm font-semibold" aria-label="Qué hacemos">
             {['Aires acondicionados', 'Electricidad', 'Inversores', 'Plomería', 'Calentadores', 'Controles de acceso'].map((x) => (
               <li class="rounded-full bg-white/[.08] px-3.5 py-1.5 ring-1 ring-white/15">{x}</li>
             ))}
           </ul>
         </div>
-        <div class="self-center">
+        <div style="--i:3" class="entra self-center">
           <div class="grid aspect-[3/2] w-full place-items-center rounded-3xl bg-white p-8 shadow-2xl shadow-black/40 ring-1 ring-white/15">
             <img src="/logo-recortado.png" alt="PRS Electrics, electricidad y climatización" width="912" height="725" class="max-h-full w-auto" />
           </div>
@@ -93,23 +93,44 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <div class="revelar max-w-2xl">
         <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Servicios</p>
         <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Todo lo que se daña en casa, en un solo equipo.</h2>
-        <p class="mt-4 text-lg text-tinta/70">Un solo contacto para el aire, la luz, el agua y el acceso. Menos llamadas, menos esperas.</p>
+        <p class="mt-4 text-lg text-tinta/70">Un solo contacto para el aire, la luz, el agua y el acceso. Elige una categoría.</p>
       </div>
-      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {SERVICIOS.map((s) => (
-          <article class="revelar group flex flex-col rounded-2xl border border-azul/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-azul/30 hover:shadow-lg">
-            <span class="grid size-12 place-items-center rounded-xl bg-azul text-amarillo transition group-hover:bg-amarillo group-hover:text-azul"><Icono paths={s.icono} /></span>
-            <h3 class="mt-5 text-xl font-extrabold">{s.titulo}</h3>
-            <p class="mt-1 text-tinta/70">{s.texto}</p>
-            <ul class="mt-4 space-y-1.5 text-sm text-tinta/80">
-              {s.items.map((i) => <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>{i}</li>)}
-            </ul>
-            <a href={`#reservar`} data-servicio={s.titulo} class="mt-6 inline-block pt-1 text-sm font-extrabold text-azul hover:underline">Reservar este servicio →</a>
-          </article>
+      <nav class="mt-8 flex flex-wrap gap-2" aria-label="Categorías de servicios">
+        {CATEGORIAS.map((c) => (
+          <a href={`#cat-${c.id}`} class="inline-flex items-center gap-2 rounded-full border border-azul/20 bg-white px-4 py-2 text-sm font-bold text-azul-oscuro transition hover:border-azul hover:bg-azul hover:text-white">
+            <Icono paths={c.icono} class="size-4" />{c.titulo}
+          </a>
+        ))}
+      </nav>
+
+      <div class="mt-12 space-y-14">
+        {CATEGORIAS.map((c) => (
+          <div id={`cat-${c.id}`} class="scroll-mt-24">
+            <div class="revelar flex items-center gap-4">
+              <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-azul text-amarillo"><Icono paths={c.icono} /></span>
+              <div>
+                <h3 class="text-2xl font-extrabold">{c.titulo}</h3>
+                <p class="text-tinta/70">{c.texto}</p>
+              </div>
+            </div>
+            <div class:list={['mt-6 grid gap-4 sm:grid-cols-2', c.servicios.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
+              {c.servicios.map((sv) => (
+                <article class:list={['revelar group flex flex-col rounded-2xl border p-6 transition hover:-translate-y-1 hover:shadow-lg', sv.urgencia ? 'border-amarillo bg-amarillo-suave hover:border-amarillo' : 'border-azul/10 bg-white shadow-sm hover:border-azul/30']}>
+                  <h4 class="font-heading text-lg font-extrabold">{sv.titulo}{sv.urgencia && <span class="ml-2 rounded-full bg-azul-noche px-2 py-0.5 align-middle text-[11px] font-extrabold uppercase tracking-wide text-amarillo">Urgencias</span>}</h4>
+                  <ul class="mt-3 space-y-1.5 text-sm text-tinta/80">
+                    {sv.items.map((i) => <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-azul"></span>{i}</li>)}
+                  </ul>
+                  {sv.urgencia
+                    ? <a href={wa} class="mt-auto inline-block pt-5 text-sm font-extrabold text-azul-noche underline-offset-4 hover:underline">Escribir por WhatsApp ahora →</a>
+                    : <a href="#reservar" data-servicio={sv.titulo} class="mt-auto inline-block pt-5 text-sm font-extrabold text-azul underline-offset-4 hover:underline">Reservar este servicio →</a>}
+                </article>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
 
-      <div class="revelar mt-8 flex flex-col items-start gap-4 rounded-2xl bg-amarillo p-6 sm:flex-row sm:items-center sm:justify-between">
+      <div class="revelar mt-14 flex flex-col items-start gap-4 rounded-2xl bg-amarillo p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 class="text-xl font-extrabold text-azul-noche">¿Huele a gas, hay un corto o te quedaste sin luz?</h3>
           <p class="text-azul-noche/80">No esperes a una cita: escríbenos ahora por WhatsApp.</p>
@@ -198,8 +219,13 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             <textarea id="detalle" name="detalle" rows="3" placeholder="Ej.: mini split de 12.000 BTU que no enfría" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3"></textarea>
           </div>
           <p id="error" class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
-          <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-full bg-azul px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-azul/25 transition hover:bg-azul-oscuro">
-            <Icono paths={['M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z']} class="size-5" /> Enviar por WhatsApp
+          <div id="listo" class="hidden rounded-xl bg-white p-4 text-sm ring-2 ring-azul" role="status">
+            <p class="font-extrabold text-azul-oscuro">¡Listo! Se abrió WhatsApp con tu solicitud.</p>
+            <p class="mt-1 text-tinta/75">Pulsa <strong>enviar</strong> allá para que la recibamos. ¿No se abrió?</p>
+            <div class="mt-3 flex flex-wrap gap-2"><a id="reabrir" href="#" target="_blank" rel="noopener" class="rounded-full bg-azul px-4 py-2 font-bold text-white">Abrir WhatsApp</a><button id="copiar" type="button" class="rounded-full border border-azul/30 px-4 py-2 font-bold text-azul">Copiar mensaje</button></div>
+          </div>
+          <button id="enviar" type="submit" class="flex w-full items-center justify-center gap-2 rounded-full bg-azul px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-azul/25 transition hover:bg-azul-oscuro">
+            <Icono paths={['M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z']} class="size-5" /> <span id="enviar-texto">Enviar por WhatsApp</span>
           </button>
           <p class="text-center text-xs text-tinta/60">No pedimos pago para reservar. Tus datos solo se usan para coordinar la visita.</p>
         </form>
@@ -280,7 +306,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       </div>
       <div class="text-sm">
         <p class="font-bold text-white">Servicios</p>
-        <ul class="mt-3 space-y-1.5">{SERVICIOS.map((s) => <li><a class="hover:text-amarillo" href="#servicios">{s.titulo}</a></li>)}</ul>
+        <ul class="mt-3 space-y-1.5">{CATEGORIAS.map((c) => <li><a class="hover:text-amarillo" href={`#cat-${c.id}`}>{c.titulo}</a></li>)}</ul>
       </div>
     </div>
     <p class="border-t border-white/10 py-5 text-center text-xs">© {new Date().getFullYear()} {NEGOCIO.nombre}. Todos los derechos reservados.</p>
@@ -295,34 +321,42 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
 
     const form = document.getElementById('reserva') as HTMLFormElement;
     const error = document.getElementById('error') as HTMLElement;
+    const listo = document.getElementById('listo') as HTMLElement;
     const servicio = document.getElementById('servicio') as HTMLSelectElement;
+    const boton = document.getElementById('enviar') as HTMLButtonElement;
+    const textoBoton = document.getElementById('enviar-texto') as HTMLElement;
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // «Reservar este servicio» preselecciona el servicio.
     document.querySelectorAll<HTMLAnchorElement>('[data-servicio]').forEach((a) =>
-      a.addEventListener('click', () => { servicio.value = a.dataset.servicio ?? ''; }),
+      a.addEventListener('click', () => { servicio.value = a.dataset.servicio ?? ''; listo.classList.add('hidden'); }),
     );
 
-    const fechaLarga = (iso: string) =>
-      new Date(iso + 'T12:00:00').toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' });
+    const fechaLarga = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' });
+    const CAMPOS: Record<string, string> = { servicio: 'el servicio', fecha: 'el día', sector: 'la ciudad y el sector', nombre: 'tu nombre', telefono: 'un teléfono válido (10 dígitos)' };
+    const marcar = (id: string, mal: boolean) => {
+      const el = document.getElementById(id) as HTMLElement;
+      el.classList.toggle('!border-red-500', mal);
+      el.classList.toggle('bg-red-50', mal);
+      el.setAttribute('aria-invalid', String(mal));
+    };
+    Object.keys(CAMPOS).forEach((id) => document.getElementById(id)?.addEventListener('input', () => { marcar(id, false); error.classList.add('hidden'); }));
 
+    let ultimoTexto = '';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = new FormData(form);
       const v = (k: string) => String(d.get(k) ?? '').trim();
-      const faltan = [
-        !v('servicio') && 'el servicio',
-        !v('fecha') && 'el día',
-        !v('sector') && 'la ciudad y el sector',
-        !v('nombre') && 'tu nombre',
-        v('telefono').replace(/\D/g, '').length < 10 && 'un teléfono válido (10 dígitos)',
-      ].filter(Boolean);
-      if (faltan.length) {
-        error.textContent = `Falta ${faltan.join(', ')}.`;
+      const malos = Object.keys(CAMPOS).filter((k) => (k === 'telefono' ? v(k).replace(/\D/g, '').length < 10 : !v(k)));
+      Object.keys(CAMPOS).forEach((k) => marcar(k, malos.includes(k)));
+      if (malos.length) {
+        error.textContent = `Falta ${malos.map((k) => CAMPOS[k]).join(', ')}.`;
         error.classList.remove('hidden');
+        (document.getElementById(malos[0]) as HTMLElement).focus();
         return;
       }
       error.classList.add('hidden');
-      const texto = [
+      ultimoTexto = [
         `Hola ${NEGOCIO.nombre}, quiero reservar una visita.`,
         `Servicio: ${v('servicio')}`,
         `Lugar: ${v('lugar')}`,
@@ -332,11 +366,45 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         `Teléfono: ${v('telefono')}`,
         v('detalle') && `Detalle: ${v('detalle')}`,
       ].filter(Boolean).join('\n');
-      window.open(enlaceWhatsApp(texto), '_blank', 'noopener');
+      const url = enlaceWhatsApp(ultimoTexto);
+      boton.disabled = true;
+      textoBoton.textContent = 'Abriendo WhatsApp…';
+      window.open(url, '_blank', 'noopener');
+      (document.getElementById('reabrir') as HTMLAnchorElement).href = url;
+      setTimeout(() => {
+        boton.disabled = false;
+        textoBoton.textContent = 'Enviar por WhatsApp';
+        listo.classList.remove('hidden');
+        listo.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'nearest' });
+      }, 900);
+    });
+    document.getElementById('copiar')?.addEventListener('click', async (ev) => {
+      const b = ev.currentTarget as HTMLButtonElement;
+      try { await navigator.clipboard.writeText(ultimoTexto); b.textContent = '¡Copiado!'; } catch { b.textContent = 'No se pudo copiar'; }
+      setTimeout(() => (b.textContent = 'Copiar mensaje'), 2000);
     });
 
-    // Aparición suave de las secciones.
-    const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); } }), { threshold: 0.12 });
+    // Encabezado: sombra al bajar y enlace activo según la sección visible.
+    const enc = document.getElementById('encabezado') as HTMLElement;
+    const sombra = () => enc.classList.toggle('shadow-md', scrollY > 8);
+    sombra(); addEventListener('scroll', sombra, { passive: true });
+    const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+    const secciones = enlaces.map((a) => document.querySelector(a.getAttribute('href')!)).filter(Boolean) as Element[];
+    const activo = new IntersectionObserver((es) => es.forEach((x) => {
+      if (!x.isIntersecting) return;
+      enlaces.forEach((a) => a.classList.toggle('text-azul', a.getAttribute('href') === '#' + x.target.id));
+      enlaces.forEach((a) => a.classList.toggle('underline', a.getAttribute('href') === '#' + x.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    secciones.forEach((s) => activo.observe(s));
+
+    // Aparición al hacer scroll, escalonada entre hermanos.
+    const io = new IntersectionObserver((es) => es.forEach((x) => {
+      if (!x.isIntersecting) return;
+      const el = x.target as HTMLElement;
+      const hermanos = [...(el.parentElement?.querySelectorAll(':scope > .revelar') ?? [])];
+      el.style.transitionDelay = Math.min(hermanos.indexOf(el), 5) * 70 + 'ms';
+      el.classList.add('visto'); io.unobserve(el);
+    }), { threshold: 0.12 });
     document.querySelectorAll('.revelar').forEach((el) => io.observe(el));
   </script>
 </Base>

@@ -1,49 +1,52 @@
-// Servicios tomados de la bio de @prselectrics y de lo que hacen sus reels, más lo habitual en el rubro.
-export type Servicio = { id: string; titulo: string; texto: string; items: string[]; icono: string[] };
+// Servicios tomados de la bio de @prselectrics (aires acondicionados, electricidad, electrónica, inversores, plomería,
+// calentadores de agua, controles de acceso) y de lo que muestran sus reels. Los ítems marcados en README como «por confirmar»
+// deben revisarse con el dueño antes de publicar.
+export type Servicio = { titulo: string; items: string[]; urgencia?: boolean };
+export type Categoria = { id: string; titulo: string; texto: string; icono: string[]; servicios: Servicio[] };
 
-export const SERVICIOS: Servicio[] = [
+export const CATEGORIAS: Categoria[] = [
   {
-    id: 'aires',
-    titulo: 'Aires acondicionados',
-    texto: 'Que tu equipo enfríe bien y gaste lo justo.',
-    items: ['Instalación de mini split e inverter', 'Mantenimiento y limpieza', 'Reparación y diagnóstico', 'Carga de gas y vacío', 'Pre-instalaciones'],
+    id: 'climatizacion',
+    titulo: 'Climatización',
+    texto: 'Aires acondicionados que enfrían bien y gastan lo justo.',
     icono: ['M12 2v20', 'M4.9 7l14.2 10', 'M4.9 17 19.1 7'],
+    servicios: [
+      { titulo: 'Instalación de aires', items: ['Mini split e inverter', 'Pre-instalaciones'] },
+      { titulo: 'Mantenimiento y limpieza', items: ['Limpieza de unidad interior y exterior', 'Revisión general del equipo'] },
+      { titulo: 'Reparación y diagnóstico', items: ['Equipos que no enfrían', 'Fallas eléctricas y electrónicas del aire'] },
+      { titulo: 'Carga de gas y vacío', items: ['Vacío con herramienta profesional', 'Recarga de gas refrigerante'] },
+    ],
   },
   {
     id: 'electricidad',
-    titulo: 'Electricidad',
-    texto: 'Instalaciones seguras para casas y negocios.',
-    items: ['Cortos, apagones y fallas', 'Paneles y breakers', 'Tomacorrientes e iluminación', 'Cableado nuevo y reformas', 'Revisión de consumo'],
+    titulo: 'Electricidad y energía',
+    texto: 'Instalaciones seguras y respaldo para que no te quedes sin luz.',
     icono: ['M13 2 3 14h9l-1 8 10-12h-9l1-8z'],
+    servicios: [
+      { titulo: 'Electricidad', items: ['Cortos, apagones y fallas', 'Paneles y breakers', 'Tomacorrientes e iluminación', 'Cableado nuevo y reformas'] },
+      { titulo: 'Inversores y respaldo', items: ['Instalación de inversores', 'Respaldo con baterías'] },
+      { titulo: 'Electrónica', items: ['Reparación de equipos electrónicos'] },
+    ],
   },
   {
-    id: 'inversores',
-    titulo: 'Inversores y electrónica',
-    texto: 'Que no te quedes sin energía.',
-    items: ['Instalación de inversores', 'Respaldo con baterías', 'Reparación de equipos electrónicos', 'Tarjetas de aires y neveras'],
-    icono: ['M12 22v-5', 'M9 8V2', 'M15 8V2', 'M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z'],
-  },
-  {
-    id: 'plomeria',
-    titulo: 'Plomería',
-    texto: 'Del goteo al problema grande.',
-    items: ['Fugas y filtraciones', 'Bombas presurizadoras', 'Filtrado de agua', 'Instalación de baños y cocinas'],
+    id: 'agua-gas',
+    titulo: 'Agua y gas',
+    texto: 'Plomería y agua caliente sin sorpresas.',
     icono: ['M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z'],
+    servicios: [
+      { titulo: 'Plomería', items: ['Fugas y filtraciones', 'Bombas presurizadoras', 'Filtrado de agua'] },
+      { titulo: 'Calentadores de agua', items: ['Instalación', 'Reparación y mantenimiento'] },
+      { titulo: 'Fuga de gas', items: ['Si hueles a gas, escríbenos ya', 'Revisión de la instalación'], urgencia: true },
+    ],
   },
   {
-    id: 'calentadores',
-    titulo: 'Calentadores de agua',
-    texto: 'Agua caliente sin sorpresas.',
-    items: ['Instalación de calentadores', 'Reparación y mantenimiento', 'Revisión de gas', 'Calentadores eléctricos y de gas'],
-    icono: ['M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'],
-  },
-  {
-    id: 'acceso',
-    titulo: 'Controles de acceso',
-    texto: 'Entra quien debe entrar.',
-    items: ['Portones y barreras', 'Cerraduras y lectores', 'Intercomunicadores', 'Control para edificios y negocios'],
+    id: 'seguridad',
+    titulo: 'Seguridad y acceso',
+    texto: 'Controla quién entra a tu casa o negocio.',
     icono: ['M7 11V7a5 5 0 0 1 10 0v4', 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z'],
+    servicios: [{ titulo: 'Controles de acceso', items: ['Instalación y configuración', 'Para casas, edificios y negocios'] }],
   },
 ];
 
-export const OPCIONES_RESERVA = [...SERVICIOS.map((s) => s.titulo), 'Urgencia (fuga de gas, corto, sin luz)', 'No estoy seguro'];
+export const SERVICIOS = CATEGORIAS.flatMap((c) => c.servicios);
+export const OPCIONES_RESERVA = [...SERVICIOS.map((s) => s.titulo), 'No estoy seguro / otro'];

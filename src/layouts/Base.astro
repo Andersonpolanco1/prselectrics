@@ -7,6 +7,7 @@ const { titulo, descripcion } = Astro.props as { titulo: string; descripcion: st
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
