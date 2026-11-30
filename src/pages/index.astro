@@ -162,7 +162,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       const cifras = [
         { n: RESULTADOS.servicios, t: 'servicios realizados' },
         { n: RESULTADOS.clientes, t: 'clientes atendidos' },
-        { n: 7, t: 'especialidades en un solo equipo' },
+        { n: 7, t: 'especialidades técnicas para resolver tu problema' },
       ];
       return (
         <section class="bg-azul text-white" aria-label="Resultados">
@@ -204,8 +204,8 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     <section id="servicios" class="mx-auto max-w-6xl px-5 py-20">
       <div class="revelar max-w-2xl">
         <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Servicios</p>
-        <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Soluciones eléctricas y de climatización, residenciales y comerciales.</h2>
-        <p class="mt-4 text-lg text-tinta/70">Un solo equipo técnico para climatización, electricidad, agua y seguridad, en viviendas, oficinas y locales comerciales. Elige una categoría.</p>
+        <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Aire que enfría, luz que no falla y agua caliente sin sorpresas.</h2>
+        <p class="mt-4 text-lg text-tinta/70">Soluciones de climatización, electricidad, agua y seguridad para viviendas y negocios, con precios claros y trabajo garantizado. Elige una categoría.</p>
       </div>
       <nav class="mt-8 flex flex-wrap gap-2" aria-label="Categorías de servicios">
         {CATEGORIAS.map((c) => (
