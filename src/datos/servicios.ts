@@ -1,7 +1,7 @@
 // Servicios tomados de la bio de @prselectrics (aires acondicionados, electricidad, electrónica, inversores, plomería,
 // calentadores de agua, controles de acceso) y de lo que muestran sus reels. Los ítems marcados en README como «por confirmar»
 // deben revisarse con el dueño antes de publicar.
-export type Servicio = { titulo: string; items: string[]; urgencia?: boolean };
+export type Servicio = { titulo: string; items: string[]; urgencia?: boolean; guia?: { texto: string; enlace: string } };
 export type Categoria = { id: string; titulo: string; texto: string; icono: string[]; servicios: Servicio[] };
 
 export const CATEGORIAS: Categoria[] = [
@@ -13,7 +13,7 @@ export const CATEGORIAS: Categoria[] = [
     servicios: [
       { titulo: 'Instalación de aires', items: ['Mini split e inverter', 'Pre-instalaciones'] },
       { titulo: 'Mantenimiento y limpieza', items: ['Limpieza de unidad interior y exterior', 'Revisión general del equipo'] },
-      { titulo: 'Reparación y diagnóstico', items: ['Equipos que no enfrían', 'Fallas eléctricas y electrónicas del aire'] },
+      { titulo: 'Reparación y diagnóstico', items: ['Equipos que no enfrían', 'Fallas eléctricas y electrónicas del aire'], guia: { texto: '¿Qué le pasa a tu aire?', enlace: '/escuelita/#diagnostico' } },
       { titulo: 'Carga de gas y vacío', items: ['Vacío con herramienta profesional', 'Recarga de gas refrigerante'] },
     ],
   },

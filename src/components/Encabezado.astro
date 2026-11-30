@@ -4,13 +4,14 @@
 import Icono from './Icono.astro';
 import { REDES } from '../datos/redes';
 
-const { activa } = Astro.props as { activa?: 'precios' };
+const { activa } = Astro.props as { activa?: 'precios' | 'escuelita' };
 
 const secciones: [string, string][] = [
   ['/#servicios', 'Servicios'],
   ['/#equipos', 'Equipos'],
   ['/#herramientas', 'Herramientas'],
   ['/#trabajos', 'Trabajos'],
+  ['/escuelita/', 'Escuelita'],
   ['/#preguntas', 'Preguntas'],
 ];
 ---
@@ -22,7 +23,9 @@ const secciones: [string, string][] = [
     <nav class="hidden items-center gap-7 text-sm font-semibold text-azul-oscuro md:flex" aria-label="Principal">
       <a href="/#servicios" data-nav class="hover:text-azul">Servicios</a>
       <a href="/precios/" aria-current={activa === 'precios' ? 'page' : undefined} class:list={['hover:text-azul', activa === 'precios' && 'text-azul underline underline-offset-8']}>Precios</a>
-      {secciones.slice(1).map(([h, t]) => <a href={h} data-nav class="hover:text-azul">{t}</a>)}
+      {secciones.slice(1).map(([h, t]) => h.startsWith('/#')
+        ? <a href={h} data-nav class="hover:text-azul">{t}</a>
+        : <a href={h} aria-current={activa === 'escuelita' ? 'page' : undefined} class:list={['hover:text-azul', activa === 'escuelita' && 'text-azul underline underline-offset-8']}>{t}</a>)}
     </nav>
     <a href="/#reservar" class="hidden rounded-full bg-amarillo px-5 py-2.5 text-sm font-extrabold text-azul-noche shadow-sm transition hover:brightness-95 md:inline-block">Reservar visita</a>
     <details id="menu-movil" class="relative md:hidden">

@@ -23,15 +23,6 @@ const SLIDES = [
   { src: '/img/hero/diagnostico.webp', pos: '50% 40%', cat: 'Electricidad', titulo: 'Diagnóstico con instrumentos de medición', alt: 'Mano sosteniendo un multímetro midiendo una instalación eléctrica' },
   { src: '/img/hero/calentador.webp', pos: '50% 35%', cat: 'Agua y gas', titulo: 'Instalación de calentadores de agua', alt: 'Calentador de agua eléctrico con pantalla digital instalado' },
 ];
-const SINTOMAS = [
-  { id: 'no-enfria', t: 'No enfría bien', causas: ['Filtros o serpentín sucios', 'Falta de gas refrigerante (posible fuga)', 'Unidad exterior sucia o con falla'], servicio: 'Reparación y diagnóstico' },
-  { id: 'congela', t: 'Se congela', causas: ['Poca circulación de aire por suciedad', 'Baja carga de gas refrigerante', 'Sensor o tarjeta con falla'], servicio: 'Reparación y diagnóstico' },
-  { id: 'gotea', t: 'Gotea agua', causas: ['Desagüe tapado o sin buena pendiente', 'Bandeja de condensados sucia', 'Unidad mal nivelada'], servicio: 'Mantenimiento y limpieza' },
-  { id: 'ruido', t: 'Hace ruido', causas: ['Turbina o ventilador sucios o flojos', 'Soportes o piezas sueltas', 'Desgaste del compresor'], servicio: 'Reparación y diagnóstico' },
-  { id: 'olor', t: 'Mal olor', causas: ['Humedad y suciedad en el evaporador', 'Bandeja o desagüe con residuos'], servicio: 'Mantenimiento y limpieza' },
-  { id: 'error', t: 'Muestra un error', causas: ['Código de falla de la tarjeta', 'Sensor dañado', 'Problema eléctrico'], servicio: 'Reparación y diagnóstico' },
-  { id: 'no-enciende', t: 'No enciende', causas: ['Breaker disparado o sin corriente', 'Tarjeta o capacitor dañados', 'Falla del control o de la pantalla'], servicio: 'Reparación y diagnóstico' },
-];
 const listaPrevia = [
   ['Marca y modelo del equipo', 'Están en la etiqueta de la unidad interior.'],
   ['Capacidad en BTU', 'Si no la sabes, la calculadora de arriba te da una idea.'],
@@ -155,12 +146,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
               </li>
             ))}
           </ul>
-          <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/60">
-            <span>Aprende más en la escuelita:</span>
-            <a class="font-bold text-amarillo underline-offset-4 hover:underline" href="https://www.instagram.com/reel/DY3S142x0JN/" target="_blank" rel="noopener">cómo se hace bien</a>
-            <a class="font-bold text-amarillo underline-offset-4 hover:underline" href="https://www.instagram.com/reel/DcCxGO2x0bI/" target="_blank" rel="noopener">carga correcta</a>
-            <a class="font-bold text-amarillo underline-offset-4 hover:underline" href="https://www.instagram.com/reel/DcZkhB6xi-O/" target="_blank" rel="noopener">qué es el superheat</a>
-          </p>
+          <a href="/escuelita/" class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-amarillo underline-offset-4 hover:underline">Entra a la escuelita: causas de fallas, consejos y videos →</a>
         </div>
       </div>
     </section>
@@ -245,6 +231,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
                   <ul class="mt-3 space-y-1.5 text-sm text-tinta/80">
                     {sv.items.map((i) => <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-azul"></span>{i}</li>)}
                   </ul>
+                  {sv.guia && <a href={sv.guia.enlace} class="mt-4 inline-block text-sm font-bold text-azul-oscuro underline underline-offset-4 hover:text-azul">{sv.guia.texto} →</a>}
                   {sv.urgencia
                     ? <a href={wa} class="mt-auto inline-block pt-5 text-sm font-extrabold text-azul-noche underline-offset-4 hover:underline">Escribir por WhatsApp ahora →</a>
                     <a href={tel} class="inline-block pt-2 text-sm font-extrabold text-azul-noche underline-offset-4 hover:underline">O llamar ahora →</a>
@@ -308,12 +295,12 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <div class="mx-auto max-w-6xl px-5">
         <div class="revelar max-w-2xl">
           <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Antes de cotizar</p>
-          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Herramientas para decidir con información.</h2>
-          <p class="mt-4 text-lg text-tinta/70">Calcula qué aire necesitas, cuánto gasta y qué le puede pasar al tuyo. Son estimados orientativos: el técnico confirma en el sitio.</p>
+          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Calculadoras para decidir con información.</h2>
+          <p class="mt-4 text-lg text-tinta/70">Calcula qué aire necesita tu espacio y cuánto consume. Son estimados orientativos: el técnico confirma en el sitio.</p>
         </div>
 
         <div class="mt-8 inline-flex max-w-full overflow-x-auto rounded-full bg-white p-1 ring-1 ring-azul/15" role="tablist" aria-label="Herramientas">
-          {[['btu', 'Calculadora de BTU'], ['consumo', '¿Cuánto gasta?'], ['diagnostico', 'Mi aire falla'], ['lista', 'Antes de cotizar']].map(([id, t], i) => (
+          {[['btu', 'Calculadora de BTU'], ['consumo', '¿Cuánto gasta?']].map(([id, t], i) => (
             <button type="button" role="tab" data-tab={`h-${id}`} aria-selected={i === 0 ? 'true' : 'false'} class="whitespace-nowrap rounded-full px-5 py-3 text-sm font-extrabold text-azul-oscuro transition aria-selected:bg-azul aria-selected:text-white">{t}</button>
           ))}
         </div>
@@ -381,46 +368,6 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           </div>
         </div>
 
-        <!-- Mi aire falla -->
-        <div data-panel="h-diagnostico" class="mt-6 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
-          <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7">
-            <h3 class="font-heading text-xl font-extrabold">¿Qué le pasa a tu aire?</h3>
-            <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Síntomas">
-              {SINTOMAS.map((si) => <button type="button" data-sintoma={si.id} aria-pressed="false" class="rounded-full border border-azul/20 px-4 py-2.5 text-sm font-bold text-azul-oscuro transition hover:border-azul aria-pressed:border-azul aria-pressed:bg-azul aria-pressed:text-white">{si.t}</button>)}
-            </div>
-          </div>
-          <div class="rounded-3xl bg-azul-noche p-5 text-white sm:p-7" aria-live="polite">
-            <p id="s-vacio" class="text-white/75">Elige un síntoma y verás las causas más comunes y qué servicio conviene pedir.</p>
-            {SINTOMAS.map((si) => (
-              <div data-resultado={si.id} class="hidden">
-                <p class="text-sm font-bold uppercase tracking-widest text-amarillo">Posibles causas: {si.t.toLowerCase()}</p>
-                <ul class="mt-3 space-y-2">{si.causas.map((c) => <li class="flex gap-2"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-amarillo"></span>{c}</li>)}</ul>
-                <p class="mt-4 text-sm text-white/75">Solo una revisión en el sitio confirma la causa real. El chequeo cuesta {rd(CHEQUEO.precio)} y {CHEQUEO.nota.toLowerCase()}</p>
-                <a href="#reservar" data-servicio={si.servicio} data-detalle={`Mi aire: ${si.t.toLowerCase()}.`} class="mt-5 inline-block rounded-full bg-amarillo px-6 py-3.5 font-extrabold text-azul-noche transition hover:brightness-95">Cotizar la revisión</a>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- Antes de cotizar -->
-        <div data-panel="h-lista" class="mt-6 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-          <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7">
-            <h3 class="font-heading text-xl font-extrabold">Ten esto a mano y cotizamos más rápido</h3>
-            <ol class="mt-4 space-y-4">
-              {listaPrevia.map(([t, d], i) => (
-                <li class="flex gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-amarillo font-heading font-extrabold text-azul-noche">{i + 1}</span><span><span class="block font-bold">{t}</span><span class="text-sm text-tinta/70">{d}</span></span></li>
-              ))}
-            </ol>
-          </div>
-          <div class="rounded-3xl bg-azul-noche p-5 text-white sm:p-7">
-            <h3 class="font-heading text-xl font-extrabold text-amarillo">Consejos del técnico</h3>
-            <ul class="mt-4 space-y-3 text-sm text-white/90">
-              <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>Haz la limpieza completa del sistema al menos cada dos años: evita daños serios en el equipo y en tu salud.</li>
-              <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>Deja siempre espacio alrededor de la unidad interior para que el aire circule bien y el mantenimiento sea de calidad.</li>
-              <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>Un buen servicio y uno barato no son lo mismo: pregunta qué incluye antes de decidir.</li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -455,6 +402,14 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             <li class="flex gap-3"><span class="font-extrabold text-azul">2.</span> Dinos en qué ciudad estás y qué día te conviene.</li>
             <li class="flex gap-3"><span class="font-extrabold text-azul">3.</span> Envía por WhatsApp y espera nuestra confirmación.</li>
           </ul>
+          <details class="mt-6 rounded-2xl border border-azul/15 bg-hielo p-4 sm:p-5">
+            <summary class="cursor-pointer font-heading text-base font-extrabold text-azul-oscuro">Ten esto a mano y cotizamos más rápido</summary>
+            <ol class="mt-4 space-y-3">
+              {listaPrevia.map(([t, d], i) => (
+                <li class="flex gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-amarillo text-sm font-extrabold text-azul-noche">{i + 1}</span><span><span class="block text-sm font-bold">{t}</span><span class="text-sm text-tinta/70">{d}</span></span></li>
+              ))}
+            </ol>
+          </details>
           {NEGOCIO.horario && <p class="mt-6 rounded-xl bg-hielo p-4 text-sm font-semibold text-azul-oscuro">Horario: {NEGOCIO.horario}</p>}
         </div>
 
@@ -601,6 +556,13 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       a.addEventListener('click', () => { if (a.dataset.detalle) detalle.value = a.dataset.detalle; if (a.dataset.servicio) servicio.value = a.dataset.servicio; listo.classList.add('hidden'); }),
     );
 
+    // Llegada desde otra página (p. ej. La escuelita): ?servicio=…&detalle=… rellenan el formulario.
+    const q = new URLSearchParams(location.search);
+    if (q.get('detalle')) detalle.value = q.get('detalle')!;
+    const sv = q.get('servicio');
+    if (sv && [...servicio.options].some((o) => o.value === sv)) servicio.value = sv;
+    if (q.has('servicio') || q.has('detalle')) history.replaceState(null, '', location.pathname + location.hash);
+
     const fechaLarga = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' });
     const CAMPOS: Record<string, string> = { servicio: 'el servicio', sector: 'la ciudad y el sector', nombre: 'tu nombre', telefono: 'un teléfono válido (10 dígitos)' };
     const marcar = (id: string, mal: boolean) => {
@@ -731,14 +693,6 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     };
     ['c-btu', 'c-horas', 'c-dias', 'c-tarifa'].forEach((id) => document.getElementById(id)?.addEventListener('input', calcConsumo));
     calcConsumo();
-
-    // Mi aire falla: muestra las causas del síntoma elegido.
-    const botonesS = [...document.querySelectorAll<HTMLButtonElement>('[data-sintoma]')];
-    botonesS.forEach((b) => b.addEventListener('click', () => {
-      botonesS.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      document.getElementById('s-vacio')!.classList.add('hidden');
-      document.querySelectorAll<HTMLElement>('[data-resultado]').forEach((r) => r.classList.toggle('hidden', r.dataset.resultado !== b.dataset.sintoma));
-    }));
 
     // Promociones con fecha: se ocultan solas al vencer.
     document.querySelectorAll<HTMLElement>('.promo[data-hasta]').forEach((p) => { if (new Date(p.dataset.hasta + 'T23:59:59') < new Date()) p.remove(); });
