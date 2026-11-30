@@ -1,0 +1,34 @@
+---
+import '../styles/global.css';
+import { NEGOCIO } from '../datos/negocio';
+const { titulo, descripcion } = Astro.props as { titulo: string; descripcion: string };
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#0d4c93" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:locale" content="es_DO" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'HVACBusiness',
+      name: NEGOCIO.nombreLegal,
+      image: '/logo.png',
+      sameAs: [NEGOCIO.instagram],
+      ...(NEGOCIO.telefono ? { telephone: NEGOCIO.telefono } : {}),
+      ...(NEGOCIO.zona ? { areaServed: NEGOCIO.zona } : {}),
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

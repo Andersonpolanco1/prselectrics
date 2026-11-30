@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/raleway';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --color-azul: #0d4c93;
+  --color-azul-oscuro: #08305f;
+  --color-azul-noche: #061f3f;
+  --color-amarillo: #ffc60b;
+  --color-amarillo-suave: #fff3c4;
+  --color-hielo: #eaf2fb;
+  --color-tinta: #0b1b2e;
+  --font-heading: 'Raleway Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font-family: var(--font-sans); color: var(--color-tinta); background: #fff; }
+h1, h2, h3 { font-family: var(--font-heading); letter-spacing: -0.02em; }
+
+.revelar { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.revelar.visto { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .revelar { opacity: 1; transform: none; transition: none; }
+}
+:focus-visible { outline: 3px solid var(--color-amarillo); outline-offset: 3px; }
