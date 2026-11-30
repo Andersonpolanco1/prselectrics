@@ -32,3 +32,10 @@ export const NEGOCIO = {
 
 export const enlaceWhatsApp = (texto = '') =>
   `https://wa.me/${NEGOCIO.whatsapp}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
+
+// Número para llamadas: el de WhatsApp, salvo que el negocio dé otro (campo `telefono`). POR CONFIRMAR que reciben llamadas ahí.
+export const telefonoLlamada = () => '+' + (NEGOCIO.telefono ? NEGOCIO.telefono.replace(/D/g, '') : NEGOCIO.whatsapp);
+export const telefonoVisible = () => {
+  const d = (NEGOCIO.telefono ? NEGOCIO.telefono.replace(/D/g, '') : NEGOCIO.whatsapp).replace(/^1(?=d{10}$)/, '');
+  return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+};
