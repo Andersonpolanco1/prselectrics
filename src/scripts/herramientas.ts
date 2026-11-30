@@ -21,7 +21,7 @@ const calcBtu = () => {
   if (grande) aviso.textContent = 'Para un espacio tan grande suele convenir más de un equipo o un sistema distinto. Cotiza con nosotros para evaluarlo.';
   const cta = document.getElementById('btu-cta') as HTMLElement;
   const detalle = `Quiero cotizar un aire de ${fmt(rec)} BTU (espacio de ${area} m², ${personas} persona${personas === 1 ? '' : 's'}).`;
-  cta.setAttribute('href', '/?servicio=' + encodeURIComponent('Instalación de aires') + '&detalle=' + encodeURIComponent(detalle) + '#reservar');
+  cta.setAttribute('href', '/cotizar/?servicio=' + encodeURIComponent('Instalación de aires') + '&detalle=' + encodeURIComponent(detalle));
 };
 ['btu-area', 'btu-personas', 'btu-equipos', 'btu-espacio', 'btu-sol'].forEach((id) => document.getElementById(id)?.addEventListener('input', calcBtu));
 calcBtu();

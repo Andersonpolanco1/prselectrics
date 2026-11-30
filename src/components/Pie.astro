@@ -19,6 +19,8 @@ const GANCHOS = {
   equipos: { titulo: '¿Buscas un equipo?', texto: 'Pregunta precio y disponibilidad', mensaje: 'Hola, vi los equipos en la web y quiero precio y disponibilidad.' },
   herramientas: { titulo: '¿Ya sabes qué aire necesitas?', texto: 'Cotízalo por WhatsApp', mensaje: 'Hola, usé la calculadora de la web y quiero cotizar.' },
   escuelita: { titulo: '¿Tu equipo está fallando?', texto: 'Cuéntanos y te orientamos', mensaje: 'Hola, vi la escuelita y quiero que revisen mi equipo.' },
+  nosotros: { titulo: '¿Te gustó cómo trabajamos?', texto: 'Cotiza por WhatsApp', mensaje: 'Hola, vi los trabajos en la web y quiero cotizar.' },
+  cotizar: { titulo: '¿Prefieres escribirnos?', texto: 'Cuéntanos por WhatsApp', mensaje: 'Hola, estoy en la web y quiero cotizar.' },
 };
 const { gancho = 'inicio' } = Astro.props as { gancho?: keyof typeof GANCHOS };
 const g = GANCHOS[gancho];
@@ -51,7 +53,7 @@ const waGancho = enlaceWhatsApp(g.mensaje);
         <li class="pt-2"><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/precios/">Precios</a></li>
         <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/equipos/">Equipos en venta</a></li>
         <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/herramientas/">Calculadoras</a></li>
-        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/escuelita/">La escuelita</a></li><li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/seguimiento/">Seguimiento de mi servicio</a></li>
+        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/escuelita/">La escuelita</a></li><li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/nosotros/">Nosotros</a></li><li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/seguimiento/">Seguimiento de mi servicio</a></li>
       </ul>
     </div>
   </div>
@@ -81,7 +83,7 @@ const waGancho = enlaceWhatsApp(g.mensaje);
 </div>
 
 <div id="barra-movil" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_auto_auto] gap-2 border-t border-azul/10 bg-white/95 px-3 pt-2.5 shadow-[0_-8px_24px_rgba(6,31,63,.12)] backdrop-blur transition-transform duration-300 md:hidden" style="padding-bottom:max(.65rem, env(safe-area-inset-bottom))">
-  <a href="/#reservar" class="grid min-h-12 place-items-center rounded-full bg-amarillo px-5 text-base font-extrabold text-azul-noche active:scale-[.98]">Reservar visita</a>
+  <a href="/cotizar/" class="grid min-h-12 place-items-center rounded-full bg-amarillo px-5 text-base font-extrabold text-azul-noche active:scale-[.98]">Cotizar mi servicio</a>
   <a href={tel} aria-label="Llamar ahora" class="grid size-12 place-items-center rounded-full bg-azul text-white active:scale-95"><Icono paths={ICONO_TEL} class="size-6" /></a>
   <a href={waGancho} aria-label="Escribir por WhatsApp" class="grid size-12 place-items-center rounded-full bg-[#25d366] text-white active:scale-95"><Icono paths={ICONO_WA} class="size-6" /></a>
 </div>

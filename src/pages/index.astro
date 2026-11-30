@@ -1,22 +1,15 @@
 ---
+// Inicio: portada, servicios y enlaces de acción. Lo demás tiene su página: /cotizar/, /precios/, /equipos/, /herramientas/, /escuelita/ y /nosotros/.
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
 import IconoKarateka from '../components/IconoKarateka.astro';
-import Karateka from '../components/Karateka.astro';
-import CinturonDivisor from '../components/CinturonDivisor.astro';
-import { NEGOCIO, enlaceWhatsApp, telefonoLlamada, telefonoVisible } from '../datos/negocio';
-import { CATEGORIAS, CATEGORIAS_FORM, MAPA_SERVICIOS, DESTACADOS, GUIAS, CORTO, PREVIA } from '../datos/servicios';
-import { RESULTADOS, PROVISIONAL } from '../datos/resultados';
+import { enlaceWhatsApp, telefonoLlamada } from '../datos/negocio';
+import { CATEGORIAS, DESTACADOS, GUIAS, CORTO } from '../datos/servicios';
+import { PROVISIONAL } from '../datos/resultados';
 import { REDES } from '../datos/redes';
-import { CHEQUEO, rd } from '../datos/precios';
-import { EQUIPOS } from '../datos/equipos';
 import { PROMOCIONES } from '../datos/promociones';
-import { DUENO } from '../datos/equipo';
-import { ENLACE_GOOGLE } from '../datos/resenas';
-import Sintomas from '../components/Sintomas.astro';
-import { TEMA_AIRES } from '../datos/escuelita';
 
 // La urgencia llega con una plantilla para completar: el dueño recibe lo esencial sin preguntar.
 const wa = enlaceWhatsApp('*URGENCIA*\n\n*Problema:* \n\n*Ciudad y sector:* \n\n*Nombre:* ');
@@ -30,28 +23,11 @@ const SLIDES = [
   { src: '/img/hero/diagnostico.webp', pos: '50% 40%', cat: 'Electricidad', titulo: 'Diagnóstico con instrumentos de medición', alt: 'Mano sosteniendo un multímetro midiendo una instalación eléctrica' },
   { src: '/img/hero/calentador.webp', pos: '50% 35%', cat: 'Agua y gas', titulo: 'Instalación de calentadores de agua', alt: 'Calentador de agua eléctrico con pantalla digital instalado' },
 ];
-const pasos = [
-  { t: 'Cuéntanos qué necesitas', d: 'Selecciona el servicio e indícanos tu ciudad. Toma un minuto.' },
-  { t: 'Te escribimos por WhatsApp', d: 'Confirmamos el día y la franja que mejor te quede.' },
-  { t: 'Visitamos y diagnosticamos', d: 'Un técnico va a donde estás, revisa y te explica qué hay que hacer.' },
-  { t: 'Trabajo hecho y probado', d: 'Resolvemos el problema y dejamos todo funcionando.' },
-];
-const preguntas = [
-  { p: '¿Tienen local? ¿Dónde atienden?', r: 'No tenemos local: vamos a donde estás. Damos servicio en todo el país; indícanos tu ciudad en el formulario y te confirmamos la disponibilidad y el día de la visita.' },
-  { p: '¿Cómo reservo una visita?', r: 'Llena el formulario de esta página. Al enviarlo se abre WhatsApp con tus datos ya escritos; solo pulsas enviar y te confirmamos por ahí.' },
-  { p: '¿Atienden urgencias?', r: 'Sí: si huele a gas, hay un corto o te quedaste sin luz, usa el botón de urgencias (te abre WhatsApp con tres datos para completar) o llámanos. Si no contestamos enseguida es porque estamos en un trabajo; te respondemos apenas podamos.' },
-  { p: '¿Atienden proyectos residenciales y comerciales?', r: 'Sí, ambos. Instalamos y damos mantenimiento en viviendas, apartamentos, oficinas, locales comerciales y edificios.' },
-  { p: '¿Cuánto cuesta?', r: 'En la página de precios están las tarifas de referencia de instalación, mantenimiento y desinstalación de aires split (solo mano de obra). Para otros trabajos escríbenos y te cotizamos.' },
-  { p: '¿Qué pasa si algo no queda bien?', r: 'Escríbenos y lo revisamos. El trabajo tiene garantía de satisfacción; su alcance y sus plazos se te detallan al confirmar cada servicio, antes de empezar.' },
-  { p: '¿Cómo sigo el estado de mi servicio?', r: 'Al reservar recibes un código (por ejemplo PRS-AB12-CD34). Con él, en la página de seguimiento ves si tu solicitud está recibida, confirmada, con el técnico en camino o terminada.' },
-  { p: '¿Las opiniones de la web son reales?', r: 'Sí. Cada reseña la escribe el propio cliente con un enlace personal que enviamos al terminar su servicio. Nosotros solo decidimos si se publica; no podemos editar lo que dice.' },
-  { p: '¿Qué marcas de aire acondicionado atienden?', r: 'Trabajamos con los equipos más comunes del mercado. Cuéntanos la marca y el modelo en el formulario y te confirmamos.' },
-];
 ---
 <Base
   noindex={PROVISIONAL}
-  titulo="PRS Electrics | Electricidad, aires acondicionados y más. Reserva en línea"
-  descripcion="Instalación, mantenimiento y reparación de aires acondicionados, electricidad, inversores, plomería, calentadores y controles de acceso. Reserva tu visita en un minuto."
+  titulo="PRS Electrics | Electricidad, aires acondicionados y más. Cotiza en línea"
+  descripcion="Instalación, mantenimiento y reparación de aires acondicionados, electricidad, inversores, plomería, calentadores y controles de acceso. Solicita tu cotización en un minuto."
 >
   <Encabezado />
 
@@ -72,9 +48,9 @@ const preguntas = [
             Aires acondicionados, electricidad, calentadores e inversores en todo el país, con precios publicados y garantía de satisfacción.
           </p>
           <div style="--i:3" class="entra mt-9">
-            <a href="#reservar" class="inline-flex w-full items-center justify-center rounded-full bg-amarillo px-9 py-4 text-base font-extrabold text-azul-noche shadow-lg shadow-amarillo/25 transition hover:brightness-95 active:scale-[.98] sm:w-auto">Cotizar mi servicio</a>
+            <a href="/cotizar/" class="inline-flex w-full items-center justify-center rounded-full bg-amarillo px-9 py-4 text-base font-extrabold text-azul-noche shadow-lg shadow-amarillo/25 transition hover:brightness-95 active:scale-[.98] sm:w-auto">Cotizar mi servicio</a>
             <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-white/75">
-              <a href="#diagnostico" class="inline-flex min-h-11 items-center underline-offset-4 transition hover:text-white hover:underline">¿Tu aire falla? Mira por qué →</a>
+              <a href="/escuelita/#diagnostico" class="inline-flex min-h-11 items-center underline-offset-4 transition hover:text-white hover:underline">¿Tu aire falla? Mira por qué →</a>
               <a href={wa} class="inline-flex min-h-11 items-center gap-1.5 underline-offset-4 transition hover:text-white hover:underline"><Icono paths={['M13 2 3 14h9l-1 8 10-12h-9l1-8z']} class="size-4 text-amarillo" />¿Urgencia? Escríbenos ahora</a>
             </p>
           </div>
@@ -133,48 +109,6 @@ const preguntas = [
       </ul>
     </section>
 
-    <!-- Diagnóstico rápido: el selector de síntomas de La escuelita, a la vista desde la portada (quien llega con un aire fallando lo resuelve aquí) -->
-    <section id="diagnostico" class="scroll-mt-16 bg-white py-20 md:py-24">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="revelar max-w-2xl">
-          <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Diagnóstico rápido</p>
-          <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">¿Qué le pasa a tu aire?</h2>
-          <p class="mt-4 text-lg text-tinta/70">Elige el síntoma y mira las causas más comunes, antes de llamar a nadie.</p>
-        </div>
-        <Sintomas lista={TEMA_AIRES.sintomas} tarjeta="bg-hielo" prefijo={TEMA_AIRES.prefijo} chequeo={TEMA_AIRES.chequeo} />
-        <p class="mt-8 text-tinta/70">¿Otro equipo? La escuelita también explica <a href="/escuelita/" class="font-extrabold text-azul underline underline-offset-4">calentadores, electricidad, inversores y agua y gas →</a></p>
-      </div>
-    </section>
-
-        <!-- Lema: cinta negra. Es la expresión de su Instagram con más alcance (sus 4 publicaciones con más «me gusta»). La lista sale de sus propios criterios publicados. -->
-    <section id="cinta-negra" class="relative overflow-hidden bg-[#05080f] text-white" aria-labelledby="titulo-cinta">
-      <CinturonDivisor />
-      <Karateka class="pointer-events-none absolute -bottom-3 right-6 hidden h-[40%] opacity-[.13] lg:block" />
-      <div class="relative mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-24 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:pb-20 lg:pt-28">
-        <div class="revelar">
-          <p class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.25em] text-amarillo sm:text-sm"><IconoKarateka class="size-5" /> La escuelita de PRS</p>
-          <h2 id="titulo-cinta" class="mt-4 font-heading text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl">Somos <span class="text-amarillo">cinta negra</span> en climatización.</h2>
-          <p class="mt-5 max-w-md text-lg text-white/75">Un trabajo bien hecho se nota. Así lo hacemos en cada instalación, y así puedes comprobar que tu técnico también lo hizo bien.</p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#reservar" class="rounded-full bg-amarillo px-7 py-4 text-center font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar mi servicio</a>
-            <a href="#trabajos" class="rounded-full border border-white/30 px-7 py-4 text-center font-bold transition hover:bg-white/10 active:scale-[.98]">Ver trabajos reales</a>
-          </div>
-        </div>
-        <div class="revelar">
-          <h3 class="text-xs font-bold uppercase tracking-[.2em] text-white/60">Así se hace bien una instalación</h3>
-          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
-            {['Espacio entre la pared y la unidad interior', 'Equipo bien fijo y nivelado', 'Hueco de la pared bien tapado', 'Sifón en la tubería', 'Vacío al sistema', 'Buen desagüe'].map((t) => (
-              <li class="flex items-start gap-3 rounded-2xl bg-white/[.06] p-4 ring-1 ring-white/10">
-                <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-amarillo text-azul-noche"><Icono paths={['M5 12l5 5L20 7']} class="size-4" /></span>
-                <span class="font-semibold leading-snug">{t}</span>
-              </li>
-            ))}
-          </ul>
-          <a href="/escuelita/" class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-amarillo underline-offset-4 hover:underline">Entra a la escuelita: causas de fallas, consejos y videos →</a>
-        </div>
-      </div>
-    </section>
-
     <!-- Promociones: vacía hasta que haya una real (src/datos/promociones.ts) -->
     {PROMOCIONES.length > 0 && (
       <section id="promociones" class="bg-amarillo" aria-label="Promociones">
@@ -186,7 +120,7 @@ const preguntas = [
                 <h3 class="mt-2 font-heading text-xl font-extrabold">{p.titulo}</h3>
                 <p class="mt-1 text-white/80">{p.texto}</p>
               </div>
-              <a href="#reservar" data-servicio="No estoy seguro / otro" data-detalle={p.detalle} class="shrink-0 rounded-full bg-amarillo px-6 py-3.5 text-center font-extrabold text-azul-noche transition hover:brightness-95">Aprovechar</a>
+              <a href={`/cotizar/?servicio=${encodeURIComponent('No estoy seguro / otro')}&detalle=${encodeURIComponent(p.detalle ?? '')}`} class="shrink-0 rounded-full bg-amarillo px-6 py-3.5 text-center font-extrabold text-azul-noche transition hover:brightness-95">Aprovechar</a>
             </article>
           ))}
         </div>
@@ -210,7 +144,7 @@ const preguntas = [
               {(DESTACADOS[c.id] ?? []).map((d) => <li class="flex gap-3 leading-snug"><span class="mt-[.55rem] size-1.5 shrink-0 rounded-full bg-amarillo ring-2 ring-amarillo/30"></span>{d}</li>)}
             </ul>
             <div class="mt-auto flex flex-wrap items-center justify-between gap-x-5 gap-y-3 pt-8">
-              <a href="#reservar" data-categoria={c.id} class="rounded-full bg-azul px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-azul-oscuro active:scale-[.98]">Cotizar {CORTO[c.id] ?? c.titulo.toLowerCase()}</a>
+              <a href={`/cotizar/?categoria=${c.id}`} class="rounded-full bg-azul px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-azul-oscuro active:scale-[.98]">Cotizar {CORTO[c.id] ?? c.titulo.toLowerCase()}</a>
               {GUIAS[c.id] && <a href={GUIAS[c.id].enlace} class="inline-flex min-h-11 items-center text-sm font-bold text-azul underline-offset-4 hover:underline">{GUIAS[c.id].texto} →</a>}
             </div>
           </article>
@@ -229,18 +163,19 @@ const preguntas = [
       </div>
     </section>
 
-    <!-- Explora: lo que antes estaba apilado en la portada vive en su propia página -->
+    <!-- Explora: enlaces de acción hacia las demás pestañas -->
     <section class="bg-hielo py-20 md:py-24" aria-label="Más sobre PRS Electrics">
       <div class="mx-auto max-w-6xl px-5">
         <div class="revelar max-w-2xl">
-          <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Antes de decidir</p>
-          <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">Herramientas para decidir bien.</h2>
+          <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Explora</p>
+          <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">Precios, equipos y guías, cada uno en su lugar.</h2>
         </div>
-        <ul class="mt-10 grid gap-5 md:grid-cols-3">
+        <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ['Precios claros', 'Tarifas de instalación, mantenimiento y desinstalación de aires, y el chequeo.', '/precios/', ['M12 2v20', 'M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6']],
+            ['Precios', 'Tarifas de instalación, mantenimiento y desinstalación de aires, y el chequeo.', '/precios/', ['M12 2v20', 'M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6']],
             ['Equipos en venta', 'Aires, calentadores, inversores y accesorios, con instalación profesional.', '/equipos/', ['M12 22v-5', 'M9 8V2', 'M15 8V2', 'M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z']],
             ['Calculadoras', 'Qué capacidad de aire necesita tu espacio y cuánta electricidad consume.', '/herramientas/', ['M4 4h16v16H4z', 'M8 8h8', 'M8 12h2', 'M14 12h2', 'M8 16h2', 'M14 16h2']],
+            ['La escuelita', 'Qué le pasa a tu equipo, cómo se instala bien y consejos prácticos.', '/escuelita/', ['M22 10 12 5 2 10l10 5 10-5z', 'M6 12v5c3 2 9 2 12 0v-5']],
           ].map(([t, d, h, ic]) => (
             <li class="revelar">
               <a href={h} class="group flex h-full flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgba(6,31,63,.06),0_16px_36px_-20px_rgba(6,31,63,.28)] ring-1 ring-azul/10 transition duration-300 hover:-translate-y-1">
@@ -252,271 +187,7 @@ const preguntas = [
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-
-        <!-- Cómo funciona -->
-    <section id="como-funciona" class="bg-azul-noche py-24 text-white md:py-28">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="revelar max-w-2xl">
-          <p class="text-sm font-extrabold uppercase tracking-widest text-amarillo">Proceso</p>
-          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">De tu solicitud al trabajo terminado.</h2>
-        </div>
-        <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {pasos.map((p, i) => (
-            <li class="revelar rounded-2xl bg-white/[.06] p-6 ring-1 ring-white/10">
-              <span class="grid size-10 place-items-center rounded-full bg-amarillo font-heading text-lg font-extrabold text-azul-noche">{i + 1}</span>
-              <h3 class="mt-4 text-lg font-extrabold">{p.t}</h3>
-              <p class="mt-1 text-sm text-white/75">{p.d}</p>
-            </li>
-          ))}
-        </ol>
-        <p class="mt-8 text-white/75">¿Ya reservaste? <a href="/seguimiento/" class="font-extrabold text-amarillo underline underline-offset-4">Consulta el estado de tu servicio con tu código →</a></p>
-      </div>
-    </section>
-
-    <!-- Reserva -->
-    <section id="reservar" class="mx-auto max-w-6xl px-5 py-24 md:py-28">
-      <div class="grid gap-10 lg:grid-cols-[1fr_1.15fr]">
-        <div class="revelar lg:sticky lg:top-28 lg:self-start">
-          <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Cotización</p>
-          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Solicita tu cotización.</h2>
-          <p class="mt-4 text-lg text-tinta/70">Completa los datos y envía tu solicitud: se abre WhatsApp con el mensaje ya redactado y te confirmamos la fecha y la hora.</p>
-          <ul class="mt-6 space-y-3 text-tinta/80">
-            <li class="flex gap-3"><span class="font-extrabold text-azul">1.</span> Indica el servicio y cuéntanos el caso.</li>
-            <li class="flex gap-3"><span class="font-extrabold text-azul">2.</span> Dinos en qué ciudad estás y qué día te conviene.</li>
-            <li class="flex gap-3"><span class="font-extrabold text-azul">3.</span> Envía por WhatsApp y espera nuestra confirmación.</li>
-          </ul>
-          {NEGOCIO.horario && <p class="mt-6 rounded-xl bg-hielo p-4 text-sm font-semibold text-azul-oscuro">Horario: {NEGOCIO.horario}</p>}
-        </div>
-
-        <form id="reserva" data-mapa={JSON.stringify(MAPA_SERVICIOS)} class="revelar space-y-5 rounded-3xl border border-azul/15 bg-hielo p-5 shadow-sm sm:p-8" novalidate>
-          <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
-          <fieldset id="categoria" class="rounded-xl transition-shadow">
-            <legend class="mb-2 text-sm font-bold">1. ¿Qué tipo de servicio necesitas?</legend>
-            <div class="grid grid-cols-2 gap-2">
-              {CATEGORIAS_FORM.map((c) => (
-                <label class="cursor-pointer"><input type="radio" name="categoria" value={c.id} class="peer sr-only" /><span class="flex min-h-12 items-center justify-center rounded-xl border border-azul/20 bg-white px-3 py-2 text-center text-sm font-bold transition duration-200 active:scale-[.97] peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">{c.titulo}</span></label>
-              ))}
-            </div>
-          </fieldset>
-          <div id="paso-servicios" class="plegable !m-0 rounded-xl transition-shadow" data-abierto="false" inert>
-            <div class="plegable-in">
-              <fieldset class="pb-5">
-                <legend class="mb-2 text-sm font-bold">2. ¿Qué necesitas exactamente? <span class="font-normal text-tinta/60">(marca todo lo que necesites)</span></legend>
-                {CATEGORIAS_FORM.map((c) => (
-                  <div data-cat={c.id} class="plegable !m-0" data-abierto="false" inert>
-                    <div class="plegable-in">
-                      <div class="space-y-4">
-                        {c.grupos.map((g) => (
-                          <div>
-                            {g.titulo && <p class="mb-2 text-xs font-extrabold uppercase tracking-widest text-azul">{g.titulo}</p>}
-                            <div class="grid gap-2 sm:grid-cols-2">
-                              {g.opciones.map((sv, k) => (
-                                <label class="cursor-pointer" style={"--i:" + k}><input type="checkbox" name="servicio" value={sv} class="peer sr-only" /><span class="flex min-h-12 items-center gap-3 rounded-xl border border-azul/20 bg-white px-4 py-2.5 text-sm font-semibold leading-snug transition duration-200 active:scale-[.98] peer-checked:border-azul peer-checked:bg-azul/10 peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo"><span class="chk"></span>{sv}</span></label>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </fieldset>
-            </div>
-          </div>
-          <fieldset>
-            <legend class="mb-1.5 text-sm font-bold">Tipo de inmueble</legend>
-            <div class="grid grid-cols-2 gap-3">
-              <label class="cursor-pointer"><input type="radio" name="lugar" value="Residencial (casa o apartamento)" class="peer sr-only" checked /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold transition duration-200 active:scale-[.97] peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Residencial<small class="block text-xs font-normal opacity-75">Casa o apartamento</small></span></label>
-              <label class="cursor-pointer"><input type="radio" name="lugar" value="Comercial (negocio u oficina)" class="peer sr-only" /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold transition duration-200 active:scale-[.97] peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Comercial<small class="block text-xs font-normal opacity-75">Negocio u oficina</small></span></label>
-            </div>
-          </fieldset>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label for="fecha" class="mb-1.5 block text-sm font-bold">Día preferido <span class="font-normal text-tinta/60">(opcional)</span></label>
-              <input id="fecha" name="fecha" type="date" aria-describedby="fecha-ayuda" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
-              <p id="fecha-ayuda" class="mt-1.5 text-xs text-tinta/60">Desde mañana. Para algo urgente usa <a href={wa} target="_blank" rel="noopener" class="font-bold text-azul underline underline-offset-2">Escribir urgencia</a>.</p>
-            </div>
-            <div>
-              <label for="franja" class="mb-1.5 block text-sm font-bold">Franja</label>
-              <select id="franja" name="franja" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3">
-                <option>Mañana</option><option>Tarde</option><option>Lo antes posible</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label for="sector" class="mb-1.5 block text-sm font-bold">Ciudad y sector</label>
-            <input id="sector" name="sector" type="text" required autocomplete="street-address" placeholder="Ej.: Naco, Santo Domingo" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
-          </div>
-          <div>
-            <label for="referencia" class="mb-1.5 block text-sm font-bold">Punto de referencia <span class="font-normal text-tinta/60">(opcional)</span></label>
-            <textarea id="referencia" name="referencia" rows="2" style="min-height:4.25rem" placeholder="Ej.: Av. Tiradentes esq. Gustavo Mejía Ricart, frente al colmado, edificio azul, 3er piso" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3"></textarea>
-          </div>
-          <fieldset id="ubicacion">
-            <legend class="mb-1 text-sm font-bold">Ubicación en el mapa <span class="font-normal text-tinta/60">(opcional)</span></legend>
-            <p class="mb-2 text-xs text-tinta/60">Marca el lugar exacto para que el técnico llegue más fácil. Puedes enviar sin hacerlo.</p>
-            <div id="ubic-btn-caja" class="plegable !m-0" data-abierto="true">
-              <div class="plegable-in">
-                <button type="button" id="ubic-mapa-btn" class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-azul bg-white px-4 text-sm font-bold text-azul transition duration-200 hover:bg-azul hover:text-white active:scale-[.98]"><Icono paths={['M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z', 'M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z']} class="size-5" />Elegir ubicación en el mapa</button>
-              </div>
-            </div>
-            <div id="ubic-ok-caja" class="plegable !m-0" data-abierto="false" inert>
-              <div class="plegable-in">
-                <div class="overflow-hidden rounded-2xl bg-white ring-2 ring-azul">
-                  <div id="ubic-mini" class="h-36 w-full bg-hielo" aria-hidden="true"></div>
-                  <div class="flex flex-wrap items-center justify-between gap-3 p-3">
-                    <p class="flex items-center gap-2 text-sm font-bold text-azul-oscuro"><span class="grid size-6 place-items-center rounded-full bg-azul text-white"><Icono paths={['M5 12l5 5L20 7']} class="size-4" /></span><span id="ubic-ok-texto">Ubicación elegida</span></p>
-                    <span class="flex gap-2"><button type="button" id="ubic-cambiar" class="rounded-full border border-azul/30 px-4 py-2 text-sm font-bold text-azul transition hover:bg-azul hover:text-white active:scale-95">Cambiar</button><button type="button" id="ubic-quitar" class="rounded-full px-4 py-2 text-sm font-bold text-tinta/60 transition hover:bg-red-50 hover:text-red-600 active:scale-95">Quitar</button></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p class="mt-2 text-xs text-tinta/60">Tu ubicación solo se incluye en el mensaje que tú envías por WhatsApp.</p>
-          </fieldset>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label for="nombre" class="mb-1.5 block text-sm font-bold">Tu nombre</label>
-              <input id="nombre" name="nombre" type="text" required autocomplete="name" placeholder="Ej.: María Rodríguez" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
-            </div>
-            <div>
-              <label for="telefono" class="mb-1.5 block text-sm font-bold">Tu teléfono</label>
-              <input id="telefono" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Ej.: 809 555 0123" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
-            </div>
-          </div>
-          <!-- «Ten esto a mano»: cambia según la categoría elegida (datos en PREVIA). Va justo antes del campo donde el cliente lo escribe. Cerrado en móvil; abierto (en dos columnas) en pantallas grandes. -->
-          <div id="previa" class="plegable !m-0" data-abierto="false" inert>
-            <div class="plegable-in">
-              {CATEGORIAS_FORM.map((c) => PREVIA[c.id] && (
-                <div data-previa={c.id} data-ejemplo={PREVIA[c.id].ejemplo} class="plegable !m-0" data-abierto="false" inert>
-                  <div class="plegable-in">
-                    <details class="previa suave mb-5 rounded-2xl border border-azul/15 bg-white p-4 sm:p-5">
-                      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-base font-extrabold text-azul-oscuro">
-                        <span>{PREVIA[c.id].titulo}: ten esto a mano <span class="block text-xs font-semibold text-tinta/60 [.previa[open]_&]:hidden">{PREVIA[c.id].resumen}</span><span class="hidden text-xs font-semibold text-tinta/60 [.previa[open]_&]:block">Cuéntalo abajo, en tu mensaje, y cotizamos más rápido</span></span>
-                        <span class="grid size-7 shrink-0 place-items-center rounded-full bg-hielo text-lg font-bold leading-none text-azul" aria-hidden="true"><span class="[.previa[open]_&]:hidden">+</span><span class="hidden [.previa[open]_&]:inline">−</span></span>
-                      </summary>
-                      <ol class="mt-4 space-y-3 lg:grid lg:grid-cols-2 lg:gap-x-6 lg:space-y-0 lg:gap-y-4">
-                        {PREVIA[c.id].items.map(([t, d], i) => (
-                          <li class="flex gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-amarillo text-sm font-extrabold text-azul-noche">{i + 1}</span><span><span class="block text-sm font-bold">{t}</span><span class="text-sm text-tinta/70">{d}</span></span></li>
-                        ))}
-                      </ol>
-                    </details>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <label for="detalle" class="mb-1.5 block text-sm font-bold">Cuéntanos el problema <span class="font-normal text-tinta/60">(opcional)</span></label>
-            <textarea id="detalle" name="detalle" rows="3" placeholder="Ej.: Mi mini split de 12,000 BTU en la sala no enfría y gotea. Es en un segundo piso." class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3"></textarea>
-          </div>
-          <div id="progreso" class="rounded-2xl bg-white p-4 ring-1 ring-azul/15" aria-live="polite">
-            <div class="flex items-center justify-between gap-3">
-              <p id="progreso-texto" class="text-sm font-bold text-azul-oscuro">Te faltan 5 datos para enviar</p>
-              <span id="progreso-num" class="shrink-0 text-xs font-bold text-tinta/60">0 de 5</span>
-            </div>
-            <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-azul/10"><div id="progreso-barra" class="h-full w-0 rounded-full bg-azul transition-[width] duration-500 ease-out"></div></div>
-            <div id="faltan-caja" class="plegable !m-0" data-abierto="true">
-              <div class="plegable-in">
-                <ul id="faltan" class="mt-3 space-y-1">
-                  <li data-req="categoria"><button type="button" data-ir="categoria" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left text-sm transition hover:bg-hielo"><span class="chk"></span><span class="txt font-semibold">Tipo de servicio</span></button></li>
-                  <li data-req="servicio"><button type="button" data-ir="servicio" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left text-sm transition hover:bg-hielo"><span class="chk"></span><span class="txt font-semibold">Qué necesitas exactamente</span></button></li>
-                  <li data-req="sector"><button type="button" data-ir="sector" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left text-sm transition hover:bg-hielo"><span class="chk"></span><span class="txt font-semibold">Ciudad y sector</span></button></li>
-                  <li data-req="nombre"><button type="button" data-ir="nombre" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left text-sm transition hover:bg-hielo"><span class="chk"></span><span class="txt font-semibold">Tu nombre</span></button></li>
-                  <li data-req="telefono"><button type="button" data-ir="telefono" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left text-sm transition hover:bg-hielo"><span class="chk"></span><span class="txt font-semibold">Tu teléfono (10 dígitos)</span></button></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div id="error-caja" class="plegable !m-0" data-abierto="false" inert><div class="plegable-in"><div class="pb-5"><p id="error" class="rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p></div></div></div>
-          <div id="listo-caja" class="plegable !m-0" data-abierto="false" inert><div class="plegable-in"><div class="pb-5"><div id="listo" class="rounded-xl bg-white p-4 text-sm ring-2 ring-azul" role="status">
-            <p class="font-extrabold text-azul-oscuro">¡Listo! Se abrió WhatsApp con tu solicitud.</p>
-            <p class="mt-1 text-tinta/75">Pulsa <strong>enviar</strong> allá para que la recibamos. ¿No se abrió?</p>
-            <p id="codigo-seg" class="mt-3 hidden rounded-lg bg-hielo p-3">Tu código: <strong data-cod class="tracking-widest text-azul-oscuro"></strong> · <a href="/seguimiento/" class="font-bold text-azul underline underline-offset-4">Ver el estado de tu servicio</a></p>
-            <div class="mt-3 flex flex-wrap gap-2"><a id="reabrir" href="#" target="_blank" rel="noopener" class="rounded-full bg-azul px-4 py-2 font-bold text-white">Abrir WhatsApp</a><button id="copiar" type="button" class="rounded-full border border-azul/30 px-4 py-2 font-bold text-azul">Copiar mensaje</button></div>
-          </div></div></div></div>
-          <button id="enviar" type="submit" data-listo="false" aria-disabled="true" class="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-azul px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-azul/25 transition hover:bg-azul-oscuro active:scale-[.98] disabled:opacity-70">
-            <span id="enviar-icono" class="contents"><Icono paths={['M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z']} class="size-5" /></span><svg id="enviar-giro" class="hidden size-5 animate-spin motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" /></svg> <span id="enviar-texto">Completa 5 datos para enviar</span>
-          </button>
-          <p class="text-center text-xs text-tinta/60">No pedimos pago para reservar. Tus datos solo se usan para coordinar la visita.</p>
-        </form>
-      </div>
-    </section>
-
-    <!-- Trabajos: fotos reales de su Instagram -->
-    <section id="trabajos" class="bg-hielo py-24 md:py-28">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="revelar max-w-2xl">
-          <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Portafolio</p>
-          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Trabajo real, a la vista.</h2>
-          <p class="mt-4 text-lg text-tinta/70">Instalaciones, diagnósticos y reparaciones de nuestro equipo, tal como quedaron. Toca una imagen para ver el video completo en Instagram.</p>
-        </div>
-        <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-          {NEGOCIO.fotos.map((fo) => (
-            <li class="revelar">
-              <a href={fo.enlace} target="_blank" rel="noopener" class="group relative block aspect-square overflow-hidden rounded-2xl bg-azul-oscuro ring-1 ring-azul/10">
-                <img src={fo.src} alt={fo.titulo} width="640" height="640" loading="lazy" class="size-full object-cover transition duration-700 group-hover:scale-105" />
-                <span class="absolute inset-0 bg-gradient-to-t from-azul-noche/90 via-transparent to-transparent"></span>
-                <span class="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
-                  <span class="inline-block rounded-full bg-amarillo px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-azul-noche sm:text-xs">{fo.cat}</span>
-                  <span class="mt-1.5 block text-sm font-bold leading-snug text-white sm:text-base">{fo.titulo}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a href={NEGOCIO.instagram} target="_blank" rel="noopener" class="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-azul px-6 py-3 font-extrabold text-azul transition hover:bg-azul hover:text-white">Ver más en {NEGOCIO.instagramUsuario}</a>
-      </div>
-    </section>
-
-    <!-- Quién te atiende (solo si hay datos reales en src/datos/equipo.ts) -->
-    {DUENO && (
-      <section id="equipo" class="bg-white py-24 md:py-28">
-        <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[.9fr_1.1fr]">
-          <div class="revelar overflow-hidden rounded-3xl shadow-[0_30px_60px_-30px_rgba(6,31,63,.5)] ring-1 ring-azul/10">
-            <img src={DUENO.foto} alt={DUENO.alt} width="800" height="1000" loading="lazy" class="aspect-[4/5] w-full object-cover" />
-          </div>
-          <div class="revelar">
-            <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Quién te atiende</p>
-            <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">{DUENO.nombre}</h2>
-            <p class="mt-2 font-semibold text-azul">{DUENO.rol}</p>
-            <p class="mt-6 text-lg leading-relaxed text-tinta/75">{DUENO.texto}</p>
-            <ul class="mt-6 space-y-2 text-tinta/80">
-              <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-amarillo"></span>Hablas directamente con quien hace el trabajo.</li>
-              <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-amarillo"></span>Te explicamos qué se va a hacer y cuánto cuesta antes de empezar.</li>
-            </ul>
-            <a href="#reservar" class="mt-8 inline-block rounded-full bg-azul px-7 py-4 font-extrabold text-white transition hover:bg-azul-oscuro active:scale-[.98]">Cotizar con nosotros</a>
-          </div>
-        </div>
-      </section>
-    )}
-
-    <!-- Opiniones: solo de clientes reales (enlace único tras el servicio) y aprobadas por el dueño. Se cargan de /api/resenas; sin reseñas la sección no aparece. -->
-    <section id="opiniones" class="hidden bg-hielo py-24 md:py-28">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="flex flex-wrap items-end justify-between gap-6">
-          <div class="max-w-2xl">
-            <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Opiniones verificadas</p>
-            <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">Lo dicen quienes ya nos contrataron.</h2>
-          </div>
-          <p id="op-resumen" class="rounded-2xl bg-white px-6 py-4 font-heading shadow-sm ring-1 ring-azul/10"><span id="op-media" class="text-4xl font-extrabold text-azul"></span><span class="ml-1 text-amarillo" aria-hidden="true">★</span><span id="op-total" class="mt-0.5 block text-sm font-semibold text-tinta/60"></span></p>
-        </div>
-        <ul id="op-lista" class="mt-12 grid gap-6 md:grid-cols-3"></ul>
-        <p class="mt-8 max-w-2xl text-sm text-tinta/60">Cada reseña la escribe el cliente con un enlace personal que enviamos al terminar su servicio. Nosotros solo decidimos si se publica: no editamos su texto.</p>
-        {ENLACE_GOOGLE && <a href={ENLACE_GOOGLE} target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full border-2 border-azul px-6 py-3 font-extrabold text-azul transition hover:bg-azul hover:text-white">Ver todas las reseñas en Google</a>}
-      </div>
-    </section>
-
-    <!-- Preguntas -->
-    <section id="preguntas" class="mx-auto max-w-3xl px-5 py-24 md:py-28">
-      <h2 class="revelar text-3xl font-extrabold sm:text-4xl">Preguntas frecuentes</h2>
-      <div class="mt-8 divide-y divide-azul/10 border-y border-azul/10">
-        {preguntas.map((q) => (
-          <details class="suave group">
-            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold">{q.p}<span class="grid size-7 shrink-0 place-items-center rounded-full bg-hielo text-azul transition group-open:rotate-45">+</span></summary>
-            <p class="mt-3 text-tinta/75">{q.r}</p>
-          </details>
-        ))}
+        <p class="revelar mt-8 text-tinta/70">¿Quieres ver trabajos reales y opiniones de clientes? <a href="/nosotros/" class="font-extrabold text-azul underline underline-offset-4">Conoce a PRS Electrics →</a></p>
       </div>
     </section>
 
@@ -525,11 +196,11 @@ const preguntas = [
       <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 md:flex-row md:items-center">
         <div>
           <p class="text-sm font-extrabold uppercase tracking-[.2em] text-amarillo">Sin pagar para reservar</p>
-          <h2 class="mt-2 text-3xl font-extrabold">Reserva hoy. Sigue cada paso con tu código.</h2>
+          <h2 class="mt-2 text-3xl font-extrabold">Cotiza hoy. Sigue cada paso con tu código.</h2>
           <p class="mt-1 text-white/80">Te confirmamos por WhatsApp y ves el estado de tu servicio en cualquier momento.</p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="#reservar" class="rounded-full bg-amarillo px-7 py-3.5 font-extrabold text-azul-noche transition hover:brightness-95">Reservar visita</a>
+          <a href="/cotizar/" class="rounded-full bg-amarillo px-7 py-3.5 font-extrabold text-azul-noche transition hover:brightness-95">Cotizar mi servicio</a>
           <a href={waGeneral} class="rounded-full border border-white/40 px-7 py-3.5 font-bold transition hover:bg-white/10">Hablar por WhatsApp</a>
         </div>
       </div>
@@ -538,406 +209,13 @@ const preguntas = [
         {REDES.filter((r) => r.id !== 'whatsapp').map((r) => <a href={r.enlace} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 font-bold text-white ring-1 ring-white/25 transition hover:bg-amarillo hover:text-azul-noche"><Icono paths={r.icono} class="size-5" />{r.texto}</a>)}
       </div>
     </section>
+
   </main>
 
   <Pie />
 
-  <!-- Selector de ubicación: mapa de OpenStreetMap (Leaflet), sin claves; la ubicación se envía como enlace de Google Maps -->
-  <dialog id="dlg-mapa" aria-labelledby="mapa-titulo" class="m-auto h-[100dvh] max-h-none w-full max-w-none overflow-hidden bg-white p-0 text-tinta shadow-2xl sm:h-[min(44rem,92dvh)] sm:max-w-3xl sm:rounded-3xl">
-    <div class="flex h-full flex-col">
-      <div class="flex items-center justify-between gap-3 border-b border-azul/10 px-4 py-3 sm:px-5">
-        <h2 id="mapa-titulo" class="font-heading text-lg font-extrabold sm:text-xl">Elige tu ubicación</h2>
-        <button type="button" id="mapa-cerrar" aria-label="Cerrar el mapa" class="grid size-11 place-items-center rounded-full bg-hielo text-azul-oscuro transition active:scale-95"><Icono paths={['M6 6l12 12', 'M18 6 6 18']} class="size-5" /></button>
-      </div>
-      <form id="mapa-buscar" class="flex gap-2 px-4 pt-3 sm:px-5" role="search">
-        <label for="mapa-q" class="sr-only">Buscar un lugar o dirección</label>
-        <input id="mapa-q" type="search" placeholder="Ej.: Piantini" autocomplete="off" class="min-w-0 flex-1 rounded-xl border border-azul/20 bg-white px-4 py-3" />
-        <button type="submit" class="rounded-xl bg-azul px-5 font-bold text-white transition hover:bg-azul-oscuro active:scale-95">Buscar</button>
-      </form>
-      <div class="relative px-4 sm:px-5">
-        <p id="mapa-estado" class="min-h-6 pt-2 text-sm text-tinta/70" aria-live="polite">Busca un lugar o toca el mapa para colocar el pin.</p>
-        <ul id="mapa-resultados" class="hidden max-h-44 overflow-y-auto rounded-xl border border-azul/15 bg-white shadow-lg"></ul>
-      </div>
-      <div class="min-h-0 flex-1 px-4 py-3 sm:px-5"><div id="mapa" role="application" aria-label="Mapa: toca para colocar el pin; puedes arrastrarlo" class="h-full min-h-60 overflow-hidden rounded-2xl ring-1 ring-azul/15"></div></div>
-      <div class="flex flex-col gap-2 border-t border-azul/10 px-4 py-3 sm:flex-row sm:px-5" style="padding-bottom:max(.75rem, env(safe-area-inset-bottom))">
-        <button type="button" id="mapa-mi-ubicacion" class="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-azul/20 px-4 text-sm font-bold text-azul-oscuro transition hover:border-azul active:scale-[.98] sm:flex-1"><Icono paths={['M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z', 'M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z']} class="size-5" />Usar mi ubicación actual</button>
-        <button type="button" id="mapa-confirmar" disabled class="flex min-h-12 items-center justify-center rounded-xl bg-azul px-6 text-base font-extrabold text-white transition hover:bg-azul-oscuro active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 sm:flex-1">Confirmar ubicación</button>
-      </div>
-    </div>
-  </dialog>
-
   <script>
-    import { NEGOCIO, enlaceWhatsApp } from '../datos/negocio';
     import '../scripts/comun';
-    import '../scripts/sintomas';
-
-    const form = document.getElementById('reserva') as HTMLFormElement;
-    const error = document.getElementById('error') as HTMLElement;
-    const listo = document.getElementById('listo') as HTMLElement;
-    const boton = document.getElementById('enviar') as HTMLButtonElement;
-    const textoBoton = document.getElementById('enviar-texto') as HTMLElement;
-    const iconoEnviar = document.getElementById('enviar-icono') as HTMLElement;
-    const giroEnviar = document.getElementById('enviar-giro') as unknown as SVGElement;
-    const errorCaja = document.getElementById('error-caja') as HTMLElement;
-    const listoCaja = document.getElementById('listo-caja') as HTMLElement;
-    // Mostrar y ocultar con transición (altura y opacidad); lo cerrado queda fuera del foco y de la lectura.
-    const abrir = (el: HTMLElement, si: boolean) => { el.dataset.abierto = String(si); el.toggleAttribute('inert', !si); };
-    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Servicio en dos pasos: categoría (un botón) y luego uno o varios servicios de esa categoría.
-    const radiosCat = [...form.querySelectorAll<HTMLInputElement>('input[name="categoria"]')];
-    const checks = [...form.querySelectorAll<HTMLInputElement>('input[name="servicio"]')];
-    const panelServicios = document.getElementById('paso-servicios') as HTMLElement;
-    const catDe = (c: HTMLInputElement) => (c.closest('[data-cat]') as HTMLElement).dataset.cat;
-    const verCategoria = (id: string) => {
-      abrir(panelServicios, !!id);
-      form.querySelectorAll<HTMLElement>('[data-cat]').forEach((l) => abrir(l, l.dataset.cat === id));
-      checks.forEach((c) => { if (catDe(c) !== id) c.checked = false; });
-      // Lista «ten esto a mano» de la categoría: abierta en pantallas grandes, cerrada en móvil (el cliente la abre si quiere).
-      abrir(document.getElementById('previa') as HTMLElement, !!id);
-      form.querySelectorAll<HTMLElement>('[data-previa]').forEach((l) => {
-        const si = l.dataset.previa === id;
-        abrir(l, si);
-        if (si) { (l.querySelector('details') as HTMLDetailsElement).open = matchMedia('(min-width: 1024px)').matches; detalle.placeholder = l.dataset.ejemplo!; }
-      });
-      if (!id) detalle.placeholder = detalleBase;
-    };
-    radiosCat.forEach((r) => r.addEventListener('change', () => verCategoria(r.value)));
-    form.addEventListener('change', () => {
-      abrir(errorCaja, false);
-      document.getElementById('categoria')!.classList.remove('ring-2', 'ring-red-400');
-      panelServicios.classList.remove('ring-2', 'ring-red-400');
-    });
-    // Elige por el título de un servicio (de las tarjetas, las herramientas o la URL). «Compra de un equipo» y «No estoy seguro» eligen su categoría.
-    const mapa = JSON.parse(form.dataset.mapa || '{}') as Record<string, string[]>;
-    const elegir = (titulo: string) => {
-      const valores = mapa[titulo] ?? [titulo];
-      const cajas = valores.map((v) => checks.find((c) => c.value === v)).filter(Boolean) as HTMLInputElement[];
-      const cat = cajas.length ? catDe(cajas[0]) : titulo === 'Compra de un equipo' ? 'equipos' : '';
-      if (!cat) return;
-      radiosCat.forEach((r) => (r.checked = r.value === cat));
-      verCategoria(cat);
-      checks.forEach((c) => (c.checked = false));
-      cajas.forEach((c) => (c.checked = true));
-      form.dispatchEvent(new Event('change', { bubbles: true }));
-    };
-
-    // «Reservar este servicio» preselecciona el servicio.
-    document.querySelectorAll<HTMLAnchorElement>('[data-servicio]').forEach((a) =>
-      a.addEventListener('click', () => { elegir(a.dataset.servicio ?? ''); abrir(listoCaja, false); }),
-    );
-
-    // «Cotizar climatización», etc.: dejan elegida la categoría y el cliente solo marca los servicios exactos.
-    document.querySelectorAll<HTMLElement>('[data-categoria]').forEach((a) =>
-      a.addEventListener('click', () => {
-        const id = a.dataset.categoria!;
-        radiosCat.forEach((r) => (r.checked = r.value === id));
-        verCategoria(id);
-        checks.forEach((c) => (c.checked = false));
-        form.dispatchEvent(new Event('change', { bubbles: true }));
-        abrir(listoCaja, false);
-      }),
-    );
-
-    // Botones de equipos, herramientas y diagnóstico: llevan servicio y detalle ya escritos al formulario.
-    const detalle = document.getElementById('detalle') as HTMLTextAreaElement;
-    const detalleBase = detalle.placeholder;
-    document.querySelectorAll<HTMLElement>('[data-detalle]').forEach((a) =>
-      a.addEventListener('click', () => { if (a.dataset.detalle) detalle.value = a.dataset.detalle; if (a.dataset.servicio) elegir(a.dataset.servicio); abrir(listoCaja, false); }),
-    );
-
-    // Llegada desde otra página (p. ej. La escuelita): ?servicio=…&detalle=… rellenan el formulario.
-    const q = new URLSearchParams(location.search);
-    if (q.get('detalle')) detalle.value = q.get('detalle')!;
-    const sv = q.get('servicio');
-    if (sv) elegir(sv);
-    if (q.has('servicio') || q.has('detalle')) history.replaceState(null, '', location.pathname + location.hash);
-
-    const fechaLarga = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' });
-    const marcar = (id: string, mal: boolean) => {
-      const el = document.getElementById(id) as HTMLElement;
-      el.classList.toggle('!border-red-500', mal);
-      el.classList.toggle('bg-red-50', mal);
-      el.setAttribute('aria-invalid', String(mal));
-      if (mal) { el.classList.remove('sacudir'); void el.offsetWidth; el.classList.add('sacudir'); }
-    };
-    const NL = String.fromCharCode(10);
-
-    // ---- Ubicación (opcional): se elige en un mapa (Leaflet + OpenStreetMap, sin claves) ----
-    // Va al mensaje con enlaces para Google Maps, Apple Maps y Waze y las coordenadas en texto. El mapa y su miniatura se cargan al usarlos.
-    let ubicCoords: { lat: number; lng: number } | null = null;
-    const bloqueUbicacion = () => {
-      if (!ubicCoords) return '';
-      const c = ubicCoords.lat.toFixed(6) + ',' + ubicCoords.lng.toFixed(6);
-      return [
-        '📍 Google Maps: https://www.google.com/maps/search/?api=1&query=' + c,
-        '📍 Waze: https://waze.com/ul?ll=' + c + '&navigate=yes',
-        'Coordenadas: ' + ubicCoords.lat.toFixed(6) + ', ' + ubicCoords.lng.toFixed(6),
-      ].join(NL);
-    };
-    const uBtnCaja = document.getElementById('ubic-btn-caja') as HTMLElement;
-    const uOkCaja = document.getElementById('ubic-ok-caja') as HTMLElement;
-    const miniEl = document.getElementById('ubic-mini') as HTMLElement;
-    const dlg = document.getElementById('dlg-mapa') as HTMLDialogElement;
-    const mapaEl = document.getElementById('mapa') as HTMLElement;
-    const mConfirmar = document.getElementById('mapa-confirmar') as HTMLButtonElement;
-    const mEstado = document.getElementById('mapa-estado') as HTMLElement;
-    const mResultados = document.getElementById('mapa-resultados') as HTMLElement;
-    const mQ = document.getElementById('mapa-q') as HTMLInputElement;
-    const AYUDA = 'Busca un lugar o toca el mapa para colocar el pin.';
-    const TESELAS = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-    const ATRIB = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let L: any = null, mp: any = null, pin: any = null, mini: any = null, miniPin: any = null;
-    let punto: { lat: number; lng: number } | null = null;
-    const cargarLeaflet = async () => {
-      if (L) return;
-      const mod = await import('leaflet');
-      await import('leaflet/dist/leaflet.css');
-      L = mod.default ?? mod;
-    };
-    const iconoPin = () => L.divIcon({ className: 'pin-mapa', html: '<span></span>', iconSize: [36, 46], iconAnchor: [18, 43] });
-    const ponerPin = (lat: number, lng: number, zoom?: number) => {
-      punto = { lat, lng };
-      if (!pin) {
-        pin = L.marker([lat, lng], { icon: iconoPin(), draggable: true }).addTo(mp);
-        pin.on('dragend', () => { const p = pin.getLatLng(); punto = { lat: p.lat, lng: p.lng }; });
-      } else pin.setLatLng([lat, lng]);
-      if (zoom) mp.flyTo([lat, lng], zoom, { duration: reducir ? 0 : 0.8 });
-      mConfirmar.disabled = false;
-      mEstado.textContent = 'Pin colocado. Puedes arrastrarlo para afinar y luego confirmar.';
-    };
-    const cargarMapa = async () => {
-      if (mp) return;
-      mEstado.textContent = 'Cargando el mapa…';
-      await cargarLeaflet();
-      mp = L.map(mapaEl).setView([18.7357, -70.1627], 8);
-      L.tileLayer(TESELAS, { maxZoom: 19, attribution: ATRIB }).addTo(mp);
-      mp.on('click', (e: { latlng: { lat: number; lng: number } }) => ponerPin(e.latlng.lat, e.latlng.lng));
-      mEstado.textContent = AYUDA;
-    };
-    const abrirMapa = async () => {
-      dlg.showModal();
-      document.body.style.overflow = 'hidden';
-      await cargarMapa();
-      setTimeout(() => mp.invalidateSize(), 60);
-      if (ubicCoords) { ponerPin(ubicCoords.lat, ubicCoords.lng); mp.setView([ubicCoords.lat, ubicCoords.lng], 17); }
-    };
-    // Miniatura del mapa con el pin, para confirmar de un vistazo lo que se eligió.
-    const actualizarMini = async () => {
-      if (!ubicCoords) return;
-      await cargarLeaflet();
-      const { lat, lng } = ubicCoords;
-      if (!mini) {
-        mini = L.map(miniEl, { zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, attributionControl: false });
-        L.tileLayer(TESELAS, { maxZoom: 19 }).addTo(mini);
-        L.control.attribution({ prefix: false }).addAttribution(ATRIB).addTo(mini);
-        miniPin = L.marker([lat, lng], { icon: iconoPin(), interactive: false }).addTo(mini);
-        mini.on('click', abrirMapa);
-      }
-      setTimeout(() => { mini.invalidateSize(); mini.setView([lat, lng], 16, { animate: false }); miniPin.setLatLng([lat, lng]); }, 450);
-    };
-    const fijarUbicacion = (coords: { lat: number; lng: number }) => { ubicCoords = coords; abrir(uBtnCaja, false); abrir(uOkCaja, true); actualizarMini(); };
-    const quitarUbicacion = () => { ubicCoords = null; abrir(uOkCaja, false); abrir(uBtnCaja, true); };
-    dlg.addEventListener('close', () => { document.body.style.overflow = ''; mResultados.classList.add('hidden'); });
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    document.getElementById('mapa-cerrar')!.addEventListener('click', () => dlg.close());
-    document.getElementById('ubic-mapa-btn')!.addEventListener('click', abrirMapa);
-    document.getElementById('ubic-cambiar')!.addEventListener('click', abrirMapa);
-    document.getElementById('ubic-quitar')!.addEventListener('click', quitarUbicacion);
-    mConfirmar.addEventListener('click', () => { if (!punto) return; fijarUbicacion({ lat: punto.lat, lng: punto.lng }); dlg.close(); });
-    // Mi ubicación (dentro del mapa): coloca el pin donde está el teléfono.
-    document.getElementById('mapa-mi-ubicacion')!.addEventListener('click', () => {
-      if (!('geolocation' in navigator)) { mEstado.textContent = 'Tu navegador no permite obtener la ubicación. Toca el mapa o busca un lugar.'; return; }
-      mEstado.textContent = 'Buscando tu ubicación…';
-      navigator.geolocation.getCurrentPosition(
-        (pos) => ponerPin(pos.coords.latitude, pos.coords.longitude, 17),
-        (err) => { mEstado.textContent = err.code === 1 ? 'No diste permiso para usar tu ubicación. Toca el mapa o busca un lugar.' : 'No pudimos obtener tu ubicación. Toca el mapa o busca un lugar.'; },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 },
-      );
-    });
-    // Búsqueda de lugares (Nominatim de OpenStreetMap, solo República Dominicana). Una consulta por pulsación de «Buscar».
-    document.getElementById('mapa-buscar')!.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const q = mQ.value.trim();
-      if (!q) return;
-      await cargarMapa();
-      mEstado.textContent = 'Buscando…';
-      mResultados.classList.add('hidden');
-      try {
-        const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=do&accept-language=es&q=' + encodeURIComponent(q));
-        const datos = (await r.json()) as { lat: string; lon: string; display_name: string }[];
-        if (!datos.length) { mEstado.textContent = 'No encontramos ese lugar. Prueba con otro nombre o toca el mapa.'; return; }
-        mResultados.replaceChildren(...datos.map((d) => {
-          const li = document.createElement('li');
-          const bt = document.createElement('button');
-          bt.type = 'button';
-          bt.className = 'block w-full px-4 py-3 text-left text-sm hover:bg-hielo';
-          bt.textContent = d.display_name;
-          bt.addEventListener('click', () => { ponerPin(parseFloat(d.lat), parseFloat(d.lon), 17); mResultados.classList.add('hidden'); });
-          li.append(bt);
-          return li;
-        }));
-        mResultados.classList.remove('hidden');
-        mEstado.textContent = 'Elige un resultado o toca el mapa.';
-      } catch { mEstado.textContent = 'No pudimos buscar ahora. Toca el mapa para colocar el pin.'; }
-    });
-
-    // ---- Datos necesarios para enviar, con avance y retroalimentación ----
-    // Necesarios: tipo de servicio, al menos un servicio, ciudad y sector, nombre y teléfono de 10 dígitos.
-    // Opcionales: día y franja, tipo de inmueble (ya viene marcado), referencia, detalle y ubicación en el mapa.
-    const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
-    const digitos = (t: string) => t.split('').filter((c) => c >= '0' && c <= '9').length;
-    const categoriaEl = document.getElementById('categoria') as HTMLElement;
-    const REQ = [
-      { k: 'categoria', t: 'el tipo de servicio', ok: () => radiosCat.some((r) => r.checked), campo: () => radiosCat[0] as HTMLElement },
-      { k: 'servicio', t: 'al menos un servicio', ok: () => checks.some((c) => c.checked), campo: () => (radiosCat.some((r) => r.checked) ? panelServicios : categoriaEl) },
-      { k: 'sector', t: 'la ciudad y el sector', ok: () => val('sector').length >= 3, campo: () => document.getElementById('sector') as HTMLElement },
-      { k: 'nombre', t: 'tu nombre', ok: () => val('nombre').length >= 2, campo: () => document.getElementById('nombre') as HTMLElement },
-      { k: 'telefono', t: 'un teléfono de 10 dígitos', ok: () => digitos(val('telefono')) >= 10, campo: () => document.getElementById('telefono') as HTMLElement },
-    ];
-    const pTexto = document.getElementById('progreso-texto') as HTMLElement;
-    const pNum = document.getElementById('progreso-num') as HTMLElement;
-    const pBarra = document.getElementById('progreso-barra') as HTMLElement;
-    const pBox = document.getElementById('progreso') as HTMLElement;
-    const faltanCaja = document.getElementById('faltan-caja') as HTMLElement;
-    let listoParaEnviar = false;
-    let enviando = false;
-    const actualizar = () => {
-      const estados = REQ.map((r) => r.ok());
-      const hechos = estados.filter(Boolean).length;
-      const faltan = REQ.length - hechos;
-      listoParaEnviar = faltan === 0;
-      REQ.forEach((r, i) => {
-        const li = document.querySelector('[data-req="' + r.k + '"]') as HTMLElement;
-        li.querySelector('.chk')!.classList.toggle('on', estados[i]);
-        li.classList.toggle('opacity-55', estados[i]);
-        li.querySelector('.txt')!.classList.toggle('line-through', estados[i]);
-      });
-      pBarra.style.width = (hechos / REQ.length) * 100 + '%';
-      pNum.textContent = hechos + ' de ' + REQ.length;
-      pTexto.textContent = listoParaEnviar ? '¡Todo listo! Ya puedes enviar.' : faltan === 1 ? 'Te falta 1 dato para enviar' : 'Te faltan ' + faltan + ' datos para enviar';
-      abrir(faltanCaja, !listoParaEnviar);
-      boton.dataset.listo = String(listoParaEnviar);
-      boton.setAttribute('aria-disabled', String(!listoParaEnviar));
-      if (!enviando) textoBoton.textContent = listoParaEnviar ? 'Enviar por WhatsApp' : faltan === 1 ? 'Completa 1 dato para enviar' : 'Completa ' + faltan + ' datos para enviar';
-      ['sector', 'nombre', 'telefono'].forEach((id) => {
-        const ok = REQ.find((r) => r.k === id)!.ok();
-        const el = document.getElementById(id) as HTMLElement;
-        el.dataset.valido = String(ok);
-        if (ok) marcar(id, false);
-      });
-    };
-    form.addEventListener('input', actualizar);
-    form.addEventListener('change', actualizar);
-    // Tocar un dato pendiente lleva a ese campo.
-    document.querySelectorAll<HTMLElement>('[data-ir]').forEach((b2) => b2.addEventListener('click', () => {
-      const r = REQ.find((x) => x.k === b2.dataset.ir)!;
-      const el = r.campo();
-      el.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
-      setTimeout(() => (el as HTMLInputElement).focus?.({ preventScroll: true }), 350);
-    }));
-
-    // El día de la visita es desde mañana (nunca el mismo día). Se calcula aquí, en vivo y con la hora de República Dominicana (UTC-4, sin horario de verano),
-    // porque la página es estática y un valor fijado al compilar quedaría desactualizado.
-    const manana = () => { const d = new Date(Date.now() - 4 * 3600e3); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
-    const fechaEl = document.getElementById('fecha') as HTMLInputElement;
-    const fijarMinimo = () => { fechaEl.min = manana(); };
-    fijarMinimo();
-    fechaEl.addEventListener('focus', fijarMinimo);
-    let ultimoTexto = '';
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (enviando) return;
-      if (!listoParaEnviar) {
-        // Todavía faltan datos: se marca lo pendiente y se lleva a lo primero que falta.
-        const pend = REQ.filter((r) => !r.ok());
-        ['sector', 'nombre', 'telefono'].forEach((id) => marcar(id, pend.some((r) => r.k === id)));
-        categoriaEl.classList.toggle('ring-2', pend.some((r) => r.k === 'categoria'));
-        categoriaEl.classList.toggle('ring-red-400', pend.some((r) => r.k === 'categoria'));
-        panelServicios.classList.toggle('ring-2', pend.some((r) => r.k === 'servicio'));
-        panelServicios.classList.toggle('ring-red-400', pend.some((r) => r.k === 'servicio'));
-        pBox.classList.remove('sacudir'); void pBox.offsetWidth; pBox.classList.add('sacudir');
-        error.textContent = 'Todavía falta: ' + pend.map((r) => r.t).join(', ') + '.';
-        abrir(errorCaja, true);
-        const el = pend[0].campo();
-        el.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
-        setTimeout(() => (el as HTMLInputElement).focus?.({ preventScroll: true }), 350);
-        return;
-      }
-      if (fechaEl.value && fechaEl.value < manana()) {
-        error.textContent = 'El día de la visita debe ser desde mañana. Si es una urgencia, usa «Escribir urgencia» o llámanos.';
-        abrir(errorCaja, true);
-        fechaEl.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
-        setTimeout(() => fechaEl.focus({ preventScroll: true }), 350);
-        return;
-      }
-      abrir(errorCaja, false);
-      const d = new FormData(form);
-      const v = (k: string) => String(d.get(k) ?? '').trim();
-      // Mensaje de WhatsApp: secciones con título en negrita (*así*), una línea en blanco entre ellas y viñetas para los servicios.
-      const categoria = (radiosCat.find((r) => r.checked)!.nextElementSibling as HTMLElement).textContent!.trim();
-      const servicios = checks.filter((c) => c.checked).map((c) => c.value);
-      const dias = v('fecha') ? fechaLarga(v('fecha')) : '';
-      const cuando = (dias ? dias.charAt(0).toUpperCase() + dias.slice(1) : 'Día a coordinar') + ' · ' + v('franja');
-      const tel = v('telefono').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
-      const armar = (cod: string) => [
-        '*SOLICITUD DE SERVICIO*' + (cod ? ' · ' + cod : ''),
-        'Hola ' + NEGOCIO.nombre + ', quiero reservar una visita.',
-        ['*SERVICIO*', categoria, ...servicios.map((x) => '• ' + x)].join(NL),
-        ['*CUÁNDO*', cuando].join(NL),
-        ['*DÓNDE*', v('sector'), v('lugar'), v('referencia') && 'Referencia: ' + v('referencia'), bloqueUbicacion()].filter(Boolean).join(NL),
-        ['*CLIENTE*', v('nombre'), tel].join(NL),
-        v('detalle') && ['*DETALLE*', v('detalle')].join(NL),
-        cod && ['*SEGUIMIENTO*', location.origin + '/seguimiento?c=' + cod.replace(/\W/g, '').slice(3)].join(NL),
-      ].filter(Boolean).join(NL + NL);
-      enviando = true;
-      boton.disabled = true;
-      textoBoton.textContent = 'Enviando…';
-      iconoEnviar.classList.add('hidden');
-      giroEnviar.classList.remove('hidden');
-      // Se abre la ventana ya (con el toque del usuario) para que el navegador no la bloquee mientras se guarda la solicitud.
-      const ventana = window.open('', '_blank');
-      let codigo = '';
-      try {
-        const r = await fetch('/api/solicitud', {
-          method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(5000),
-          body: JSON.stringify({
-            categoria, servicios,
-            tipo: v('lugar'), fecha: v('fecha'), franja: v('franja'), sector: v('sector'), referencia: v('referencia'), ubicacion: bloqueUbicacion(),
-            nombre: v('nombre'), telefono: v('telefono'), detalle: v('detalle'), web: v('web'),
-          }),
-        });
-        if (r.ok) { const j = await r.json(); codigo = String(j.codigo); }
-      } catch { /* sin servidor: la solicitud igual llega por WhatsApp */ }
-      if (codigo) {
-        const c = 'PRS-' + codigo.slice(0, 4) + '-' + codigo.slice(4);
-        const caja = document.getElementById('codigo-seg')!;
-        caja.classList.remove('hidden');
-        (caja.querySelector('[data-cod]') as HTMLElement).textContent = c;
-        (caja.querySelector('a') as HTMLAnchorElement).href = '/seguimiento?c=' + codigo;
-      }
-      ultimoTexto = armar(codigo ? 'PRS-' + codigo.slice(0, 4) + '-' + codigo.slice(4) : '');
-      const url = enlaceWhatsApp(ultimoTexto);
-      textoBoton.textContent = 'Abriendo WhatsApp…';
-      if (ventana) { ventana.opener = null; ventana.location.href = url; } else window.open(url, '_blank', 'noopener');
-      (document.getElementById('reabrir') as HTMLAnchorElement).href = url;
-      setTimeout(() => {
-        enviando = false;
-        boton.disabled = false;
-        iconoEnviar.classList.remove('hidden');
-        giroEnviar.classList.add('hidden');
-        actualizar();
-        abrir(listoCaja, true);
-        listo.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'nearest' });
-      }, 900);
-    });
-    actualizar();
-    document.getElementById('copiar')?.addEventListener('click', async (ev) => {
-      const b = ev.currentTarget as HTMLButtonElement;
-      try { await navigator.clipboard.writeText(ultimoTexto); b.textContent = '¡Copiado!'; } catch { b.textContent = 'No se pudo copiar'; }
-      setTimeout(() => (b.textContent = 'Copiar mensaje'), 2000);
-    });
 
     // Carrusel de la portada: avanza solo cuando termina la barra de progreso de la foto activa (sin movimiento reducido no hay autoplay).
     const car = document.getElementById('carrusel') as HTMLElement;
@@ -967,46 +245,8 @@ const preguntas = [
     car.addEventListener('pointerup', (e) => { const dx = e.clientX - x0; if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1)); if (e.pointerType === 'touch') car.classList.remove('pausa'); });
     ir(0);
 
-    // Opiniones verificadas: se pintan con textContent (el texto lo escribe un cliente, nunca se interpreta como HTML).
-    fetch('/api/resenas').then((r) => (r.ok ? r.json() : { resenas: [] })).then(({ resenas }: { resenas: any[] }) => {
-      if (!resenas?.length) return;
-      const sec = document.getElementById('opiniones')!;
-      const lista = document.getElementById('op-lista')!;
-      resenas.slice(0, 6).forEach((r) => {
-        const li = document.createElement('li');
-        li.className = 'flex flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgba(6,31,63,.06),0_16px_36px_-20px_rgba(6,31,63,.28)] ring-1 ring-azul/10';
-        const st = document.createElement('p'); st.className = 'text-xl text-amarillo'; st.setAttribute('aria-label', r.estrellas + ' de 5 estrellas'); st.textContent = '★'.repeat(r.estrellas) + '☆'.repeat(5 - r.estrellas);
-        const tx = document.createElement('p'); tx.className = 'mt-3 text-lg leading-relaxed'; tx.textContent = '«' + r.texto + '»';
-        const nm = document.createElement('p'); nm.className = 'mt-auto pt-6 font-bold'; nm.textContent = r.nombre + (r.ciudad ? ' · ' + r.ciudad : '');
-        const sv = document.createElement('p'); sv.className = 'text-sm text-tinta/60'; sv.textContent = r.servicio;
-        const vf = document.createElement('p'); vf.className = 'mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-hielo px-3 py-1 text-xs font-extrabold text-azul'; vf.textContent = '✓ Servicio verificado';
-        li.append(st, tx, nm, sv, vf); lista.append(li);
-      });
-      const media = resenas.reduce((a, r) => a + r.estrellas, 0) / resenas.length;
-      document.getElementById('op-media')!.textContent = media.toFixed(1).replace('.', ',');
-      document.getElementById('op-total')!.textContent = resenas.length + (resenas.length === 1 ? ' opinión' : ' opiniones');
-      sec.classList.remove('hidden');
-    }).catch(() => {});
-
     // Promociones con fecha: se ocultan solas al vencer.
     document.querySelectorAll<HTMLElement>('.promo[data-hasta]').forEach((p) => { if (new Date(p.dataset.hasta + 'T23:59:59') < new Date()) p.remove(); });
     const secPromo = document.getElementById('promociones'); if (secPromo && !secPromo.querySelector('.promo')) secPromo.remove();
-
-    // Contadores: suben de 0 al valor al entrar en pantalla (sin animar con «reducir movimiento»).
-    const contar = new IntersectionObserver((es) => es.forEach((x) => {
-      if (!x.isIntersecting) return;
-      contar.unobserve(x.target);
-      const el = x.target as HTMLElement, meta = Number(el.dataset.contar);
-      if (reducir) return;
-      const t0 = performance.now(), dur = 1200;
-      const paso = (t: number) => {
-        const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(meta * e).toLocaleString('es-DO');
-        if (p < 1) requestAnimationFrame(paso);
-      };
-      requestAnimationFrame(paso);
-    }), { threshold: 0.6 });
-    document.querySelectorAll('[data-contar]').forEach((el) => contar.observe(el));
-
   </script>
 </Base>

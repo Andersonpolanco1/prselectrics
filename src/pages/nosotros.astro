@@ -1,0 +1,121 @@
+---
+// Nosotros: lo que da confianza (trabajos reales, quién te atiende y opiniones verificadas). Antes estaba en el inicio.
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import { NEGOCIO } from '../datos/negocio';
+import { DUENO } from '../datos/equipo';
+import { ENLACE_GOOGLE } from '../datos/resenas';
+import { PROVISIONAL } from '../datos/resultados';
+---
+<Base
+  noindex={PROVISIONAL}
+  titulo="Nosotros: trabajos reales y opiniones | PRS Electrics"
+  descripcion="Conoce a PRS Electrics: fotos de nuestros trabajos, quién te atiende y las opiniones verificadas de quienes ya nos contrataron."
+>
+  <Encabezado activa="nosotros" />
+
+  <main id="contenido">
+    <section class="relative overflow-hidden bg-azul-noche text-white">
+      <div class="rejilla absolute inset-0" aria-hidden="true"></div>
+      <div class="bajo-enc relative mx-auto max-w-6xl px-5 pb-14 md:pb-20">
+        <nav aria-label="Ruta" class="text-sm text-white/60"><a href="/" class="inline-flex min-h-11 items-center hover:text-amarillo">Inicio</a> <span aria-hidden="true">/</span> <span class="text-white">Nosotros</span></nav>
+        <h1 class="entra mt-4 font-heading text-4xl font-extrabold leading-[1.05] sm:text-6xl">Quiénes somos y <span class="text-amarillo">cómo trabajamos.</span></h1>
+        <p style="--i:1" class="entra mt-5 max-w-2xl text-lg text-white/75">Fotos reales de nuestros trabajos, quién te atiende y lo que dicen quienes ya nos contrataron.</p>
+        <div style="--i:2" class="entra mt-8 flex flex-col gap-3 sm:flex-row"><a href="/cotizar/" class="rounded-full bg-amarillo px-7 py-4 text-center font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar mi servicio</a><a href="/precios/" class="rounded-full border border-white/30 px-7 py-4 text-center font-bold transition hover:bg-white/10 active:scale-[.98]">Ver precios</a></div>
+      </div>
+    </section>
+
+    <!-- Trabajos: fotos reales de su Instagram -->
+    <!-- Trabajos: fotos reales de su Instagram -->
+    <section id="trabajos" class="bg-hielo py-24 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="revelar max-w-2xl">
+          <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Portafolio</p>
+          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Trabajo real, a la vista.</h2>
+          <p class="mt-4 text-lg text-tinta/70">Instalaciones, diagnósticos y reparaciones de nuestro equipo, tal como quedaron. Toca una imagen para ver el video completo en Instagram.</p>
+        </div>
+        <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+          {NEGOCIO.fotos.map((fo) => (
+            <li class="revelar">
+              <a href={fo.enlace} target="_blank" rel="noopener" class="group relative block aspect-square overflow-hidden rounded-2xl bg-azul-oscuro ring-1 ring-azul/10">
+                <img src={fo.src} alt={fo.titulo} width="640" height="640" loading="lazy" class="size-full object-cover transition duration-700 group-hover:scale-105" />
+                <span class="absolute inset-0 bg-gradient-to-t from-azul-noche/90 via-transparent to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
+                  <span class="inline-block rounded-full bg-amarillo px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-azul-noche sm:text-xs">{fo.cat}</span>
+                  <span class="mt-1.5 block text-sm font-bold leading-snug text-white sm:text-base">{fo.titulo}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href={NEGOCIO.instagram} target="_blank" rel="noopener" class="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-azul px-6 py-3 font-extrabold text-azul transition hover:bg-azul hover:text-white">Ver más en {NEGOCIO.instagramUsuario}</a>
+      </div>
+    </section>
+
+    <!-- Quién te atiende (solo si hay datos reales en src/datos/equipo.ts) -->
+    {DUENO && (
+      <section id="equipo" class="bg-white py-24 md:py-28">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[.9fr_1.1fr]">
+          <div class="revelar overflow-hidden rounded-3xl shadow-[0_30px_60px_-30px_rgba(6,31,63,.5)] ring-1 ring-azul/10">
+            <img src={DUENO.foto} alt={DUENO.alt} width="800" height="1000" loading="lazy" class="aspect-[4/5] w-full object-cover" />
+          </div>
+          <div class="revelar">
+            <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Quién te atiende</p>
+            <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">{DUENO.nombre}</h2>
+            <p class="mt-2 font-semibold text-azul">{DUENO.rol}</p>
+            <p class="mt-6 text-lg leading-relaxed text-tinta/75">{DUENO.texto}</p>
+            <ul class="mt-6 space-y-2 text-tinta/80">
+              <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-amarillo"></span>Hablas directamente con quien hace el trabajo.</li>
+              <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-amarillo"></span>Te explicamos qué se va a hacer y cuánto cuesta antes de empezar.</li>
+            </ul>
+            <a href="/cotizar/" class="mt-8 inline-block rounded-full bg-azul px-7 py-4 font-extrabold text-white transition hover:bg-azul-oscuro active:scale-[.98]">Cotizar con nosotros</a>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Opiniones: solo de clientes reales (enlace único tras el servicio) y aprobadas por el dueño. Se cargan de /api/resenas; sin reseñas la sección no aparece. -->
+    <section id="opiniones" class="hidden bg-hielo py-24 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Opiniones verificadas</p>
+            <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">Lo dicen quienes ya nos contrataron.</h2>
+          </div>
+          <p id="op-resumen" class="rounded-2xl bg-white px-6 py-4 font-heading shadow-sm ring-1 ring-azul/10"><span id="op-media" class="text-4xl font-extrabold text-azul"></span><span class="ml-1 text-amarillo" aria-hidden="true">★</span><span id="op-total" class="mt-0.5 block text-sm font-semibold text-tinta/60"></span></p>
+        </div>
+        <ul id="op-lista" class="mt-12 grid gap-6 md:grid-cols-3"></ul>
+        <p class="mt-8 max-w-2xl text-sm text-tinta/60">Cada reseña la escribe el cliente con un enlace personal que enviamos al terminar su servicio. Nosotros solo decidimos si se publica: no editamos su texto.</p>
+        {ENLACE_GOOGLE && <a href={ENLACE_GOOGLE} target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full border-2 border-azul px-6 py-3 font-extrabold text-azul transition hover:bg-azul hover:text-white">Ver todas las reseñas en Google</a>}
+      </div>
+    </section>
+  </main>
+
+  <Pie gancho="nosotros" />
+
+  <script>
+    import '../scripts/comun';
+
+    // Opiniones verificadas: se pintan con textContent (el texto lo escribe un cliente, nunca se interpreta como HTML).
+    fetch('/api/resenas').then((r) => (r.ok ? r.json() : { resenas: [] })).then(({ resenas }: { resenas: any[] }) => {
+      if (!resenas?.length) return;
+      const sec = document.getElementById('opiniones')!;
+      const lista = document.getElementById('op-lista')!;
+      resenas.slice(0, 6).forEach((r) => {
+        const li = document.createElement('li');
+        li.className = 'flex flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgba(6,31,63,.06),0_16px_36px_-20px_rgba(6,31,63,.28)] ring-1 ring-azul/10';
+        const st = document.createElement('p'); st.className = 'text-xl text-amarillo'; st.setAttribute('aria-label', r.estrellas + ' de 5 estrellas'); st.textContent = '★'.repeat(r.estrellas) + '☆'.repeat(5 - r.estrellas);
+        const tx = document.createElement('p'); tx.className = 'mt-3 text-lg leading-relaxed'; tx.textContent = '«' + r.texto + '»';
+        const nm = document.createElement('p'); nm.className = 'mt-auto pt-6 font-bold'; nm.textContent = r.nombre + (r.ciudad ? ' · ' + r.ciudad : '');
+        const sv = document.createElement('p'); sv.className = 'text-sm text-tinta/60'; sv.textContent = r.servicio;
+        const vf = document.createElement('p'); vf.className = 'mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-hielo px-3 py-1 text-xs font-extrabold text-azul'; vf.textContent = '✓ Servicio verificado';
+        li.append(st, tx, nm, sv, vf); lista.append(li);
+      });
+      const media = resenas.reduce((a, r) => a + r.estrellas, 0) / resenas.length;
+      document.getElementById('op-media')!.textContent = media.toFixed(1).replace('.', ',');
+      document.getElementById('op-total')!.textContent = resenas.length + (resenas.length === 1 ? ' opinión' : ' opiniones');
+      sec.classList.remove('hidden');
+    }).catch(() => {});
+  </script>
+</Base>

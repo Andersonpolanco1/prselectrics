@@ -7,7 +7,7 @@ import { PROVISIONAL } from '../datos/resultados';
 import { EQUIPOS } from '../datos/equipos';
 
 // Cada tarjeta lleva al formulario de la portada con el equipo ya escrito.
-const preguntar = (nombre: string) => `/?servicio=${encodeURIComponent('Compra de un equipo')}&detalle=${encodeURIComponent('Quiero precio y disponibilidad de: ' + nombre)}#reservar`;
+const preguntar = (nombre: string) => `/cotizar/?servicio=${encodeURIComponent('Compra de un equipo')}&detalle=${encodeURIComponent('Quiero precio y disponibilidad de: ' + nombre)}`;
 const categorias = ['Todos', ...new Set(EQUIPOS.map((e) => e.cat))];
 ---
 <Base
@@ -24,7 +24,7 @@ const categorias = ['Todos', ...new Set(EQUIPOS.map((e) => e.cat))];
         <nav aria-label="Ruta" class="text-sm text-white/60"><a href="/" class="inline-flex min-h-11 items-center hover:text-amarillo">Inicio</a> <span aria-hidden="true">/</span> <span class="text-white">Equipos</span></nav>
         <h1 class="entra mt-4 font-heading text-4xl font-extrabold leading-[1.05] sm:text-6xl">Equipos y accesorios, <span class="text-amarillo">con instalación profesional.</span></h1>
         <p style="--i:1" class="entra mt-5 max-w-2xl text-lg text-white/75">Aires acondicionados, calentadores, inversores y accesorios. Consulta el precio y la disponibilidad por WhatsApp; también nos encargamos de instalarlos.</p>
-        <div style="--i:2" class="entra mt-8 flex flex-col gap-3 sm:flex-row"><a href="/#reservar" class="rounded-full bg-amarillo px-7 py-4 text-center font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar mi servicio</a><a href="/escuelita/" class="rounded-full border border-white/30 px-7 py-4 text-center font-bold transition hover:bg-white/10 active:scale-[.98]">Cómo se instala bien</a></div>
+        <div style="--i:2" class="entra mt-8 flex flex-col gap-3 sm:flex-row"><a href="/cotizar/" class="rounded-full bg-amarillo px-7 py-4 text-center font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar mi servicio</a><a href="/escuelita/" class="rounded-full border border-white/30 px-7 py-4 text-center font-bold transition hover:bg-white/10 active:scale-[.98]">Cómo se instala bien</a></div>
       </div>
     </section>
 
