@@ -538,6 +538,24 @@ const preguntas = [
     const fijarMinimo = () => { fechaEl.min = manana(); };
     fijarMinimo();
     fechaEl.addEventListener('focus', fijarMinimo);
+    addEventListener('pageshow', fijarMinimo);
+    document.addEventListener('visibilitychange', fijarMinimo);
+    // Muchos selectores de fecha del móvil ignoran «min» y dejan elegir un día pasado: si pasa, se descarta al instante y se avisa.
+    const fechaAyuda = document.getElementById('fecha-ayuda') as HTMLElement;
+    const fechaAyudaBase = fechaAyuda.innerHTML;
+    const revisarFecha = () => {
+      fijarMinimo();
+      const pasada = !!fechaEl.value && fechaEl.value < manana();
+      if (pasada) {
+        fechaEl.value = '';
+        fechaAyuda.textContent = 'Ese día ya pasó o es hoy. Elige una fecha desde mañana.';
+      } else fechaAyuda.innerHTML = fechaAyudaBase;
+      fechaAyuda.classList.toggle('!text-red-600', pasada);
+      fechaAyuda.classList.toggle('font-semibold', pasada);
+      marcar('fecha', pasada);
+      form.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    fechaEl.addEventListener('change', revisarFecha);
     let ultimoTexto = '';
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
