@@ -88,6 +88,32 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       </ul>
     </section>
 
+    <!-- Resultados (cifras reales de Instagram; las opcionales solo si el dueño las confirma) -->
+    {(() => {
+      const cifras = [
+        { n: NEGOCIO.seguidores, t: 'personas nos siguen en Instagram' },
+        { n: NEGOCIO.publicaciones, t: 'publicaciones de trabajos y consejos' },
+        NEGOCIO.clientesAtendidos > 0 && { n: NEGOCIO.clientesAtendidos, t: 'clientes atendidos' },
+        NEGOCIO.anosDeExperiencia > 0 && { n: NEGOCIO.anosDeExperiencia, t: 'años de experiencia' },
+      ].filter(Boolean) as { n: number; t: string }[];
+      return (
+        <section class="bg-azul text-white" aria-label="Resultados">
+          <dl class:list={['mx-auto grid max-w-6xl gap-6 px-5 py-10 text-center', cifras.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2']}>
+            {cifras.map((c) => (
+              <div class="revelar flex flex-col">
+                <dt class="order-2 mt-1 text-sm font-semibold text-white/80">{c.t}</dt>
+                <dd class="order-1 font-heading text-4xl font-extrabold text-amarillo sm:text-5xl">+<span data-contar={c.n}>{c.n.toLocaleString('es-DO')}</span></dd>
+              </div>
+            ))}
+            <div class="revelar flex flex-col">
+              <dt class="order-2 mt-1 text-sm font-semibold text-white/80">cobertura, sin local: vamos a donde estás</dt>
+              <dd class="order-1 font-heading text-4xl font-extrabold text-amarillo sm:text-5xl">Todo el país</dd>
+            </div>
+          </dl>
+        </section>
+      );
+    })()}
+
     <!-- Servicios -->
     <section id="servicios" class="mx-auto max-w-6xl px-5 py-20">
       <div class="revelar max-w-2xl">
@@ -396,6 +422,22 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       enlaces.forEach((a) => a.classList.toggle('underline', a.getAttribute('href') === '#' + x.target.id));
     }), { rootMargin: '-45% 0px -50% 0px' });
     secciones.forEach((s) => activo.observe(s));
+
+    // Contadores: suben de 0 al valor al entrar en pantalla (sin animar con «reducir movimiento»).
+    const contar = new IntersectionObserver((es) => es.forEach((x) => {
+      if (!x.isIntersecting) return;
+      contar.unobserve(x.target);
+      const el = x.target as HTMLElement, meta = Number(el.dataset.contar);
+      if (reducir) return;
+      const t0 = performance.now(), dur = 1200;
+      const paso = (t: number) => {
+        const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(meta * e).toLocaleString('es-DO');
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }), { threshold: 0.6 });
+    document.querySelectorAll('[data-contar]').forEach((el) => contar.observe(el));
 
     // Aparición al hacer scroll, escalonada entre hermanos.
     const io = new IntersectionObserver((es) => es.forEach((x) => {

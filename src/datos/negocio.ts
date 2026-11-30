@@ -13,7 +13,11 @@ export const NEGOCIO = {
   horario: '', // p. ej. «Lunes a sábado, 8:00 a. m. a 6:00 p. m.»
   instagram: 'https://www.instagram.com/prselectrics/',
   instagramUsuario: '@prselectrics',
-  // Se muestra el año solo si se llena (POR CONFIRMAR). Nada de cifras inventadas.
+  // Cifras de Instagram (@prselectrics, consultadas el 29-nov-2026: 5.836 seguidores, 318 publicaciones). Se redondean hacia abajo.
+  seguidores: 5800,
+  publicaciones: 300,
+  // Solo se muestran si el dueño da el dato real (POR CONFIRMAR). Nada de cifras inventadas.
+  clientesAtendidos: 0,
   anosDeExperiencia: 0,
   // Fotos reales de trabajos: { src: '/trabajos/1.jpg', alt: 'Instalación de mini split en…' }. Hasta tener fotos, la sección
   // muestra solo el enlace a Instagram.
