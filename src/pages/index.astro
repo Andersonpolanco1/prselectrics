@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
+import IconoKarateka from '../components/IconoKarateka.astro';
+import Karateka from '../components/Karateka.astro';
+import CinturonDivisor from '../components/CinturonDivisor.astro';
 import { NEGOCIO, enlaceWhatsApp, telefonoLlamada, telefonoVisible } from '../datos/negocio';
 import { CATEGORIAS, CATEGORIAS_FORM, MAPA_SERVICIOS } from '../datos/servicios';
 import { RESULTADOS, PROVISIONAL } from '../datos/resultados';
@@ -65,7 +68,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <div class="relative mx-auto grid max-w-6xl gap-10 px-5 pb-14 pt-10 md:grid-cols-[1.25fr_1fr] md:pb-28 md:pt-24">
         <div>
           <p style="--i:0" class="entra mb-5 inline-flex items-center gap-2 rounded-full bg-amarillo px-4 py-2 text-xs font-extrabold uppercase tracking-[.18em] text-azul-noche shadow-lg shadow-amarillo/20 sm:text-sm">
-            <Icono paths={['M12 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12z', 'M15.477 12.89 17 22l-5-3-5 3 1.523-9.11']} class="size-4 sm:size-5" /> Cinta negra en climatización
+            <IconoKarateka class="size-5 sm:size-6" /> Cinta negra en climatización
           </p>
           <h1 style="--i:1" class="entra text-[2.15rem] font-extrabold leading-[1.06] sm:text-5xl lg:text-6xl">
             Climatización, electricidad y más <span class="text-amarillo">para tu vivienda o negocio.</span>
@@ -128,11 +131,11 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
 
     <!-- Lema: cinta negra. Es la expresión de su Instagram con más alcance (sus 4 publicaciones con más «me gusta»). La lista sale de sus propios criterios publicados. -->
     <section id="cinta-negra" class="relative overflow-hidden bg-[#05080f] text-white" aria-labelledby="titulo-cinta">
-      <div class="absolute inset-x-0 top-0 flex flex-col gap-1" aria-hidden="true"><span class="h-1 bg-amarillo"></span><span class="h-px bg-amarillo/50"></span></div>
-      <svg class="pointer-events-none absolute -right-24 top-1/2 h-[140%] -translate-y-1/2 text-white/[.03]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>
-      <div class="relative mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-20">
+      <CinturonDivisor />
+      <Karateka class="pointer-events-none absolute -bottom-3 right-6 hidden h-[40%] opacity-[.13] lg:block" />
+      <div class="relative mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-24 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:pb-20 lg:pt-28">
         <div class="revelar">
-          <p class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.25em] text-amarillo sm:text-sm"><Icono paths={['M12 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12z', 'M15.477 12.89 17 22l-5-3-5 3 1.523-9.11']} class="size-5" /> La escuelita de PRS</p>
+          <p class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.25em] text-amarillo sm:text-sm"><IconoKarateka class="size-5" /> La escuelita de PRS</p>
           <h2 id="titulo-cinta" class="mt-4 font-heading text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl">Somos <span class="text-amarillo">cinta negra</span> en climatización.</h2>
           <p class="mt-5 max-w-md text-lg text-white/75">Un trabajo bien hecho se nota. Así lo hacemos en cada instalación, y así puedes comprobar que tu técnico también lo hizo bien.</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">

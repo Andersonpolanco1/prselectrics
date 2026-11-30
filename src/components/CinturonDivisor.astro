@@ -1,0 +1,14 @@
+---
+// Cinturón negro cruzando el borde superior de una sección, con su nudo y sus puntas (una con la franja amarilla de la marca).
+// Se «ajusta» al entrar en pantalla: la correa se estira y el nudo aparece con un pequeño rebote (ver global.css).
+---
+<div class="revelar pointer-events-none absolute inset-x-0 top-0 z-10 h-[4.6rem]" aria-hidden="true">
+  <div class="cinturon-linea absolute inset-x-0 top-1 h-3.5 border-y border-white/25 bg-[#0a0a0a]" style="background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 6px, transparent 6px 12px); background-size: 100% 2px; background-repeat: no-repeat; background-position: 0 50%;"></div>
+  <svg class="cinturon-nudo absolute left-1/2 top-0 -ml-12 h-[4.5rem] w-24" viewBox="0 0 96 72" fill="none" stroke-linejoin="round">
+    <path d="M38 20 24 68 40 70 46 20Z" fill="#0a0a0a" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" />
+    <path d="M58 20 72 68 56 70 50 20Z" fill="#0a0a0a" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" />
+    <path d="M27.5 56 41.7 56 40.96 62 25.75 62Z" fill="#ffc60b" />
+    <rect x="34" y="0" width="28" height="22" rx="5" fill="#0a0a0a" stroke="#fff" stroke-opacity=".75" stroke-width="1.4" />
+    <path d="M39 8.5h18M39 13.5h18" stroke="#fff" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 2" />
+  </svg>
+</div>

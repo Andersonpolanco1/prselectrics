@@ -1,6 +1,7 @@
 ---
 // Pie de página, botón flotante de WhatsApp (escritorio) y barra inferior (móvil). Compartidos por todas las páginas.
 import Icono from './Icono.astro';
+import IconoKarateka from './IconoKarateka.astro';
 import { NEGOCIO, enlaceWhatsApp, telefonoLlamada, telefonoVisible } from '../datos/negocio';
 import { CATEGORIAS } from '../datos/servicios';
 import { REDES } from '../datos/redes';
@@ -25,7 +26,7 @@ const waGancho = enlaceWhatsApp(g.mensaje);
     <div>
       <img src="/logo-recortado.png" alt="PRS Electrics" class="h-14 w-auto rounded-lg bg-white p-1.5" width="912" height="725" />
       <p class="mt-4 text-sm">{NEGOCIO.nombreLegal}</p>
-      <p class="mt-1 text-sm font-bold text-amarillo">Cinta negra en climatización</p>
+      <p class="mt-1 flex items-center gap-1.5 text-sm font-bold text-amarillo"><IconoKarateka class="size-4" /> Cinta negra en climatización</p>
       <div class="mt-4 flex gap-2.5">
         {REDES.map((r) => <a href={r.enlace} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-amarillo hover:text-azul-noche"><Icono paths={r.icono} class="size-5" /></a>)}
       </div>

@@ -1,0 +1,14 @@
+---
+// Mini karateca en posición de golpe, de un solo color (toma el del texto). Para tamaños pequeños, donde la silueta completa no se entiende.
+const { class: clase = 'size-5' } = Astro.props as { class?: string };
+---
+<svg class={clase} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="10.5" cy="4" r="2.1" fill="currentColor" stroke="none" />
+  <path d="M10.6 8 10.4 13.4" stroke-width="4.4" />
+  <path d="M12.2 8.8 19.6 8.2" stroke-width="1.9" />
+  <circle cx="20.4" cy="8.1" r="1.4" fill="currentColor" stroke="none" />
+  <path d="M8.9 9.4 7 11.4 8.6 12.8" stroke-width="1.7" />
+  <path d="M9.8 13.8 5.2 21.6" stroke-width="2.5" />
+  <path d="M11.4 13.8 16.6 16 16.6 21.4" stroke-width="2.5" />
+  <path d="M5 21.6 3 22 M16.6 21.6 19 22" stroke-width="1.8" />
+</svg>
