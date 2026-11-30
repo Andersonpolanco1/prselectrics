@@ -47,3 +47,26 @@ h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.02em; }
 .chk { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; flex-shrink: 0; border: 2px solid rgba(13,76,147,.4); border-radius: .35rem; background: #fff; }
 input:checked + span > .chk { background: var(--color-azul); border-color: var(--color-azul); }
 input:checked + span > .chk::after { content: ''; width: .3rem; height: .6rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+
+/* Formulario: los elementos aparecen y desaparecen con altura y opacidad suaves, sin saltos */
+.plegable { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+.plegable > .plegable-in { min-height: 0; overflow: hidden; }
+.plegable[data-abierto="true"] { grid-template-rows: 1fr; opacity: 1; }
+.plegable[data-abierto="true"] label { animation: aparece .35s ease both; animation-delay: calc(var(--i, 0) * 35ms); }
+@keyframes aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes sacudir { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+.sacudir { animation: sacudir .4s ease; }
+@keyframes tic { from { transform: rotate(45deg) translate(-1px, -1px) scale(0); } to { transform: rotate(45deg) translate(-1px, -1px) scale(1); } }
+.chk { transition: background-color .2s ease, border-color .2s ease; }
+input:checked + span > .chk::after { animation: tic .22s ease-out; }
+input, select, textarea { transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+input:focus, select:focus, textarea:focus { border-color: var(--color-azul); box-shadow: 0 0 0 4px rgba(13, 76, 147, .12); }
+/* Desplegables (preguntas y lista previa): se abren con altura animada donde el navegador lo permite */
+details.suave { interpolate-size: allow-keywords; }
+details.suave::details-content { block-size: 0; overflow: hidden; transition: block-size .3s ease, content-visibility .3s allow-discrete; }
+details.suave[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .plegable { transition: none; }
+  .plegable[data-abierto="true"] label, .sacudir, input:checked + span > .chk::after { animation: none; }
+  details.suave::details-content { transition: none; }
+}

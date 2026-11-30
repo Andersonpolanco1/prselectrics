@@ -4,7 +4,7 @@ import Icono from '../components/Icono.astro';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
 import { NEGOCIO, enlaceWhatsApp, telefonoLlamada, telefonoVisible } from '../datos/negocio';
-import { CATEGORIAS, CATEGORIAS_FORM } from '../datos/servicios';
+import { CATEGORIAS, CATEGORIAS_FORM, MAPA_SERVICIOS } from '../datos/servicios';
 import { RESULTADOS, PROVISIONAL } from '../datos/resultados';
 import { REDES } from '../datos/redes';
 import { CHEQUEO, rd } from '../datos/precios';
@@ -402,7 +402,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             <li class="flex gap-3"><span class="font-extrabold text-azul">2.</span> Dinos en qué ciudad estás y qué día te conviene.</li>
             <li class="flex gap-3"><span class="font-extrabold text-azul">3.</span> Envía por WhatsApp y espera nuestra confirmación.</li>
           </ul>
-          <details class="mt-6 rounded-2xl border border-azul/15 bg-hielo p-4 sm:p-5">
+          <details class="suave mt-6 rounded-2xl border border-azul/15 bg-hielo p-4 sm:p-5">
             <summary class="cursor-pointer font-heading text-base font-extrabold text-azul-oscuro">Ten esto a mano y cotizamos más rápido</summary>
             <ol class="mt-4 space-y-3">
               {listaPrevia.map(([t, d], i) => (
@@ -413,28 +413,45 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           {NEGOCIO.horario && <p class="mt-6 rounded-xl bg-hielo p-4 text-sm font-semibold text-azul-oscuro">Horario: {NEGOCIO.horario}</p>}
         </div>
 
-        <form id="reserva" class="revelar space-y-5 rounded-3xl border border-azul/15 bg-hielo p-5 shadow-sm sm:p-8" novalidate>
-          <fieldset id="categoria" class="rounded-xl">
+        <form id="reserva" data-mapa={JSON.stringify(MAPA_SERVICIOS)} class="revelar space-y-5 rounded-3xl border border-azul/15 bg-hielo p-5 shadow-sm sm:p-8" novalidate>
+          <fieldset id="categoria" class="rounded-xl transition-shadow">
             <legend class="mb-2 text-sm font-bold">1. ¿Qué tipo de servicio necesitas?</legend>
             <div class="grid grid-cols-2 gap-2">
               {CATEGORIAS_FORM.map((c) => (
-                <label class="cursor-pointer"><input type="radio" name="categoria" value={c.id} class="peer sr-only" /><span class="flex min-h-12 items-center justify-center rounded-xl border border-azul/20 bg-white px-3 py-2 text-center text-sm font-bold transition peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">{c.titulo}</span></label>
+                <label class="cursor-pointer"><input type="radio" name="categoria" value={c.id} class="peer sr-only" /><span class="flex min-h-12 items-center justify-center rounded-xl border border-azul/20 bg-white px-3 py-2 text-center text-sm font-bold transition duration-200 active:scale-[.97] peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">{c.titulo}</span></label>
               ))}
             </div>
           </fieldset>
-          <fieldset id="paso-servicios" class="hidden rounded-xl">
-            <legend class="mb-2 text-sm font-bold">2. ¿Qué necesitas exactamente? <span class="font-normal text-tinta/60">(marca uno o varios)</span></legend>
-            <div class="grid gap-2">
-              {CATEGORIAS_FORM.map((c) => c.servicios.map((sv) => (
-                <label data-cat={c.id} class="hidden cursor-pointer"><input type="checkbox" name="servicio" value={sv} class="peer sr-only" /><span class="flex min-h-12 items-center gap-3 rounded-xl border border-azul/20 bg-white px-4 py-2.5 text-sm font-semibold transition peer-checked:border-azul peer-checked:bg-azul/10 peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo"><span class="chk"></span>{sv}</span></label>
-              )))}
+          <div id="paso-servicios" class="plegable !m-0 rounded-xl transition-shadow" data-abierto="false" inert>
+            <div class="plegable-in">
+              <fieldset class="pb-5">
+                <legend class="mb-2 text-sm font-bold">2. ¿Qué necesitas exactamente? <span class="font-normal text-tinta/60">(marca todo lo que necesites)</span></legend>
+                {CATEGORIAS_FORM.map((c) => (
+                  <div data-cat={c.id} class="plegable !m-0" data-abierto="false" inert>
+                    <div class="plegable-in">
+                      <div class="space-y-4">
+                        {c.grupos.map((g) => (
+                          <div>
+                            {g.titulo && <p class="mb-2 text-xs font-extrabold uppercase tracking-widest text-azul">{g.titulo}</p>}
+                            <div class="grid gap-2 sm:grid-cols-2">
+                              {g.opciones.map((sv, k) => (
+                                <label class="cursor-pointer" style={"--i:" + k}><input type="checkbox" name="servicio" value={sv} class="peer sr-only" /><span class="flex min-h-12 items-center gap-3 rounded-xl border border-azul/20 bg-white px-4 py-2.5 text-sm font-semibold leading-snug transition duration-200 active:scale-[.98] peer-checked:border-azul peer-checked:bg-azul/10 peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo"><span class="chk"></span>{sv}</span></label>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </fieldset>
             </div>
-          </fieldset>
+          </div>
           <fieldset>
             <legend class="mb-1.5 text-sm font-bold">Tipo de inmueble</legend>
             <div class="grid grid-cols-2 gap-3">
-              <label class="cursor-pointer"><input type="radio" name="lugar" value="Residencial (casa o apartamento)" class="peer sr-only" checked /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Residencial<small class="block text-xs font-normal opacity-75">Casa o apartamento</small></span></label>
-              <label class="cursor-pointer"><input type="radio" name="lugar" value="Comercial (negocio u oficina)" class="peer sr-only" /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Comercial<small class="block text-xs font-normal opacity-75">Negocio u oficina</small></span></label>
+              <label class="cursor-pointer"><input type="radio" name="lugar" value="Residencial (casa o apartamento)" class="peer sr-only" checked /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold transition duration-200 active:scale-[.97] peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Residencial<small class="block text-xs font-normal opacity-75">Casa o apartamento</small></span></label>
+              <label class="cursor-pointer"><input type="radio" name="lugar" value="Comercial (negocio u oficina)" class="peer sr-only" /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold transition duration-200 active:scale-[.97] peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Comercial<small class="block text-xs font-normal opacity-75">Negocio u oficina</small></span></label>
             </div>
           </fieldset>
           <div class="grid gap-5 sm:grid-cols-2">
@@ -467,14 +484,14 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             <label for="detalle" class="mb-1.5 block text-sm font-bold">Cuéntanos el problema <span class="font-normal text-tinta/60">(opcional)</span></label>
             <textarea id="detalle" name="detalle" rows="3" placeholder="Ej.: mini split de 12.000 BTU que no enfría" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3"></textarea>
           </div>
-          <p id="error" class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
-          <div id="listo" class="hidden rounded-xl bg-white p-4 text-sm ring-2 ring-azul" role="status">
+          <div id="error-caja" class="plegable !m-0" data-abierto="false" inert><div class="plegable-in"><div class="pb-5"><p id="error" class="rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p></div></div></div>
+          <div id="listo-caja" class="plegable !m-0" data-abierto="false" inert><div class="plegable-in"><div class="pb-5"><div id="listo" class="rounded-xl bg-white p-4 text-sm ring-2 ring-azul" role="status">
             <p class="font-extrabold text-azul-oscuro">¡Listo! Se abrió WhatsApp con tu solicitud.</p>
             <p class="mt-1 text-tinta/75">Pulsa <strong>enviar</strong> allá para que la recibamos. ¿No se abrió?</p>
             <div class="mt-3 flex flex-wrap gap-2"><a id="reabrir" href="#" target="_blank" rel="noopener" class="rounded-full bg-azul px-4 py-2 font-bold text-white">Abrir WhatsApp</a><button id="copiar" type="button" class="rounded-full border border-azul/30 px-4 py-2 font-bold text-azul">Copiar mensaje</button></div>
-          </div>
+          </div></div></div></div>
           <button id="enviar" type="submit" class="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-azul px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-azul/25 transition hover:bg-azul-oscuro active:scale-[.98] disabled:opacity-70">
-            <Icono paths={['M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z']} class="size-5" /> <span id="enviar-texto">Enviar por WhatsApp</span>
+            <span id="enviar-icono" class="contents"><Icono paths={['M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z']} class="size-5" /></span><svg id="enviar-giro" class="hidden size-5 animate-spin motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" /></svg> <span id="enviar-texto">Enviar por WhatsApp</span>
           </button>
           <p class="text-center text-xs text-tinta/60">No pedimos pago para reservar. Tus datos solo se usan para coordinar la visita.</p>
         </form>
@@ -512,7 +529,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <h2 class="revelar text-3xl font-extrabold sm:text-4xl">Preguntas frecuentes</h2>
       <div class="mt-8 divide-y divide-azul/10 border-y border-azul/10">
         {preguntas.map((q) => (
-          <details class="group py-4">
+          <details class="suave group py-4">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold">{q.p}<span class="grid size-7 shrink-0 place-items-center rounded-full bg-hielo text-azul transition group-open:rotate-45">+</span></summary>
             <p class="mt-3 text-tinta/75">{q.r}</p>
           </details>
@@ -551,6 +568,12 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     const listo = document.getElementById('listo') as HTMLElement;
     const boton = document.getElementById('enviar') as HTMLButtonElement;
     const textoBoton = document.getElementById('enviar-texto') as HTMLElement;
+    const iconoEnviar = document.getElementById('enviar-icono') as HTMLElement;
+    const giroEnviar = document.getElementById('enviar-giro') as unknown as SVGElement;
+    const errorCaja = document.getElementById('error-caja') as HTMLElement;
+    const listoCaja = document.getElementById('listo-caja') as HTMLElement;
+    // Mostrar y ocultar con transición (altura y opacidad); lo cerrado queda fuera del foco y de la lectura.
+    const abrir = (el: HTMLElement, si: boolean) => { el.dataset.abierto = String(si); el.toggleAttribute('inert', !si); };
     const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Servicio en dos pasos: categoría (un botón) y luego uno o varios servicios de esa categoría.
@@ -559,38 +582,38 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     const panelServicios = document.getElementById('paso-servicios') as HTMLElement;
     const catDe = (c: HTMLInputElement) => (c.closest('[data-cat]') as HTMLElement).dataset.cat;
     const verCategoria = (id: string) => {
-      panelServicios.classList.toggle('hidden', !id);
-      form.querySelectorAll<HTMLElement>('[data-cat]').forEach((l) => l.classList.toggle('hidden', l.dataset.cat !== id));
+      abrir(panelServicios, !!id);
+      form.querySelectorAll<HTMLElement>('[data-cat]').forEach((l) => abrir(l, l.dataset.cat === id));
       checks.forEach((c) => { if (catDe(c) !== id) c.checked = false; });
     };
     radiosCat.forEach((r) => r.addEventListener('change', () => verCategoria(r.value)));
     form.addEventListener('change', () => {
-      error.classList.add('hidden');
+      abrir(errorCaja, false);
       document.getElementById('categoria')!.classList.remove('ring-2', 'ring-red-400');
       panelServicios.classList.remove('ring-2', 'ring-red-400');
     });
     // Elige por el título de un servicio (de las tarjetas, las herramientas o la URL). «Compra de un equipo» y «No estoy seguro» eligen su categoría.
+    const mapa = JSON.parse(form.dataset.mapa || '{}') as Record<string, string[]>;
     const elegir = (titulo: string) => {
-      let box = checks.find((c) => c.value === titulo);
-      let cat = box ? catDe(box) : '';
-      if (!box && titulo === 'Compra de un equipo') cat = 'equipos';
-      if (!box && titulo === 'No estoy seguro / otro') { cat = 'otro'; box = checks.find((c) => c.value === 'Necesito que me orienten'); }
+      const valores = mapa[titulo] ?? [titulo];
+      const cajas = valores.map((v) => checks.find((c) => c.value === v)).filter(Boolean) as HTMLInputElement[];
+      const cat = cajas.length ? catDe(cajas[0]) : titulo === 'Compra de un equipo' ? 'equipos' : '';
       if (!cat) return;
       radiosCat.forEach((r) => (r.checked = r.value === cat));
-      verCategoria(cat!);
+      verCategoria(cat);
       checks.forEach((c) => (c.checked = false));
-      if (box) box.checked = true;
+      cajas.forEach((c) => (c.checked = true));
     };
 
     // «Reservar este servicio» preselecciona el servicio.
     document.querySelectorAll<HTMLAnchorElement>('[data-servicio]').forEach((a) =>
-      a.addEventListener('click', () => { elegir(a.dataset.servicio ?? ''); listo.classList.add('hidden'); }),
+      a.addEventListener('click', () => { elegir(a.dataset.servicio ?? ''); abrir(listoCaja, false); }),
     );
 
     // Botones de equipos, herramientas y diagnóstico: llevan servicio y detalle ya escritos al formulario.
     const detalle = document.getElementById('detalle') as HTMLTextAreaElement;
     document.querySelectorAll<HTMLElement>('[data-detalle]').forEach((a) =>
-      a.addEventListener('click', () => { if (a.dataset.detalle) detalle.value = a.dataset.detalle; if (a.dataset.servicio) elegir(a.dataset.servicio); listo.classList.add('hidden'); }),
+      a.addEventListener('click', () => { if (a.dataset.detalle) detalle.value = a.dataset.detalle; if (a.dataset.servicio) elegir(a.dataset.servicio); abrir(listoCaja, false); }),
     );
 
     // Llegada desde otra página (p. ej. La escuelita): ?servicio=…&detalle=… rellenan el formulario.
@@ -607,8 +630,9 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       el.classList.toggle('!border-red-500', mal);
       el.classList.toggle('bg-red-50', mal);
       el.setAttribute('aria-invalid', String(mal));
+      if (mal) { el.classList.remove('sacudir'); void el.offsetWidth; el.classList.add('sacudir'); }
     };
-    Object.keys(CAMPOS).forEach((id) => document.getElementById(id)?.addEventListener('input', () => { marcar(id, false); error.classList.add('hidden'); }));
+    Object.keys(CAMPOS).forEach((id) => document.getElementById(id)?.addEventListener('input', () => { marcar(id, false); abrir(errorCaja, false); }));
 
     let ultimoTexto = '';
     form.addEventListener('submit', (e) => {
@@ -625,11 +649,11 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       panelServicios.classList.toggle('ring-red-400', sinServ);
       if (malos.length || sinCat || sinServ) {
         error.textContent = `Falta ${[sinCat && 'el tipo de servicio', sinServ && 'al menos un servicio', ...malos.map((k) => CAMPOS[k])].filter(Boolean).join(', ')}.`;
-        error.classList.remove('hidden');
+        abrir(errorCaja, true);
         (sinCat ? radiosCat[0] : sinServ ? (panelServicios.querySelector('input:not([type=hidden])') as HTMLElement) : (document.getElementById(malos[0]) as HTMLElement)).focus();
         return;
       }
-      error.classList.add('hidden');
+      abrir(errorCaja, false);
       ultimoTexto = [
         `Hola ${NEGOCIO.nombre}, quiero reservar una visita.`,
         `Tipo de servicio: ${(radiosCat.find((r) => r.checked)!.nextElementSibling as HTMLElement).textContent}`,
@@ -644,12 +668,16 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       const url = enlaceWhatsApp(ultimoTexto);
       boton.disabled = true;
       textoBoton.textContent = 'Abriendo WhatsApp…';
+      iconoEnviar.classList.add('hidden');
+      giroEnviar.classList.remove('hidden');
       window.open(url, '_blank', 'noopener');
       (document.getElementById('reabrir') as HTMLAnchorElement).href = url;
       setTimeout(() => {
         boton.disabled = false;
         textoBoton.textContent = 'Enviar por WhatsApp';
-        listo.classList.remove('hidden');
+        iconoEnviar.classList.remove('hidden');
+        giroEnviar.classList.add('hidden');
+        abrir(listoCaja, true);
         listo.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'nearest' });
       }, 900);
     });
