@@ -1,5 +1,6 @@
 // Todo lo que cambia de un cliente a otro vive aquí. Lo marcado «POR CONFIRMAR» no viene del perfil
 // de Instagram y hay que preguntárselo al dueño antes de publicar.
+const NEGOCIO_IG = 'https://www.instagram.com/prselectrics/';
 export const NEGOCIO = {
   nombre: 'PRS Electrics',
   nombreLegal: 'PRS Electrics Electricidad & Climatización S.R.L',
@@ -17,14 +18,15 @@ export const NEGOCIO = {
   facebook: '',
   // Clientes y servicios realizados: ver src/datos/resultados.ts (provisionales).
   anosDeExperiencia: 0,
-  // Fotos reales de trabajos: { src: '/trabajos/1.jpg', alt: 'Instalación de mini split en…' }. Hasta tener fotos, la sección
-  // muestra solo el enlace a Instagram.
-  fotos: [] as { src: string; alt: string }[],
-  // Reels reales de su Instagram (para la sección de trabajos).
-  reels: [
-    { titulo: 'Vacío a 250 micrones en minutos', enlace: 'https://www.instagram.com/reel/De-iwksR77m/' },
-    { titulo: 'Herramientas de alta gama para un mejor servicio', enlace: 'https://www.instagram.com/reel/Deh2pavsFdh/' },
-    { titulo: 'Climatización, calentadores, bombas, filtrado, inversores y electricidad', enlace: 'https://www.instagram.com/reel/DehceHgBubJ/' },
+  // Fotos reales tomadas de su Instagram (POR CONFIRMAR: que el dueño autorice usarlas en la web).
+  // cada una enlaza a su reel original.
+  fotos: [
+    { src: '/img/trabajos/vacio-azotea.webp', cat: 'Climatización', titulo: 'Vacío del sistema en azotea', enlace: 'https://www.instagram.com/reel/De-iwksR77m/' },
+    { src: '/img/trabajos/inverter.webp', cat: 'Climatización', titulo: 'Aire inverter con manómetro digital', enlace: 'https://www.instagram.com/reel/Deh2pavsFdh/' },
+    { src: '/img/trabajos/tarjeta.webp', cat: 'Climatización', titulo: 'Diagnóstico de la tarjeta electrónica', enlace: 'https://www.instagram.com/reel/DehceHgBubJ/' },
+    { src: '/img/trabajos/panel.webp', cat: 'Electricidad', titulo: 'Revisión de breakers y cableado', enlace: 'https://www.instagram.com/reel/DczBE_9xe3D/' },
+    { src: '/img/trabajos/manometros.webp', cat: 'Climatización', titulo: 'Carga y medición con equipo profesional', enlace: NEGOCIO_IG },
+    { src: '/img/trabajos/calentador.webp', cat: 'Agua y gas', titulo: 'Calentador instalado con su breaker', enlace: NEGOCIO_IG },
   ],
 };
 

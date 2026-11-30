@@ -5,9 +5,17 @@ import { NEGOCIO, enlaceWhatsApp } from '../datos/negocio';
 import { CATEGORIAS, OPCIONES_RESERVA } from '../datos/servicios';
 import { RESULTADOS, PROVISIONAL } from '../datos/resultados';
 import { REDES } from '../datos/redes';
+import { INSTALACION, MANTENIMIENTO, DESINSTALACION, PRECIOS_FECHA, rd } from '../datos/precios';
 
 const wa = enlaceWhatsApp('Hola, necesito ayuda con una urgencia.');
 const waGeneral = enlaceWhatsApp('Hola, quiero información de sus servicios.');
+const SLIDES = [
+  { src: '/img/hero/limpieza.webp', pos: '50% 40%', cat: 'Climatización', titulo: 'Mantenimiento y limpieza de aires', alt: 'Dos técnicos de PRS Electrics limpiando un aire acondicionado de pared' },
+  { src: '/img/hero/vacio.webp', pos: '50% 45%', cat: 'Climatización', titulo: 'Vacío y carga de gas con equipo profesional', alt: 'Unidad exterior de aire acondicionado con manómetros y equipo de vacío en una azotea' },
+  { src: '/img/hero/calentador-tablero.webp', pos: '50% 45%', cat: 'Electricidad y agua', titulo: 'Calentador y tablero instalados', alt: 'Calentador de agua con su tablero eléctrico instalados en la pared' },
+  { src: '/img/hero/diagnostico.webp', pos: '50% 40%', cat: 'Electricidad', titulo: 'Diagnóstico con instrumentos de medición', alt: 'Mano sosteniendo un multímetro midiendo una instalación eléctrica' },
+  { src: '/img/hero/calentador.webp', pos: '50% 35%', cat: 'Agua y gas', titulo: 'Instalación de calentadores de agua', alt: 'Calentador de agua eléctrico con pantalla digital instalado' },
+];
 const pasos = [
   { t: 'Cuéntanos qué necesitas', d: 'Elige el servicio y déjanos tu ciudad y tu fecha. Toma un minuto.' },
   { t: 'Te escribimos por WhatsApp', d: 'Confirmamos el día y la franja que mejor te quede.' },
@@ -19,7 +27,8 @@ const preguntas = [
   { p: '¿Cómo reservo una visita?', r: 'Llena el formulario de esta página. Al enviarlo se abre WhatsApp con tus datos ya escritos; solo pulsas enviar y te confirmamos por ahí.' },
   { p: '¿Atienden urgencias?', r: 'Sí: si huele a gas, hay un corto o te quedaste sin luz, escríbenos directo por WhatsApp con el botón de urgencias y te respondemos lo antes posible.' },
   { p: '¿Trabajan en casas y en negocios?', r: 'En los dos. Instalamos y damos mantenimiento tanto a hogares como a locales, oficinas y comercios.' },
-  { p: '¿Cuánto cuesta?', r: 'Depende del trabajo. Después de ver tu caso por WhatsApp o en la visita te damos el costo antes de empezar.' },
+  { p: '¿Cuánto cuesta?', r: 'En la sección de precios están las tarifas de referencia de instalación, mantenimiento y desinstalación de aires split (solo mano de obra). Para otros trabajos escríbenos y te cotizamos.' },
+  { p: '¿Qué pasa si no me gusta el trabajo?', r: 'Si no te gusta el trabajo, te devolvemos el dinero.' },
   { p: '¿Qué marcas de aire acondicionado atienden?', r: 'Trabajamos con los equipos más comunes del mercado. Cuéntanos la marca y el modelo en el formulario y te confirmamos.' },
 ];
 const hoy = new Date();
@@ -38,6 +47,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <a href="#inicio" aria-label="PRS Electrics, inicio"><img src="/logo-recortado.png" alt="PRS Electrics, electricidad y climatización" width="912" height="725" class="h-10 w-auto sm:h-12" /></a>
       <nav class="hidden items-center gap-7 text-sm font-semibold text-azul-oscuro md:flex" aria-label="Principal">
         <a href="#servicios" data-nav class="hover:text-azul">Servicios</a>
+        <a href="#precios" data-nav class="hover:text-azul">Precios</a>
         <a href="#como-funciona" data-nav class="hover:text-azul">Cómo funciona</a>
         <a href="#trabajos" data-nav class="hover:text-azul">Trabajos</a>
         <a href="#preguntas" data-nav class="hover:text-azul">Preguntas</a>
@@ -48,7 +58,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </summary>
         <nav class="absolute right-0 top-14 w-64 rounded-2xl border border-azul/10 bg-white p-2 shadow-2xl" aria-label="Menú">
-          {[['#servicios','Servicios'],['#como-funciona','Cómo funciona'],['#trabajos','Trabajos'],['#preguntas','Preguntas']].map(([h,t]) => <a href={h} class="block rounded-xl px-4 py-3.5 text-base font-bold text-azul-oscuro active:bg-hielo">{t}</a>)}
+          {[['#servicios','Servicios'],['#precios','Precios'],['#como-funciona','Cómo funciona'],['#trabajos','Trabajos'],['#preguntas','Preguntas']].map(([h,t]) => <a href={h} class="block rounded-xl px-4 py-3.5 text-base font-bold text-azul-oscuro active:bg-hielo">{t}</a>)}
           <a href="#reservar" class="mt-1 block rounded-xl bg-amarillo px-4 py-3.5 text-center text-base font-extrabold text-azul-noche">Reservar visita</a>
           <div class="mt-2 flex justify-center gap-2 border-t border-azul/10 pt-3">
             {REDES.map((r) => <a href={r.enlace} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-full bg-hielo text-azul"><Icono paths={r.icono} class="size-5" /></a>)}
@@ -87,9 +97,29 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             ))}
           </ul>
         </div>
-        <div style="--i:3" class="entra hidden self-center md:block">
-          <div class="grid aspect-[3/2] w-full place-items-center rounded-3xl bg-white p-8 shadow-2xl shadow-black/40 ring-1 ring-white/15">
-            <img src="/logo-recortado.png" alt="PRS Electrics, electricidad y climatización" width="912" height="725" class="max-h-full w-auto" />
+        <div style="--i:3" class="entra" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Trabajos de PRS Electrics">
+          <div class="relative aspect-[5/6] overflow-hidden rounded-3xl bg-azul-oscuro shadow-2xl shadow-black/40 ring-1 ring-white/15 sm:aspect-[4/5]">
+            {SLIDES.map((sl, i) => (
+              <figure data-slide class:list={['slide absolute inset-0 transition-opacity duration-700', i === 0 ? 'activa opacity-100' : 'opacity-0']} aria-hidden={i === 0 ? 'false' : 'true'}>
+                <img src={sl.src} alt={sl.alt} width="900" height="1125" loading={i === 0 ? 'eager' : 'lazy'} class="size-full object-cover" style={`object-position:${sl.pos}`} />
+                <div class="absolute inset-0 bg-gradient-to-t from-azul-noche via-azul-noche/25 to-transparent"></div>
+                <figcaption class="absolute inset-x-0 bottom-0 p-5 pb-12 sm:p-6 sm:pb-14">
+                  <span class="inline-block rounded-full bg-amarillo px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-azul-noche">{sl.cat}</span>
+                  <p class="mt-2.5 font-heading text-xl font-extrabold leading-tight text-white sm:text-2xl">{sl.titulo}</p>
+                </figcaption>
+              </figure>
+            ))}
+            <div class="absolute inset-x-5 bottom-4 flex items-center gap-3 sm:inset-x-6 sm:bottom-5">
+              <div class="flex flex-1 gap-1.5" role="group" aria-label="Elegir foto">
+                {SLIDES.map((sl, i) => (
+                  <button type="button" data-dot aria-label={`Foto ${i + 1}: ${sl.titulo}`} class="relative h-6 flex-1">
+                    <span class="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/30"><span class="relleno block h-full w-0 rounded-full bg-amarillo"></span></span>
+                  </button>
+                ))}
+              </div>
+              <button type="button" data-prev aria-label="Foto anterior" class="hidden size-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-amarillo hover:text-azul-noche sm:grid"><Icono paths={['M15 18l-6-6 6-6']} class="size-5" /></button>
+              <button type="button" data-next aria-label="Foto siguiente" class="hidden size-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-amarillo hover:text-azul-noche sm:grid"><Icono paths={['M9 18l6-6-6-6']} class="size-5" /></button>
+            </div>
           </div>
         </div>      </div>
     </section>
@@ -98,9 +128,9 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     <section class="border-b border-azul/10 bg-hielo">
       <ul class="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-2 px-5 py-4 text-[13px] font-bold text-azul-oscuro sm:text-sm lg:grid-cols-4">
         <li class="py-1">✔ Reserva en un minuto</li>
-        <li class="py-1">✔ Confirmación por WhatsApp</li>
+        <li class="py-1">✔ Precios publicados</li>
+        <li class="py-1">✔ Si no te gusta, te devolvemos el dinero</li>
         <li class="py-1">✔ Casas, locales y oficinas</li>
-        <li class="py-1">✔ Atención de urgencias</li>
       </ul>
     </section>
 
@@ -182,6 +212,95 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           <p class="text-azul-noche/80">No esperes a una cita: escríbenos ahora por WhatsApp.</p>
         </div>
         <a href={wa} class="shrink-0 rounded-full bg-azul-noche px-6 py-3 font-extrabold text-white transition hover:bg-azul-oscuro">Escribir urgencia</a>
+      </div>
+    </section>
+
+    <!-- Precios (tarifas publicadas por el negocio; ver src/datos/precios.ts) -->
+    <section id="precios" class="bg-hielo py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="revelar max-w-2xl">
+          <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Precios claros</p>
+          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Sabes cuánto cuesta antes de escribir.</h2>
+          <p class="mt-4 text-lg text-tinta/70">Tarifas de referencia de mano de obra para aires tipo split. Si tu caso es distinto, escríbenos y te cotizamos.</p>
+        </div>
+
+        <div class="mt-8 inline-flex max-w-full overflow-x-auto rounded-full bg-white p-1 ring-1 ring-azul/15" role="tablist" aria-label="Tipo de servicio">
+          {[['instalacion', 'Instalación'], ['mantenimiento', 'Mantenimiento'], ['desinstalacion', 'Desinstalación']].map(([id, t], i) => (
+            <button type="button" role="tab" data-tab={id} aria-selected={i === 0 ? 'true' : 'false'} class="whitespace-nowrap rounded-full px-5 py-3 text-sm font-extrabold text-azul-oscuro transition aria-selected:bg-azul aria-selected:text-white">{t}</button>
+          ))}
+        </div>
+
+        <!-- Instalación -->
+        <div data-panel="instalacion" class="mt-6 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+          <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7">
+            <h3 class="font-heading text-xl font-extrabold">{INSTALACION.titulo}</h3>
+            <ul class="mt-3">
+              {INSTALACION.filas.map((r) => (
+                <li class="flex items-center justify-between gap-4 border-b border-azul/10 py-3.5 last:border-0">
+                  <span class="font-semibold">{r.t}</span>
+                  {r.p ? <span class="shrink-0 rounded-full bg-amarillo px-3.5 py-1.5 font-heading font-extrabold text-azul-noche">{rd(r.p)}</span> : <span class="shrink-0 font-extrabold text-azul">{r.nota}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="rounded-3xl bg-azul-noche p-5 text-white sm:p-7">
+            <h3 class="font-heading text-xl font-extrabold text-amarillo">Extras</h3>
+            <ul class="mt-3 space-y-3">
+              {INSTALACION.extras.map((e) => (
+                <li class="flex items-start justify-between gap-4"><span><span class="font-bold">{e.t}</span>{e.nota && <span class="block text-sm text-white/70">{e.nota}</span>}</span><span class="shrink-0 font-heading font-extrabold">{rd(e.p)}</span></li>
+              ))}
+            </ul>
+            <h3 class="mt-6 font-heading text-xl font-extrabold text-amarillo">Ten en cuenta</h3>
+            <ul class="mt-3 space-y-2 text-sm text-white/85">
+              {INSTALACION.notas.map((t) => <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>{t}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Mantenimiento -->
+        <div data-panel="mantenimiento" class="mt-6 grid gap-5 md:grid-cols-3">
+          {MANTENIMIENTO.columnas.map((col, ci) => (
+            <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-6">
+              <h3 class="inline-block rounded-full bg-amarillo px-4 py-1.5 font-heading text-base font-extrabold text-azul-noche">{col}</h3>
+              <ul class="mt-3">
+                {MANTENIMIENTO.filas.map((r) => (
+                  <li class="flex items-start justify-between gap-3 border-b border-azul/10 py-3 last:border-0">
+                    <span class="text-sm font-semibold">{r.t}</span>
+                    <span class="shrink-0 font-heading font-extrabold text-azul">{rd(r.p[ci])}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <!-- Desinstalación -->
+        <div data-panel="desinstalacion" class="mt-6 overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-azul/10">
+          <table class="w-full min-w-[640px] text-left text-sm">
+            <thead>
+              <tr class="bg-azul-noche text-white">
+                <th scope="col" class="sticky left-0 bg-azul-noche px-5 py-4 font-heading text-base">Tipo de instalación</th>
+                {DESINSTALACION.columnas.map((c) => <th scope="col" class="px-4 py-4 text-right font-heading text-base text-amarillo">{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {DESINSTALACION.filas.map((r) => (
+                <tr class="border-t border-azul/10">
+                  <th scope="row" class="sticky left-0 bg-white px-5 py-3.5 font-semibold">{r.t}</th>
+                  {r.p.map((v) => <td class="px-4 py-3.5 text-right font-heading font-extrabold text-azul">{rd(v)}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="revelar mt-8 flex flex-col gap-4 rounded-2xl bg-white p-5 ring-1 ring-azul/10 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-sm text-tinta/75">Precios de referencia publicados en {PRECIOS_FECHA}, de mano de obra y solo para aires tipo split. Los equipos y casos distintos se cotizan aparte.</p>
+          <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
+            <a href="#reservar" class="rounded-full bg-azul px-6 py-3.5 text-center font-extrabold text-white transition hover:bg-azul-oscuro">Reservar una visita</a>
+            <a href={enlaceWhatsApp('Hola, vi los precios en la web y quiero cotizar.')} class="rounded-full border-2 border-azul px-6 py-3.5 text-center font-extrabold text-azul transition hover:bg-azul hover:text-white">Preguntar por mi caso</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -278,31 +397,29 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       </div>
     </section>
 
-    <!-- Trabajos -->
+    <!-- Trabajos: fotos reales de su Instagram -->
     <section id="trabajos" class="bg-hielo py-20">
       <div class="mx-auto max-w-6xl px-5">
         <div class="revelar max-w-2xl">
-          <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Trabajos</p>
-          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Míralos trabajar.</h2>
-          <p class="mt-4 text-lg text-tinta/70">Publicamos nuestros trabajos reales en Instagram: instalaciones, vacíos, reparaciones y lo que encontramos en casas ajenas.</p>
+          <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Trabajos reales</p>
+          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Así trabajamos.</h2>
+          <p class="mt-4 text-lg text-tinta/70">Fotos de trabajos hechos por el equipo. Toca una para ver el video completo en Instagram.</p>
         </div>
-        {NEGOCIO.fotos.length > 0 && (
-          <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3">
-            {NEGOCIO.fotos.map((f) => <img src={f.src} alt={f.alt} loading="lazy" class="aspect-[4/3] w-full rounded-2xl object-cover" />)}
-          </div>
-        )}
-        <ul class="mt-10 grid gap-4 md:grid-cols-3">
-          {NEGOCIO.reels.map((r) => (
+        <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+          {NEGOCIO.fotos.map((fo) => (
             <li class="revelar">
-              <a href={r.enlace} target="_blank" rel="noopener" class="flex h-full flex-col justify-between rounded-2xl bg-white p-6 shadow-sm ring-1 ring-azul/10 transition hover:-translate-y-1 hover:shadow-lg">
-                <span class="grid size-11 place-items-center rounded-full bg-azul text-amarillo"><svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
-                <span class="mt-4 font-bold">{r.titulo}</span>
-                <span class="mt-3 text-sm font-extrabold text-azul">Ver el video en Instagram →</span>
+              <a href={fo.enlace} target="_blank" rel="noopener" class="group relative block aspect-square overflow-hidden rounded-2xl bg-azul-oscuro ring-1 ring-azul/10">
+                <img src={fo.src} alt={fo.titulo} width="640" height="640" loading="lazy" class="size-full object-cover transition duration-700 group-hover:scale-105" />
+                <span class="absolute inset-0 bg-gradient-to-t from-azul-noche/90 via-transparent to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
+                  <span class="inline-block rounded-full bg-amarillo px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-azul-noche sm:text-xs">{fo.cat}</span>
+                  <span class="mt-1.5 block text-sm font-bold leading-snug text-white sm:text-base">{fo.titulo}</span>
+                </span>
               </a>
             </li>
           ))}
         </ul>
-        <a href={NEGOCIO.instagram} target="_blank" rel="noopener" class="mt-8 inline-block rounded-full border-2 border-azul px-6 py-3 font-extrabold text-azul transition hover:bg-azul hover:text-white">Seguir a {NEGOCIO.instagramUsuario}</a>
+        <a href={NEGOCIO.instagram} target="_blank" rel="noopener" class="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-azul px-6 py-3 font-extrabold text-azul transition hover:bg-azul hover:text-white">Ver más en {NEGOCIO.instagramUsuario}</a>
       </div>
     </section>
 
@@ -323,6 +440,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     <section class="bg-azul py-16 text-white">
       <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 md:flex-row md:items-center">
         <div>
+          <p class="font-heading text-lg italic text-amarillo">Tu confort es nuestra energía</p>
           <h2 class="text-3xl font-extrabold">¿Listo para resolverlo?</h2>
           <p class="mt-1 text-white/80">Reserva tu visita o escríbenos directo.</p>
         </div>
@@ -442,6 +560,44 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       try { await navigator.clipboard.writeText(ultimoTexto); b.textContent = '¡Copiado!'; } catch { b.textContent = 'No se pudo copiar'; }
       setTimeout(() => (b.textContent = 'Copiar mensaje'), 2000);
     });
+
+    // Carrusel de la portada: avanza solo cuando termina la barra de progreso de la foto activa (sin movimiento reducido no hay autoplay).
+    const car = document.getElementById('carrusel') as HTMLElement;
+    const slides = [...car.querySelectorAll<HTMLElement>('[data-slide]')];
+    const puntos = [...car.querySelectorAll<HTMLElement>('[data-dot]')];
+    let actual = 0;
+    const ir = (n: number) => {
+      actual = (n + slides.length) % slides.length;
+      slides.forEach((el, i) => {
+        el.classList.toggle('activa', i === actual);
+        el.classList.toggle('opacity-100', i === actual);
+        el.classList.toggle('opacity-0', i !== actual);
+        el.setAttribute('aria-hidden', String(i !== actual));
+      });
+      puntos.forEach((d) => { d.classList.remove('activa'); d.classList.toggle('hecho', puntos.indexOf(d) < actual); });
+      void car.offsetWidth; // reinicia la animación de la barra
+      puntos[actual].classList.add('activa');
+    };
+    puntos.forEach((d, i) => d.addEventListener('click', () => ir(i)));
+    car.querySelector('[data-prev]')?.addEventListener('click', () => ir(actual - 1));
+    car.querySelector('[data-next]')?.addEventListener('click', () => ir(actual + 1));
+    car.querySelectorAll('.relleno').forEach((r) => r.addEventListener('animationend', () => ir(actual + 1)));
+    ['pointerenter', 'focusin'].forEach((e) => car.addEventListener(e, () => car.classList.add('pausa')));
+    ['pointerleave', 'focusout'].forEach((e) => car.addEventListener(e, () => car.classList.remove('pausa')));
+    let x0 = 0;
+    car.addEventListener('pointerdown', (e) => { x0 = e.clientX; car.classList.add('pausa'); });
+    car.addEventListener('pointerup', (e) => { const dx = e.clientX - x0; if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1)); if (e.pointerType === 'touch') car.classList.remove('pausa'); });
+    ir(0);
+
+    // Pestañas de precios.
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const paneles = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+    const mostrar = (id: string) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+      paneles.forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== id));
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => mostrar(t.dataset.tab!)));
+    mostrar('instalacion');
 
     // Menú móvil: se cierra al elegir un enlace.
     const menu = document.getElementById('menu-movil') as HTMLDetailsElement;

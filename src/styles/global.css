@@ -27,7 +27,16 @@ h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.02em; }
 .js .revelar.visto { opacity: 1; transform: none; }
 .entra { animation: entra .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
 @keyframes entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* Carrusel de la portada */
+.slide.activa img { animation: zoom 9s ease-out both; }
+@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+[data-dot].activa .relleno { animation: progreso 5.5s linear forwards; }
+[data-dot].hecho .relleno { width: 100%; }
+@keyframes progreso { from { width: 0; } to { width: 100%; } }
+#carrusel.pausa .relleno, #carrusel.pausa .slide img { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
+  .slide.activa img { animation: none; }
+  [data-dot].activa .relleno { animation: none; width: 100%; }
   html { scroll-behavior: auto; }
   .js .revelar { opacity: 1; transform: none; transition: none; }
   .entra { animation: none; }

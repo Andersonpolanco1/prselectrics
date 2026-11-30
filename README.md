@@ -12,6 +12,11 @@ Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirma
 
 ## Por confirmar con el cliente (no vienen de Instagram)
 
+- [ ] **Precios** (`src/datos/precios.ts`): salen de sus reels del 4 y 6 de octubre de 2026 (instalación de 12,000 BTU, mantenimiento por capacidad y desinstalación). Confirmar que siguen vigentes; si cambian, se editan solo ahí.
+- [ ] **Garantía «si no te gusta, te devolvemos el dinero»**: es palabra del dueño en un reel del 6 de octubre. Confirmar condiciones (plazo, qué cubre) antes de publicarla.
+- [ ] **Fotos** (`public/img/hero` y `public/img/trabajos`): son fotos de su Instagram. Confirmar que autoriza usarlas y, mejor, pedirle fotos originales y horizontales de sus trabajos (y una de él o su equipo con uniforme) para el carrusel.
+- [ ] Texto del lema «Tu confort es nuestra energía» (sale de sus flyers).
+
 - [ ] **Otras redes** (Facebook, TikTok…): hoy solo están Instagram y WhatsApp. Si tiene más, poner el enlace en `negocio.ts` (`facebook`) y aparecen solas en el menú, el cierre y el pie. Para TikTok u otra, agregarla en `src/datos/redes.ts`.
 
 - [ ] Teléfono de llamadas, correo, dirección (no tienen local físico) y horario (`negocio.ts`: se muestran solo si se llenan).
