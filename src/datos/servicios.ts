@@ -131,10 +131,11 @@ export const GUIAS: Record<string, { texto: string; enlace: string }> = {
 
 // «Ten esto a mano»: lo que el cliente debería tener listo según la categoría que elige en el formulario (y el ejemplo del campo «cuéntanos el problema»).
 // Solo se afirman reglas de cobro que el negocio ya publicó (piso, distancia a la corriente y desagüe, de aires); lo demás es orientación práctica.
-export type Previa = { titulo: string; ejemplo: string; items: [string, string][] };
+export type Previa = { titulo: string; resumen: string; ejemplo: string; items: [string, string][] };
 export const PREVIA: Record<string, Previa> = {
   climatizacion: {
     titulo: 'Para tu aire acondicionado',
+    resumen: 'Marca y modelo · BTU · Piso · Foto del equipo',
     ejemplo: 'Ej.: Mi mini split de 12,000 BTU en la sala no enfría y gotea. Es en un segundo piso.',
     items: [
       ['Marca y modelo del equipo', 'Están en la etiqueta de la unidad interior.'],
@@ -147,6 +148,7 @@ export const PREVIA: Record<string, Previa> = {
   },
   electricidad: {
     titulo: 'Para tu instalación eléctrica',
+    resumen: 'Qué pasa · Foto del tablero · Equipos conectados',
     ejemplo: 'Ej.: En la cocina salta el breaker cada vez que uso el microondas y la nevera a la vez.',
     items: [
       ['Qué pasa y desde cuándo', 'Si salta el breaker, se va la luz en una zona o algo huele a quemado.'],
@@ -158,6 +160,7 @@ export const PREVIA: Record<string, Previa> = {
   },
   'agua-gas': {
     titulo: 'Para agua y gas',
+    resumen: 'Qué pasa y dónde · Tipo de calentador · Foto o video',
     ejemplo: 'Ej.: El calentador eléctrico no calienta y gotea por debajo.',
     items: [
       ['Qué pasa y dónde', 'Fuga, poca presión, agua fría… y en qué parte de la casa.'],
@@ -169,6 +172,7 @@ export const PREVIA: Record<string, Previa> = {
   },
   seguridad: {
     titulo: 'Para tu control de acceso',
+    resumen: 'Qué controlar · Cuántos usuarios · Tipo de portón · Foto',
     ejemplo: 'Ej.: Portón corredizo de un edificio con 12 apartamentos; queremos abrir con tarjeta.',
     items: [
       ['Qué quieres controlar', 'Una puerta, un portón, un garaje o la entrada de un edificio.'],
@@ -180,6 +184,7 @@ export const PREVIA: Record<string, Previa> = {
   },
   equipos: {
     titulo: 'Para comprar un equipo',
+    resumen: 'Qué equipo · Espacio · Instalación · Foto del lugar',
     ejemplo: 'Ej.: Quiero un aire inverter de 12,000 BTU para un cuarto de 15 m², con instalación.',
     items: [
       ['Qué equipo buscas', 'Aire, calentador, inversor o accesorio, y la capacidad que necesitas.'],
@@ -191,6 +196,7 @@ export const PREVIA: Record<string, Previa> = {
   },
   otro: {
     titulo: 'Para orientarte mejor',
+    resumen: 'Qué ocurre · Desde cuándo · Foto o video',
     ejemplo: 'Cuéntanos con tus palabras qué está pasando; nosotros te decimos qué servicio necesitas.',
     items: [
       ['Qué ocurre, con tus palabras', 'No hace falta saber el término técnico.'],
