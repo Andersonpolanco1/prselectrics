@@ -48,7 +48,7 @@ const preguntas = [
   { p: '¿Tienen local? ¿Dónde atienden?', r: 'No tenemos local: vamos a donde estás. Damos servicio en todo el país; indícanos tu ciudad en el formulario y te confirmamos la disponibilidad y el día de la visita.' },
   { p: '¿Cómo reservo una visita?', r: 'Llena el formulario de esta página. Al enviarlo se abre WhatsApp con tus datos ya escritos; solo pulsas enviar y te confirmamos por ahí.' },
   { p: '¿Atienden urgencias?', r: 'Sí: si huele a gas, hay un corto o te quedaste sin luz, usa el botón de urgencias (te abre WhatsApp con tres datos para completar) o llámanos. Si no contestamos enseguida es porque estamos en un trabajo; te respondemos apenas podamos.' },
-  { p: '¿Trabajan en casas y en negocios?', r: 'En los dos. Instalamos y damos mantenimiento tanto a hogares como a locales, oficinas y comercios.' },
+  { p: '¿Atienden proyectos residenciales y comerciales?', r: 'Sí, ambos. Instalamos y damos mantenimiento en viviendas, apartamentos, oficinas, locales comerciales y edificios.' },
   { p: '¿Cuánto cuesta?', r: 'En la sección de precios están las tarifas de referencia de instalación, mantenimiento y desinstalación de aires split (solo mano de obra). Para otros trabajos escríbenos y te cotizamos.' },
   { p: '¿Qué pasa si no me gusta el trabajo?', r: 'Si no te gusta el trabajo, te devolvemos el dinero.' },
   { p: '¿Qué marcas de aire acondicionado atienden?', r: 'Trabajamos con los equipos más comunes del mercado. Cuéntanos la marca y el modelo en el formulario y te confirmamos.' },
@@ -103,7 +103,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             <Icono paths={['M13 2 3 14h9l-1 8 10-12h-9l1-8z']} class="size-4" /> Electricidad y climatización{NEGOCIO.zona ? ` · ${NEGOCIO.zona}` : ''}
           </p>
           <h1 style="--i:1" class="entra text-[2.15rem] font-extrabold leading-[1.06] sm:text-5xl lg:text-6xl">
-            Aires, electricidad y más <span class="text-amarillo">en tu casa o negocio.</span>
+            Climatización, electricidad y más <span class="text-amarillo">para tu vivienda o negocio.</span>
           </h1>
           <p style="--i:2" class="entra mt-6 max-w-xl text-lg text-white/80">
             Instalamos, reparamos y damos mantenimiento en todo el país. Reserva tu visita en línea en un minuto y te confirmamos por WhatsApp.
@@ -153,7 +153,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         <li class="py-1">✔ Reserva en un minuto</li>
         <li class="py-1">✔ Precios publicados</li>
         <li class="py-1">✔ Si no te gusta, te devolvemos el dinero</li>
-        <li class="py-1">✔ Casas, locales y oficinas</li>
+        <li class="py-1">✔ Servicio residencial y comercial</li>
       </ul>
     </section>
 
@@ -204,8 +204,8 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     <section id="servicios" class="mx-auto max-w-6xl px-5 py-20">
       <div class="revelar max-w-2xl">
         <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Servicios</p>
-        <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Todo lo que se daña en casa, en un solo equipo.</h2>
-        <p class="mt-4 text-lg text-tinta/70">Un solo contacto para el aire, la luz, el agua y el acceso. Elige una categoría.</p>
+        <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Soluciones eléctricas y de climatización, residenciales y comerciales.</h2>
+        <p class="mt-4 text-lg text-tinta/70">Un solo equipo técnico para climatización, electricidad, agua y seguridad, en viviendas, oficinas y locales comerciales. Elige una categoría.</p>
       </div>
       <nav class="mt-8 flex flex-wrap gap-2" aria-label="Categorías de servicios">
         {CATEGORIAS.map((c) => (
@@ -546,10 +546,10 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             </select>
           </div>
           <fieldset>
-            <legend class="mb-1.5 text-sm font-bold">¿Dónde es?</legend>
+            <legend class="mb-1.5 text-sm font-bold">Tipo de servicio</legend>
             <div class="grid grid-cols-2 gap-3">
-              <label class="cursor-pointer"><input type="radio" name="lugar" value="Casa o apartamento" class="peer sr-only" checked /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Casa o apto.</span></label>
-              <label class="cursor-pointer"><input type="radio" name="lugar" value="Negocio u oficina" class="peer sr-only" /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Negocio u oficina</span></label>
+              <label class="cursor-pointer"><input type="radio" name="lugar" value="Residencial (casa o apartamento)" class="peer sr-only" checked /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Residencial<small class="block text-xs font-normal opacity-75">Casa o apartamento</small></span></label>
+              <label class="cursor-pointer"><input type="radio" name="lugar" value="Comercial (negocio u oficina)" class="peer sr-only" /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Comercial<small class="block text-xs font-normal opacity-75">Negocio u oficina</small></span></label>
             </div>
           </fieldset>
           <div class="grid gap-5 sm:grid-cols-2">
