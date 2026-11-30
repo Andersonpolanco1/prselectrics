@@ -7,9 +7,11 @@ Página de una sola pantalla para **PRS Electrics Electricidad & Climatización 
 - **La reserva** es un formulario que arma el mensaje y abre WhatsApp (`wa.me/18098773377`) con los datos escritos. Sin servidor ni mensualidad.
 - Colores del logo: azul `#0d4c93`, amarillo `#ffc60b` (en `src/styles/global.css`).
 
+Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirmar si hay zonas con recargo por traslado o tiempos de espera distintos.
+
 ## Por confirmar con el cliente (no vienen de Instagram)
 
-- [ ] Teléfono de llamadas, correo, dirección, **zona de cobertura** y horario (`negocio.ts`: se muestran solo si se llenan).
+- [ ] Teléfono de llamadas, correo, dirección (no tienen local físico) y horario (`negocio.ts`: se muestran solo si se llenan).
 - [ ] Confirmar que 18098773377 es el WhatsApp que quieren para reservas (sale del enlace wa.link de su bio).
 - [ ] Fotos reales de trabajos (antes y después) → `negocio.fotos`.
 - [ ] Años de experiencia, garantía, marcas que atienden y licencia/certificación: **no se afirma nada hasta que lo confirmen.**

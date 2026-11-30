@@ -9,7 +9,7 @@ export const NEGOCIO = {
   // POR CONFIRMAR: teléfono para llamadas (puede ser el mismo), correo, dirección, zona y horario.
   telefono: '',
   correo: '',
-  zona: '', // p. ej. «Santo Domingo y Baní». Si se deja vacío no se muestra.
+  zona: 'Todo el país', // Sin local físico: atienden en toda República Dominicana.
   horario: '', // p. ej. «Lunes a sábado, 8:00 a. m. a 6:00 p. m.»
   instagram: 'https://www.instagram.com/prselectrics/',
   instagramUsuario: '@prselectrics',

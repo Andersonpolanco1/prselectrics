@@ -7,12 +7,13 @@ import { SERVICIOS, OPCIONES_RESERVA } from '../datos/servicios';
 const wa = enlaceWhatsApp('Hola, necesito ayuda con una urgencia.');
 const waGeneral = enlaceWhatsApp('Hola, quiero información de sus servicios.');
 const pasos = [
-  { t: 'Cuéntanos qué necesitas', d: 'Elige el servicio y déjanos tu fecha y tu sector. Toma un minuto.' },
+  { t: 'Cuéntanos qué necesitas', d: 'Elige el servicio y déjanos tu ciudad y tu fecha. Toma un minuto.' },
   { t: 'Te escribimos por WhatsApp', d: 'Confirmamos el día y la franja que mejor te quede.' },
-  { t: 'Visitamos y diagnosticamos', d: 'Un técnico revisa en sitio y te explica qué hay que hacer.' },
+  { t: 'Visitamos y diagnosticamos', d: 'Un técnico va a donde estás, revisa y te explica qué hay que hacer.' },
   { t: 'Trabajo hecho y probado', d: 'Resolvemos el problema y dejamos todo funcionando.' },
 ];
 const preguntas = [
+  { p: '¿Tienen local? ¿Dónde atienden?', r: 'No tenemos local: vamos a donde estás. Damos servicio en todo el país; indícanos tu ciudad en el formulario y te confirmamos la disponibilidad y el día de la visita.' },
   { p: '¿Cómo reservo una visita?', r: 'Llena el formulario de esta página. Al enviarlo se abre WhatsApp con tus datos ya escritos; solo pulsas enviar y te confirmamos por ahí.' },
   { p: '¿Atienden urgencias?', r: 'Sí: si huele a gas, hay un corto o te quedaste sin luz, escríbenos directo por WhatsApp con el botón de urgencias y te respondemos lo antes posible.' },
   { p: '¿Trabajan en casas y en negocios?', r: 'En los dos. Instalamos y damos mantenimiento tanto a hogares como a locales, oficinas y comercios.' },
@@ -56,7 +57,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             Aires, electricidad y más <span class="text-amarillo">en tu casa o negocio.</span>
           </h1>
           <p class="mt-6 max-w-xl text-lg text-white/80">
-            Instalamos, reparamos y damos mantenimiento. Reserva tu visita en línea en un minuto y te confirmamos por WhatsApp.
+            Instalamos, reparamos y damos mantenimiento en todo el país. Reserva tu visita en línea en un minuto y te confirmamos por WhatsApp.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="#reservar" class="rounded-full bg-amarillo px-7 py-3.5 text-base font-extrabold text-azul-noche shadow-lg shadow-amarillo/20 transition hover:brightness-95">Reservar una visita</a>
@@ -141,7 +142,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           <p class="mt-4 text-lg text-tinta/70">Llena los datos y pulsa el botón: se abre WhatsApp con tu solicitud ya escrita. Nosotros te confirmamos la fecha y la hora.</p>
           <ul class="mt-6 space-y-3 text-tinta/80">
             <li class="flex gap-3"><span class="font-extrabold text-azul">1.</span> Elige el servicio y cuéntanos el problema.</li>
-            <li class="flex gap-3"><span class="font-extrabold text-azul">2.</span> Indica el día y la franja que te conviene.</li>
+            <li class="flex gap-3"><span class="font-extrabold text-azul">2.</span> Dinos en qué ciudad estás y qué día te conviene.</li>
             <li class="flex gap-3"><span class="font-extrabold text-azul">3.</span> Envía por WhatsApp y espera nuestra confirmación.</li>
           </ul>
           {NEGOCIO.horario && <p class="mt-6 rounded-xl bg-hielo p-4 text-sm font-semibold text-azul-oscuro">Horario: {NEGOCIO.horario}</p>}
@@ -175,8 +176,8 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             </div>
           </div>
           <div>
-            <label for="sector" class="mb-1.5 block text-sm font-bold">Sector o dirección</label>
-            <input id="sector" name="sector" type="text" required autocomplete="street-address" placeholder="Ej.: Ensanche Naco, calle…" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
+            <label for="sector" class="mb-1.5 block text-sm font-bold">Ciudad y sector</label>
+            <input id="sector" name="sector" type="text" required autocomplete="street-address" placeholder="Ej.: Baní, Villa Sombrero" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
           </div>
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
@@ -307,7 +308,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       const faltan = [
         !v('servicio') && 'el servicio',
         !v('fecha') && 'el día',
-        !v('sector') && 'el sector',
+        !v('sector') && 'la ciudad y el sector',
         !v('nombre') && 'tu nombre',
         v('telefono').replace(/\D/g, '').length < 10 && 'un teléfono válido (10 dígitos)',
       ].filter(Boolean);
@@ -322,7 +323,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         `Servicio: ${v('servicio')}`,
         `Lugar: ${v('lugar')}`,
         `Día: ${fechaLarga(v('fecha'))} (${v('franja').toLowerCase()})`,
-        `Sector: ${v('sector')}`,
+        `Ciudad y sector: ${v('sector')}`,
         `Nombre: ${v('nombre')}`,
         `Teléfono: ${v('telefono')}`,
         v('detalle') && `Detalle: ${v('detalle')}`,
