@@ -12,6 +12,8 @@ Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirma
 
 ## Por confirmar con el cliente (no vienen de Instagram)
 
+- [ ] **Lema «cinta negra»:** sus 4 publicaciones con más «me gusta» (2,012; 1,017; 794 y 559) usan «Somos cinta negra», así que es la jerga con más alcance de su audiencia. Está en la píldora de la portada, en una banda propia («La escuelita de PRS», con sus criterios de instalación bien hecha y enlaces a sus reels), en el titular del cierre y en el pie. Es una afirmación del propio dueño: confirmar que quiere usarla así. No se usan «los mejores del país», «los más odiados» ni «puya frito».
+
 - [ ] **Llamadas:** los botones «Llamar» usan el mismo 809-877-3377 de WhatsApp. Confirmar que atiende llamadas ahí (o poner otro en `telefono` de `negocio.ts`). La web no promete tiempos de respuesta.
 
 - [ ] **Promociones:** en 300 publicaciones (2022-2026) el dueño no publica descuentos ni ofertas con fecha, así que la sección está vacía (`src/datos/promociones.ts`) y no se ve. Ideas a proponerle: «mudanza de aire» (desinstalar + instalar + mantener; en enero de 2024 lo publicó a RD$5,500, precio viejo) y mantener visible el chequeo de RD$1,000. Una rifa de septiembre de 2026 fue solo para seguidores.
