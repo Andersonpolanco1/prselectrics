@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { NEGOCIO } from '../datos/negocio';
-const { titulo, descripcion } = Astro.props as { titulo: string; descripcion: string };
+const { titulo, descripcion, noindex = false } = Astro.props as { titulo: string; descripcion: string; noindex?: boolean };
 ---
 <!doctype html>
 <html lang="es">
@@ -11,6 +11,7 @@ const { titulo, descripcion } = Astro.props as { titulo: string; descripcion: st
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#0d4c93" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
