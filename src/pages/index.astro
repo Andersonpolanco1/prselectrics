@@ -15,9 +15,11 @@ import { EQUIPOS } from '../datos/equipos';
 import { PROMOCIONES } from '../datos/promociones';
 import { DUENO } from '../datos/equipo';
 import { ENLACE_GOOGLE } from '../datos/resenas';
+import Sintomas from '../components/Sintomas.astro';
+import { TEMA_AIRES } from '../datos/escuelita';
 
 // La urgencia llega con una plantilla para completar: el dueño recibe lo esencial sin preguntar.
-const wa = enlaceWhatsApp('URGENCIA\nProblema: \nCiudad y sector: \nNombre: ');
+const wa = enlaceWhatsApp('*URGENCIA*\n\n*Problema:* \n\n*Ciudad y sector:* \n\n*Nombre:* ');
 const tel = `tel:${telefonoLlamada()}`;
 const ICONO_TEL = ['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'];
 const waGeneral = enlaceWhatsApp('Hola, quiero información de sus servicios.');
@@ -82,7 +84,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           <div style="--i:3" class="entra mt-9">
             <a href="#reservar" class="inline-flex w-full items-center justify-center rounded-full bg-amarillo px-9 py-4 text-base font-extrabold text-azul-noche shadow-lg shadow-amarillo/25 transition hover:brightness-95 active:scale-[.98] sm:w-auto">Cotizar mi servicio</a>
             <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-white/75">
-              <a href="/precios/" class="inline-flex min-h-11 items-center underline-offset-4 transition hover:text-white hover:underline">Ver precios →</a>
+              <a href="#diagnostico" class="inline-flex min-h-11 items-center underline-offset-4 transition hover:text-white hover:underline">¿Tu aire falla? Mira por qué →</a>
               <a href={wa} class="inline-flex min-h-11 items-center gap-1.5 underline-offset-4 transition hover:text-white hover:underline"><Icono paths={['M13 2 3 14h9l-1 8 10-12h-9l1-8z']} class="size-4 text-amarillo" />¿Urgencia? Escríbenos ahora</a>
             </p>
           </div>
@@ -139,6 +141,19 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           </li>
         ))}
       </ul>
+    </section>
+
+    <!-- Diagnóstico rápido: el selector de síntomas de La escuelita, a la vista desde la portada (quien llega con un aire fallando lo resuelve aquí) -->
+    <section id="diagnostico" class="scroll-mt-16 bg-white py-20 md:py-24">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="revelar max-w-2xl">
+          <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Diagnóstico rápido</p>
+          <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">¿Qué le pasa a tu aire?</h2>
+          <p class="mt-4 text-lg text-tinta/70">Elige el síntoma y mira las causas más comunes, antes de llamar a nadie.</p>
+        </div>
+        <Sintomas lista={TEMA_AIRES.sintomas} tarjeta="bg-hielo" prefijo={TEMA_AIRES.prefijo} chequeo={TEMA_AIRES.chequeo} />
+        <p class="mt-8 text-tinta/70">¿Otro equipo? La escuelita también explica <a href="/escuelita/" class="font-extrabold text-azul underline underline-offset-4">calentadores, electricidad, inversores y agua y gas →</a></p>
+      </div>
     </section>
 
         <!-- Lema: cinta negra. Es la expresión de su Instagram con más alcance (sus 4 publicaciones con más «me gusta»). La lista sale de sus propios criterios publicados. -->
@@ -549,6 +564,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
   <script>
     import { NEGOCIO, enlaceWhatsApp } from '../datos/negocio';
     import '../scripts/comun';
+    import '../scripts/sintomas';
 
     const form = document.getElementById('reserva') as HTMLFormElement;
     const error = document.getElementById('error') as HTMLElement;
@@ -640,11 +656,9 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       if (!ubicCoords) return '';
       const c = ubicCoords.lat.toFixed(6) + ',' + ubicCoords.lng.toFixed(6);
       return [
-        'Ubicación (ábrela en tu app de mapas):',
-        '• Google Maps: https://www.google.com/maps/search/?api=1&query=' + c,
-        '• Apple Maps: https://maps.apple.com/?ll=' + c + '&q=' + encodeURIComponent('Cliente PRS Electrics'),
-        '• Waze: https://waze.com/ul?ll=' + c + '&navigate=yes',
-        '• Coordenadas: ' + ubicCoords.lat.toFixed(6) + ', ' + ubicCoords.lng.toFixed(6),
+        '📍 Google Maps: https://www.google.com/maps/search/?api=1&query=' + c,
+        '📍 Waze: https://waze.com/ul?ll=' + c + '&navigate=yes',
+        'Coordenadas: ' + ubicCoords.lat.toFixed(6) + ', ' + ubicCoords.lng.toFixed(6),
       ].join(NL);
     };
     const uBtnCaja = document.getElementById('ubic-btn-caja') as HTMLElement;
@@ -833,19 +847,22 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       abrir(errorCaja, false);
       const d = new FormData(form);
       const v = (k: string) => String(d.get(k) ?? '').trim();
-      const partes = [
+      // Mensaje de WhatsApp: secciones con título en negrita (*así*), una línea en blanco entre ellas y viñetas para los servicios.
+      const categoria = (radiosCat.find((r) => r.checked)!.nextElementSibling as HTMLElement).textContent!.trim();
+      const servicios = checks.filter((c) => c.checked).map((c) => c.value);
+      const dias = v('fecha') ? fechaLarga(v('fecha')) : '';
+      const cuando = (dias ? dias.charAt(0).toUpperCase() + dias.slice(1) : 'Día a coordinar') + ' · ' + v('franja');
+      const tel = v('telefono').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
+      const armar = (cod: string) => [
+        '*SOLICITUD DE SERVICIO*' + (cod ? ' · ' + cod : ''),
         'Hola ' + NEGOCIO.nombre + ', quiero reservar una visita.',
-        'Tipo de servicio: ' + (radiosCat.find((r) => r.checked)!.nextElementSibling as HTMLElement).textContent,
-        'Servicios: ' + checks.filter((c) => c.checked).map((c) => c.value).join(', '),
-        'Lugar: ' + v('lugar'),
-        'Día: ' + (v('fecha') ? fechaLarga(v('fecha')) + ' (' + v('franja').toLowerCase() + ')' : 'a coordinar (' + v('franja').toLowerCase() + ')'),
-        'Ciudad y sector: ' + v('sector'),
-        v('referencia') && 'Referencia: ' + v('referencia'),
-        bloqueUbicacion(),
-        'Nombre: ' + v('nombre'),
-        'Teléfono: ' + v('telefono'),
-        v('detalle') && 'Detalle: ' + v('detalle'),
-      ];
+        ['*SERVICIO*', categoria, ...servicios.map((x) => '• ' + x)].join(NL),
+        ['*CUÁNDO*', cuando].join(NL),
+        ['*DÓNDE*', v('sector'), v('lugar'), v('referencia') && 'Referencia: ' + v('referencia'), bloqueUbicacion()].filter(Boolean).join(NL),
+        ['*CLIENTE*', v('nombre'), tel].join(NL),
+        v('detalle') && ['*DETALLE*', v('detalle')].join(NL),
+        cod && ['*SEGUIMIENTO*', location.origin + '/seguimiento?c=' + cod.replace(/\W/g, '').slice(3)].join(NL),
+      ].filter(Boolean).join(NL + NL);
       enviando = true;
       boton.disabled = true;
       textoBoton.textContent = 'Enviando…';
@@ -858,7 +875,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         const r = await fetch('/api/solicitud', {
           method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(5000),
           body: JSON.stringify({
-            categoria: (radiosCat.find((x) => x.checked)!.nextElementSibling as HTMLElement).textContent, servicios: checks.filter((c) => c.checked).map((c) => c.value),
+            categoria, servicios,
             tipo: v('lugar'), fecha: v('fecha'), franja: v('franja'), sector: v('sector'), referencia: v('referencia'), ubicacion: bloqueUbicacion(),
             nombre: v('nombre'), telefono: v('telefono'), detalle: v('detalle'), web: v('web'),
           }),
@@ -867,13 +884,12 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       } catch { /* sin servidor: la solicitud igual llega por WhatsApp */ }
       if (codigo) {
         const c = 'PRS-' + codigo.slice(0, 4) + '-' + codigo.slice(4);
-        partes.push('Código de seguimiento: ' + c, 'Seguimiento: ' + location.origin + '/seguimiento?c=' + codigo);
         const caja = document.getElementById('codigo-seg')!;
         caja.classList.remove('hidden');
         (caja.querySelector('[data-cod]') as HTMLElement).textContent = c;
         (caja.querySelector('a') as HTMLAnchorElement).href = '/seguimiento?c=' + codigo;
       }
-      ultimoTexto = partes.filter(Boolean).join(NL);
+      ultimoTexto = armar(codigo ? 'PRS-' + codigo.slice(0, 4) + '-' + codigo.slice(4) : '');
       const url = enlaceWhatsApp(ultimoTexto);
       textoBoton.textContent = 'Abriendo WhatsApp…';
       if (ventana) { ventana.opener = null; ventana.location.href = url; } else window.open(url, '_blank', 'noopener');

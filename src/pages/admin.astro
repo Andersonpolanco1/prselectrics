@@ -74,7 +74,7 @@ import Base from '../layouts/Base.astro';
         h('p', 'mt-3 font-semibold', s.servicios.join(' · ')),
         h('p', 'mt-1 text-sm text-tinta/70', [s.sector, s.tipo, s.fecha && `Día ${s.fecha} (${s.franja})`, f].filter(Boolean).join(' · ')),
         ...(s.referencia ? [h('p', 'mt-1 text-sm text-tinta/70', 'Ref.: ' + s.referencia)] : []),
-        ...(s.ubicacion ? [h('p', 'mt-1 break-all text-sm text-azul', s.ubicacion)] : []),
+        ...(s.ubicacion ? [h('p', 'mt-1 whitespace-pre-line break-all text-sm text-azul', s.ubicacion)] : []),
         ...(s.detalle ? [h('p', 'mt-2 rounded-xl bg-hielo p-3 text-sm', s.detalle)] : []));
       const cambiar = async (estado: string) => { try { const nota = (c.querySelector('input') as HTMLInputElement).value; await api({ accion: 'estado', codigo: s.codigo, estado, nota }); cargar(); } catch (e: any) { aviso(e.message); } };
       const nota = h('input', 'mt-3 w-full rounded-xl border border-azul/20 px-3 py-2 text-sm') as HTMLInputElement; nota.placeholder = 'Nota para el cliente (la ve en su seguimiento)'; nota.value = s.nota ?? ''; nota.maxLength = 300;

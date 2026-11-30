@@ -11,10 +11,10 @@ const { activa } = Astro.props as { activa?: Pagina };
 
 const enlaces: { h: string; t: string; pag?: Pagina }[] = [
   { h: '/#servicios', t: 'Servicios' },
+  { h: '/escuelita/', t: 'La escuelita', pag: 'escuelita' },
   { h: '/precios/', t: 'Precios', pag: 'precios' },
   { h: '/equipos/', t: 'Equipos', pag: 'equipos' },
   { h: '/herramientas/', t: 'Herramientas', pag: 'herramientas' },
-  { h: '/escuelita/', t: 'La escuelita', pag: 'escuelita' },
   { h: '/#trabajos', t: 'Trabajos' },
 ];
 const clase =
