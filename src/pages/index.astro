@@ -65,13 +65,15 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
               <Icono paths={['M13 2 3 14h9l-1 8 10-12h-9l1-8z']} class="size-5 text-amarillo" /> Urgencia ahora
             </a>
           </div>
+          <ul class="mt-8 flex flex-wrap gap-2 text-sm font-semibold" aria-label="Qué hacemos">
+            {['Aires acondicionados', 'Electricidad', 'Inversores', 'Plomería', 'Calentadores', 'Controles de acceso'].map((x) => (
+              <li class="rounded-full bg-white/[.08] px-3.5 py-1.5 ring-1 ring-white/15">{x}</li>
+            ))}
+          </ul>
         </div>
-        <ul class="grid content-center gap-3 text-sm font-semibold" aria-label="Qué hacemos">
-          {['Aires acondicionados', 'Electricidad', 'Inversores y electrónica', 'Plomería', 'Calentadores de agua', 'Controles de acceso'].map((s) => (
-            <li class="flex items-center gap-3 rounded-xl bg-white/[.07] px-4 py-3 ring-1 ring-white/10"><span class="size-2 rounded-full bg-amarillo"></span>{s}</li>
-          ))}
-        </ul>
-      </div>
+        <div class="self-center">
+          <video class="aspect-[3/2] w-full rounded-3xl object-cover shadow-2xl shadow-black/40 ring-1 ring-white/15" src="/video/logo-animado.mp4" poster="/video/logo-animado.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Logo de PRS Electrics, electricidad y climatización"></video>
+        </div>      </div>
     </section>
 
     <!-- Franja de confianza -->
