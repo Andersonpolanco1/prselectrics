@@ -33,7 +33,7 @@ export const CATEGORIAS: Categoria[] = [
   {
     id: 'agua-gas',
     titulo: 'Agua y gas',
-    texto: 'Plomería y agua caliente sin sorpresas.',
+    texto: 'Plomería, calentadores y revisión de gas para tu hogar o negocio.',
     icono: ['M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z'],
     servicios: [
       { titulo: 'Plomería', items: ['Fugas y filtraciones', 'Bombas presurizadoras', 'Filtrado de agua'], guia: { texto: 'Señales y qué hacer en una fuga', enlace: '/escuelita/#agua-gas' } },
