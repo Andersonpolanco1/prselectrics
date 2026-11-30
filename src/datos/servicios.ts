@@ -1,6 +1,8 @@
 // Servicios tomados de la bio de @prselectrics (aires acondicionados, electricidad, electrónica, inversores, plomería,
 // calentadores de agua, controles de acceso) y de lo que muestran sus reels. Los ítems marcados en README como «por confirmar»
 // deben revisarse con el dueño antes de publicar.
+import { EQUIPOS } from './equipos';
+
 export type Servicio = { titulo: string; items: string[]; urgencia?: boolean; guia?: { texto: string; enlace: string } };
 export type Categoria = { id: string; titulo: string; texto: string; icono: string[]; servicios: Servicio[] };
 
@@ -50,3 +52,11 @@ export const CATEGORIAS: Categoria[] = [
 
 export const SERVICIOS = CATEGORIAS.flatMap((c) => c.servicios);
 export const OPCIONES_RESERVA = [...SERVICIOS.map((s) => s.titulo), 'Compra de un equipo', 'No estoy seguro / otro'];
+
+// Categorías del formulario de cotización: las 4 del sitio + compra de equipos + «no estoy seguro». El cliente elige categoría y luego uno o varios servicios.
+export type CategoriaForm = { id: string; titulo: string; servicios: string[] };
+export const CATEGORIAS_FORM: CategoriaForm[] = [
+  ...CATEGORIAS.map((c) => ({ id: c.id, titulo: c.titulo, servicios: c.servicios.map((sv) => sv.titulo) })),
+  { id: 'equipos', titulo: 'Compra de equipos', servicios: [...EQUIPOS.map((e) => e.nombre), 'Otro equipo'] },
+  { id: 'otro', titulo: 'No estoy seguro', servicios: ['Necesito que me orienten'] },
+];

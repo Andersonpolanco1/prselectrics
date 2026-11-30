@@ -4,7 +4,7 @@ import Icono from '../components/Icono.astro';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
 import { NEGOCIO, enlaceWhatsApp, telefonoLlamada, telefonoVisible } from '../datos/negocio';
-import { CATEGORIAS, OPCIONES_RESERVA } from '../datos/servicios';
+import { CATEGORIAS, CATEGORIAS_FORM } from '../datos/servicios';
 import { RESULTADOS, PROVISIONAL } from '../datos/resultados';
 import { REDES } from '../datos/redes';
 import { CHEQUEO, rd } from '../datos/precios';
@@ -414,15 +414,24 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         </div>
 
         <form id="reserva" class="revelar space-y-5 rounded-3xl border border-azul/15 bg-hielo p-5 shadow-sm sm:p-8" novalidate>
-          <div>
-            <label for="servicio" class="mb-1.5 block text-sm font-bold">¿Qué necesitas?</label>
-            <select id="servicio" name="servicio" required class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3">
-              <option value="">Elige un servicio…</option>
-              {OPCIONES_RESERVA.map((o) => <option value={o}>{o}</option>)}
-            </select>
-          </div>
+          <fieldset id="categoria" class="rounded-xl">
+            <legend class="mb-2 text-sm font-bold">1. ¿Qué tipo de servicio necesitas?</legend>
+            <div class="grid grid-cols-2 gap-2">
+              {CATEGORIAS_FORM.map((c) => (
+                <label class="cursor-pointer"><input type="radio" name="categoria" value={c.id} class="peer sr-only" /><span class="flex min-h-12 items-center justify-center rounded-xl border border-azul/20 bg-white px-3 py-2 text-center text-sm font-bold transition peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">{c.titulo}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset id="paso-servicios" class="hidden rounded-xl">
+            <legend class="mb-2 text-sm font-bold">2. ¿Qué necesitas exactamente? <span class="font-normal text-tinta/60">(marca uno o varios)</span></legend>
+            <div class="grid gap-2">
+              {CATEGORIAS_FORM.map((c) => c.servicios.map((sv) => (
+                <label data-cat={c.id} class="hidden cursor-pointer"><input type="checkbox" name="servicio" value={sv} class="peer sr-only" /><span class="flex min-h-12 items-center gap-3 rounded-xl border border-azul/20 bg-white px-4 py-2.5 text-sm font-semibold transition peer-checked:border-azul peer-checked:bg-azul/10 peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo"><span class="chk"></span>{sv}</span></label>
+              )))}
+            </div>
+          </fieldset>
           <fieldset>
-            <legend class="mb-1.5 text-sm font-bold">Tipo de servicio</legend>
+            <legend class="mb-1.5 text-sm font-bold">Tipo de inmueble</legend>
             <div class="grid grid-cols-2 gap-3">
               <label class="cursor-pointer"><input type="radio" name="lugar" value="Residencial (casa o apartamento)" class="peer sr-only" checked /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Residencial<small class="block text-xs font-normal opacity-75">Casa o apartamento</small></span></label>
               <label class="cursor-pointer"><input type="radio" name="lugar" value="Comercial (negocio u oficina)" class="peer sr-only" /><span class="block rounded-xl border border-azul/20 bg-white px-4 py-3 text-center font-semibold peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">Comercial<small class="block text-xs font-normal opacity-75">Negocio u oficina</small></span></label>
@@ -540,31 +549,59 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     const form = document.getElementById('reserva') as HTMLFormElement;
     const error = document.getElementById('error') as HTMLElement;
     const listo = document.getElementById('listo') as HTMLElement;
-    const servicio = document.getElementById('servicio') as HTMLSelectElement;
     const boton = document.getElementById('enviar') as HTMLButtonElement;
     const textoBoton = document.getElementById('enviar-texto') as HTMLElement;
     const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Servicio en dos pasos: categoría (un botón) y luego uno o varios servicios de esa categoría.
+    const radiosCat = [...form.querySelectorAll<HTMLInputElement>('input[name="categoria"]')];
+    const checks = [...form.querySelectorAll<HTMLInputElement>('input[name="servicio"]')];
+    const panelServicios = document.getElementById('paso-servicios') as HTMLElement;
+    const catDe = (c: HTMLInputElement) => (c.closest('[data-cat]') as HTMLElement).dataset.cat;
+    const verCategoria = (id: string) => {
+      panelServicios.classList.toggle('hidden', !id);
+      form.querySelectorAll<HTMLElement>('[data-cat]').forEach((l) => l.classList.toggle('hidden', l.dataset.cat !== id));
+      checks.forEach((c) => { if (catDe(c) !== id) c.checked = false; });
+    };
+    radiosCat.forEach((r) => r.addEventListener('change', () => verCategoria(r.value)));
+    form.addEventListener('change', () => {
+      error.classList.add('hidden');
+      document.getElementById('categoria')!.classList.remove('ring-2', 'ring-red-400');
+      panelServicios.classList.remove('ring-2', 'ring-red-400');
+    });
+    // Elige por el título de un servicio (de las tarjetas, las herramientas o la URL). «Compra de un equipo» y «No estoy seguro» eligen su categoría.
+    const elegir = (titulo: string) => {
+      let box = checks.find((c) => c.value === titulo);
+      let cat = box ? catDe(box) : '';
+      if (!box && titulo === 'Compra de un equipo') cat = 'equipos';
+      if (!box && titulo === 'No estoy seguro / otro') { cat = 'otro'; box = checks.find((c) => c.value === 'Necesito que me orienten'); }
+      if (!cat) return;
+      radiosCat.forEach((r) => (r.checked = r.value === cat));
+      verCategoria(cat!);
+      checks.forEach((c) => (c.checked = false));
+      if (box) box.checked = true;
+    };
+
     // «Reservar este servicio» preselecciona el servicio.
     document.querySelectorAll<HTMLAnchorElement>('[data-servicio]').forEach((a) =>
-      a.addEventListener('click', () => { servicio.value = a.dataset.servicio ?? ''; listo.classList.add('hidden'); }),
+      a.addEventListener('click', () => { elegir(a.dataset.servicio ?? ''); listo.classList.add('hidden'); }),
     );
 
     // Botones de equipos, herramientas y diagnóstico: llevan servicio y detalle ya escritos al formulario.
     const detalle = document.getElementById('detalle') as HTMLTextAreaElement;
     document.querySelectorAll<HTMLElement>('[data-detalle]').forEach((a) =>
-      a.addEventListener('click', () => { if (a.dataset.detalle) detalle.value = a.dataset.detalle; if (a.dataset.servicio) servicio.value = a.dataset.servicio; listo.classList.add('hidden'); }),
+      a.addEventListener('click', () => { if (a.dataset.detalle) detalle.value = a.dataset.detalle; if (a.dataset.servicio) elegir(a.dataset.servicio); listo.classList.add('hidden'); }),
     );
 
     // Llegada desde otra página (p. ej. La escuelita): ?servicio=…&detalle=… rellenan el formulario.
     const q = new URLSearchParams(location.search);
     if (q.get('detalle')) detalle.value = q.get('detalle')!;
     const sv = q.get('servicio');
-    if (sv && [...servicio.options].some((o) => o.value === sv)) servicio.value = sv;
+    if (sv) elegir(sv);
     if (q.has('servicio') || q.has('detalle')) history.replaceState(null, '', location.pathname + location.hash);
 
     const fechaLarga = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' });
-    const CAMPOS: Record<string, string> = { servicio: 'el servicio', sector: 'la ciudad y el sector', nombre: 'tu nombre', telefono: 'un teléfono válido (10 dígitos)' };
+    const CAMPOS: Record<string, string> = { sector: 'la ciudad y el sector', nombre: 'tu nombre', telefono: 'un teléfono válido (10 dígitos)' };
     const marcar = (id: string, mal: boolean) => {
       const el = document.getElementById(id) as HTMLElement;
       el.classList.toggle('!border-red-500', mal);
@@ -580,16 +617,23 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       const v = (k: string) => String(d.get(k) ?? '').trim();
       const malos = Object.keys(CAMPOS).filter((k) => (k === 'telefono' ? v(k).replace(/\D/g, '').length < 10 : !v(k)));
       Object.keys(CAMPOS).forEach((k) => marcar(k, malos.includes(k)));
-      if (malos.length) {
-        error.textContent = `Falta ${malos.map((k) => CAMPOS[k]).join(', ')}.`;
+      const sinCat = !radiosCat.some((r) => r.checked);
+      const sinServ = !sinCat && !checks.some((c) => c.checked);
+      document.getElementById('categoria')!.classList.toggle('ring-2', sinCat);
+      document.getElementById('categoria')!.classList.toggle('ring-red-400', sinCat);
+      panelServicios.classList.toggle('ring-2', sinServ);
+      panelServicios.classList.toggle('ring-red-400', sinServ);
+      if (malos.length || sinCat || sinServ) {
+        error.textContent = `Falta ${[sinCat && 'el tipo de servicio', sinServ && 'al menos un servicio', ...malos.map((k) => CAMPOS[k])].filter(Boolean).join(', ')}.`;
         error.classList.remove('hidden');
-        (document.getElementById(malos[0]) as HTMLElement).focus();
+        (sinCat ? radiosCat[0] : sinServ ? (panelServicios.querySelector('input:not([type=hidden])') as HTMLElement) : (document.getElementById(malos[0]) as HTMLElement)).focus();
         return;
       }
       error.classList.add('hidden');
       ultimoTexto = [
         `Hola ${NEGOCIO.nombre}, quiero reservar una visita.`,
-        `Servicio: ${v('servicio')}`,
+        `Tipo de servicio: ${(radiosCat.find((r) => r.checked)!.nextElementSibling as HTMLElement).textContent}`,
+        `Servicios: ${checks.filter((c) => c.checked).map((c) => c.value).join(', ')}`,
         `Lugar: ${v('lugar')}`,
         `Día: ${v('fecha') ? fechaLarga(v('fecha')) + ' (' + v('franja').toLowerCase() + ')' : 'a coordinar (' + v('franja').toLowerCase() + ')'}`,
         `Ciudad y sector: ${v('sector')}`,
