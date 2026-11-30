@@ -1,0 +1,9 @@
+---
+// Logo vectorial con fondo transparente. Es el ÚNICO lugar que decide qué archivo se usa, para que cuando exista el tema
+// oscuro/claro baste con cambiar aquí (p. ej. mostrar una variante u otra según el tema activo).
+//   fondo="claro"  → logo para superficies claras   (public/logo-fondo-claro.svg)
+//   fondo="oscuro" → logo para superficies oscuras  (public/logo-fondo-oscuro.svg)
+const { fondo = 'claro', class: clase = 'h-12 w-auto', alt = 'PRS Electrics, electricidad y climatización' } = Astro.props as { fondo?: 'claro' | 'oscuro'; class?: string; alt?: string };
+const src = fondo === 'oscuro' ? '/logo-fondo-oscuro.svg' : '/logo-fondo-claro.svg';
+---
+<img src={src} alt={alt} width="924" height="734" class={clase} decoding="async" />
