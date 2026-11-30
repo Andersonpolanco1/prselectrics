@@ -1,16 +1,17 @@
 ---
-// Página de precios: tarifas publicadas por el propio negocio (ver src/datos/precios.ts; por confirmar su vigencia).
+// Página de precios: se arma sola desde CATEGORIAS_PRECIOS (src/datos/precios.ts). Selector de servicio y, dentro de cada uno, sus tarifas publicadas
+// o —si no hay— los factores que definen el precio. Hoy solo hay tarifas publicadas de aires acondicionados (por confirmar su vigencia).
 import Base from '../layouts/Base.astro';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
 import { PROVISIONAL } from '../datos/resultados';
 import { enlaceWhatsApp } from '../datos/negocio';
-import { INSTALACION, MANTENIMIENTO, DESINSTALACION, PRECIOS_FECHA, CHEQUEO, rd } from '../datos/precios';
+import { CATEGORIAS_PRECIOS, rd } from '../datos/precios';
 ---
 <Base
   noindex={PROVISIONAL}
-  titulo="Precios de instalación, mantenimiento y desinstalación de aires | PRS Electrics"
-  descripcion="Tarifas de referencia de mano de obra para aires acondicionados tipo split: instalación, mantenimiento por capacidad, desinstalación y chequeo."
+  titulo="Precios y tarifas de referencia por servicio | PRS Electrics"
+  descripcion="Elige el servicio y consulta sus tarifas de referencia. Aires acondicionados: instalación, mantenimiento, desinstalación y chequeo. Otros servicios se cotizan según el caso."
 >
   <Encabezado activa="precios" />
 
@@ -21,101 +22,159 @@ import { INSTALACION, MANTENIMIENTO, DESINSTALACION, PRECIOS_FECHA, CHEQUEO, rd 
       <div class="bajo-enc relative mx-auto max-w-6xl px-5 pb-14 md:pb-20">
         <nav aria-label="Ruta" class="text-sm text-white/60"><a href="/" class="inline-flex min-h-11 items-center hover:text-amarillo">Inicio</a> <span aria-hidden="true">/</span> <span class="text-white">Precios</span></nav>
         <h1 class="entra mt-4 font-heading text-4xl font-extrabold leading-[1.05] sm:text-6xl">Transparencia en cada <span class="text-amarillo">tarifa.</span></h1>
-        <p style="--i:1" class="entra mt-5 max-w-2xl text-lg text-white/75">Tarifas de referencia de mano de obra para aires tipo split, con lo que incluyen y lo que no. Si tu caso es distinto, te cotizamos.</p>
+        <p style="--i:1" class="entra mt-5 max-w-2xl text-lg text-white/75">Elige el servicio y consulta sus tarifas de referencia, con lo que incluyen y lo que no. Lo que aún no tiene tarifa publicada se cotiza según tu caso.</p>
         <div style="--i:2" class="entra mt-8 flex flex-col gap-3 sm:flex-row">
           <a href="/#reservar" class="rounded-full bg-amarillo px-7 py-4 text-center font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar mi servicio</a>
-          <a href="/#herramientas" class="rounded-full border border-white/30 px-7 py-4 text-center font-bold transition hover:bg-white/10 active:scale-[.98]">Calcular qué aire necesito</a>
+          <a href="/herramientas/" class="rounded-full border border-white/30 px-7 py-4 text-center font-bold transition hover:bg-white/10 active:scale-[.98]">Calculadoras</a>
         </div>
       </div>
     </section>
 
-    <!-- Tarifas -->
+    <!-- Tarifas: 1.º se elige el servicio; 2.º, si tiene varias tablas, se elige la tabla -->
     <section class="bg-hielo py-14 md:py-16">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="inline-flex max-w-full overflow-x-auto rounded-full bg-white p-1 ring-1 ring-azul/15" role="tablist" aria-label="Tipo de servicio">
-          {[['instalacion', 'Instalación'], ['mantenimiento', 'Mantenimiento'], ['desinstalacion', 'Desinstalación']].map(([id, t], i) => (
-            <button type="button" role="tab" data-tab={`p-${id}`} aria-selected={i === 0 ? 'true' : 'false'} class="whitespace-nowrap rounded-full px-5 py-3 text-sm font-extrabold text-azul-oscuro transition aria-selected:bg-azul aria-selected:text-white">{t}</button>
+        <p class="text-sm font-extrabold uppercase tracking-widest text-azul">1. Elige el servicio</p>
+        <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="Servicio">
+          {CATEGORIAS_PRECIOS.map((c, i) => (
+            <button type="button" role="tab" data-tab={`cat-${c.id}`} data-cat={c.id} aria-selected={i === 0 ? 'true' : 'false'} class="group rounded-2xl bg-white px-4 py-3.5 text-left ring-1 ring-azul/15 transition hover:ring-azul/40 aria-selected:bg-azul aria-selected:text-white aria-selected:ring-azul">
+              <span class="block font-heading text-base font-extrabold leading-tight">{c.nombre}</span>
+              <span class="mt-0.5 block text-xs font-semibold text-tinta/60 group-aria-selected:text-white/75">{c.publicado ? 'Tarifas publicadas' : 'Se cotiza según el caso'}</span>
+            </button>
           ))}
         </div>
 
-        <!-- Instalación -->
-        <div data-panel="p-instalacion" class="mt-6 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
-          <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7">
-            <h2 class="font-heading text-xl font-extrabold">{INSTALACION.titulo}</h2>
-            <ul class="mt-3">
-              {INSTALACION.filas.map((r) => (
-                <li class="flex items-center justify-between gap-4 border-b border-azul/10 py-3.5 last:border-0">
-                  <span class="font-semibold">{r.t}</span>
-                  {r.p ? <span class="shrink-0 rounded-full bg-amarillo px-3.5 py-1.5 font-heading font-extrabold text-azul-noche">{rd(r.p)}</span> : <span class="shrink-0 font-extrabold text-azul">{r.nota}</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div class="rounded-3xl bg-azul-noche p-5 text-white sm:p-7">
-            <h2 class="font-heading text-xl font-extrabold text-amarillo">Extras</h2>
-            <ul class="mt-3 space-y-3">
-              {INSTALACION.extras.map((e) => (
-                <li class="flex items-start justify-between gap-4"><span><span class="font-bold">{e.t}</span>{e.nota && <span class="block text-sm text-white/70">{e.nota}</span>}</span><span class="shrink-0 font-heading font-extrabold">{rd(e.p)}</span></li>
-              ))}
-            </ul>
-            <h2 class="mt-6 font-heading text-xl font-extrabold text-amarillo">Ten en cuenta</h2>
-            <ul class="mt-3 space-y-2 text-sm text-white/85">
-              {INSTALACION.notas.map((t) => <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>{t}</li>)}
-            </ul>
-          </div>
-        </div>
+        {CATEGORIAS_PRECIOS.map((c) => (
+          <div data-panel={`cat-${c.id}`} id={c.id} class="mt-8 scroll-mt-24">
+            {c.publicado ? (
+              <>
+                {c.bloques.length > 1 && (
+                  <>
+                    <p class="text-sm font-extrabold uppercase tracking-widest text-azul">2. Elige el tipo de trabajo</p>
+                    <div class="mt-3 inline-flex max-w-full overflow-x-auto rounded-full bg-white p-1 ring-1 ring-azul/15" role="tablist" aria-label={`Tarifas de ${c.nombre}`}>
+                      {c.bloques.map((b, i) => (
+                        <button type="button" role="tab" data-tab={`b-${c.id}-${b.id}`} aria-selected={i === 0 ? 'true' : 'false'} class="whitespace-nowrap rounded-full px-5 py-3 text-sm font-extrabold text-azul-oscuro transition aria-selected:bg-azul aria-selected:text-white">{b.tab}</button>
+                      ))}
+                    </div>
+                  </>
+                )}
 
-        <!-- Mantenimiento -->
-        <div data-panel="p-mantenimiento" class="mt-6 grid gap-5 md:grid-cols-3">
-          {MANTENIMIENTO.columnas.map((col, ci) => (
-            <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-6">
-              <h2 class="inline-block rounded-full bg-amarillo px-4 py-1.5 font-heading text-base font-extrabold text-azul-noche">{col}</h2>
-              <ul class="mt-3">
-                {MANTENIMIENTO.filas.map((r) => (
-                  <li class="flex items-start justify-between gap-3 border-b border-azul/10 py-3 last:border-0">
-                    <span class="text-sm font-semibold">{r.t}</span>
-                    <span class="shrink-0 font-heading font-extrabold text-azul">{rd(r.p[ci])}</span>
-                  </li>
+                {c.bloques.map((b) => (
+                  <div data-panel={`b-${c.id}-${b.id}`} class="mt-6">
+                    {b.tipo === 'lista' && (
+                      <div class="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+                        <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7">
+                          <h2 class="font-heading text-xl font-extrabold">{b.titulo}</h2>
+                          <ul class="mt-3">
+                            {b.filas.map((r) => (
+                              <li class="flex items-center justify-between gap-4 border-b border-azul/10 py-3.5 last:border-0">
+                                <span class="font-semibold">{r.t}</span>
+                                {r.p ? <span class="shrink-0 rounded-full bg-amarillo px-3.5 py-1.5 font-heading font-extrabold text-azul-noche">{rd(r.p)}</span> : <span class="shrink-0 font-extrabold text-azul">{r.nota}</span>}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        {(b.extras?.length || b.notas?.length) && (
+                          <div class="rounded-3xl bg-azul-noche p-5 text-white sm:p-7">
+                            {b.extras?.length ? (
+                              <>
+                                <h2 class="font-heading text-xl font-extrabold text-amarillo">Extras</h2>
+                                <ul class="mt-3 space-y-3">
+                                  {b.extras.map((e) => (
+                                    <li class="flex items-start justify-between gap-4"><span><span class="font-bold">{e.t}</span>{e.nota && <span class="block text-sm text-white/70">{e.nota}</span>}</span><span class="shrink-0 font-heading font-extrabold">{e.p ? rd(e.p) : e.nota}</span></li>
+                                  ))}
+                                </ul>
+                              </>
+                            ) : null}
+                            {b.notas?.length ? (
+                              <>
+                                <h2 class:list={['font-heading text-xl font-extrabold text-amarillo', b.extras?.length && 'mt-6']}>Ten en cuenta</h2>
+                                <ul class="mt-3 space-y-2 text-sm text-white/85">
+                                  {b.notas.map((t) => <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>{t}</li>)}
+                                </ul>
+                              </>
+                            ) : null}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {b.tipo === 'tarjetas' && (
+                      <div class="grid gap-5 md:grid-cols-3">
+                        {b.columnas.map((col, ci) => (
+                          <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-6">
+                            <h2 class="inline-block rounded-full bg-amarillo px-4 py-1.5 font-heading text-base font-extrabold text-azul-noche">{col}</h2>
+                            <ul class="mt-3">
+                              {b.filas.map((r) => (
+                                <li class="flex items-start justify-between gap-3 border-b border-azul/10 py-3 last:border-0">
+                                  <span class="text-sm font-semibold">{r.t}</span>
+                                  <span class="shrink-0 font-heading font-extrabold text-azul">{rd(r.p[ci])}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {b.tipo === 'tabla' && (
+                      <div class="overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-azul/10">
+                        <table class="w-full min-w-[640px] text-left text-sm">
+                          <thead>
+                            <tr class="bg-azul-noche text-white">
+                              <th scope="col" class="sticky left-0 bg-azul-noche px-5 py-4 font-heading text-base">Tipo de instalación</th>
+                              {b.columnas.map((col) => <th scope="col" class="px-4 py-4 text-right font-heading text-base text-amarillo">{col}</th>)}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {b.filas.map((r) => (
+                              <tr class="border-t border-azul/10">
+                                <th scope="row" class="sticky left-0 bg-white px-5 py-3.5 font-semibold">{r.t}</th>
+                                {r.p.map((v) => <td class="px-4 py-3.5 text-right font-heading font-extrabold text-azul">{rd(v)}</td>)}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
                 ))}
-              </ul>
-            </div>
-          ))}
-        </div>
 
-        <!-- Desinstalación -->
-        <div data-panel="p-desinstalacion" class="mt-6 overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-azul/10">
-          <table class="w-full min-w-[640px] text-left text-sm">
-            <thead>
-              <tr class="bg-azul-noche text-white">
-                <th scope="col" class="sticky left-0 bg-azul-noche px-5 py-4 font-heading text-base">Tipo de instalación</th>
-                {DESINSTALACION.columnas.map((c) => <th scope="col" class="px-4 py-4 text-right font-heading text-base text-amarillo">{c}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {DESINSTALACION.filas.map((r) => (
-                <tr class="border-t border-azul/10">
-                  <th scope="row" class="sticky left-0 bg-white px-5 py-3.5 font-semibold">{r.t}</th>
-                  {r.p.map((v) => <td class="px-4 py-3.5 text-right font-heading font-extrabold text-azul">{rd(v)}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                {c.destacado && (
+                  <div class="revelar mt-6 rounded-2xl bg-amarillo p-5 sm:p-6">
+                    <p class="font-heading text-lg font-extrabold text-azul-noche">{c.destacado.titulo}</p>
+                    <p class="mt-1 text-sm text-azul-noche/85">{c.destacado.nota} <span class="opacity-80">Precio de referencia: se confirma al reservar.</span></p>
+                  </div>
+                )}
 
-        <!-- Chequeo -->
-        <div class="revelar mt-6 rounded-2xl bg-amarillo p-5 sm:p-6">
-          <p class="font-heading text-lg font-extrabold text-azul-noche">Chequeo de tu aire: {rd(CHEQUEO.precio)}</p>
-          <p class="mt-1 text-sm text-azul-noche/85">{CHEQUEO.nota} <span class="opacity-80">Precio de referencia: se confirma al reservar.</span></p>
-        </div>
-
-        <!-- Nota y llamadas a la acción -->
-        <div class="revelar mt-6 flex flex-col gap-4 rounded-2xl bg-white p-5 ring-1 ring-azul/10 sm:flex-row sm:items-center sm:justify-between">
-          <p class="text-sm text-tinta/75">Precios de referencia publicados en {PRECIOS_FECHA}, de mano de obra y solo para aires tipo split. Los equipos y casos distintos se cotizan aparte.</p>
-          <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
-            <a href="/#reservar" class="rounded-full bg-azul px-6 py-3.5 text-center font-extrabold text-white transition hover:bg-azul-oscuro">Reservar una visita</a>
-            <a href={enlaceWhatsApp('Hola, vi los precios en la web y quiero cotizar.')} class="rounded-full border-2 border-azul px-6 py-3.5 text-center font-extrabold text-azul transition hover:bg-azul hover:text-white">Preguntar por mi caso</a>
+                <div class="revelar mt-6 flex flex-col gap-4 rounded-2xl bg-white p-5 ring-1 ring-azul/10 sm:flex-row sm:items-center sm:justify-between">
+                  <p class="text-sm text-tinta/75">Precios de referencia publicados en {c.fecha}: {c.alcance}. Los equipos y casos distintos se cotizan aparte.</p>
+                  <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
+                    <a href={`/?servicio=${encodeURIComponent(c.servicio)}#reservar`} class="rounded-full bg-azul px-6 py-3.5 text-center font-extrabold text-white transition hover:bg-azul-oscuro">Cotizar {c.nombre.toLowerCase()}</a>
+                    <a href={enlaceWhatsApp(`Hola, vi los precios de ${c.nombre.toLowerCase()} en la web y quiero cotizar.`)} class="rounded-full border-2 border-azul px-6 py-3.5 text-center font-extrabold text-azul transition hover:bg-azul hover:text-white">Preguntar por mi caso</a>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div class="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
+                <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-azul/10 sm:p-8">
+                  <p class="text-sm font-extrabold uppercase tracking-widest text-azul">{c.nombre}</p>
+                  <h2 class="mt-2 font-heading text-2xl font-extrabold sm:text-3xl">Se cotiza según tu caso.</h2>
+                  <p class="mt-3 text-tinta/75">Para este servicio todavía no publicamos tarifas de referencia: el precio depende de lo que haya que hacer. Cuéntanos tu caso y te lo confirmamos antes de empezar.</p>
+                  <div class="mt-6 flex flex-col gap-2 sm:flex-row">
+                    <a href={`/?servicio=${encodeURIComponent(c.servicio)}#reservar`} class="rounded-full bg-amarillo px-6 py-3.5 text-center font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar {c.nombre.toLowerCase()}</a>
+                    <a href={enlaceWhatsApp(`Hola, quiero el precio de un trabajo de ${c.nombre.toLowerCase()}.`)} class="rounded-full border-2 border-azul px-6 py-3.5 text-center font-extrabold text-azul transition hover:bg-azul hover:text-white">Preguntar por mi caso</a>
+                  </div>
+                </div>
+                <div class="rounded-3xl bg-azul-noche p-6 text-white sm:p-8">
+                  <h2 class="font-heading text-xl font-extrabold text-amarillo">Qué define el precio</h2>
+                  <ul class="mt-4 space-y-3 text-sm text-white/85">
+                    {c.influye.map((t) => <li class="flex gap-2.5"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>{t}</li>)}
+                  </ul>
+                </div>
+              </div>
+            )}
           </div>
-        </div>
+        ))}
       </div>
     </section>
   </main>
@@ -124,6 +183,12 @@ import { INSTALACION, MANTENIMIENTO, DESINSTALACION, PRECIOS_FECHA, CHEQUEO, rd 
 
   <script>
     import { grupo } from '../scripts/comun';
-    grupo('p', 'instalacion');
+    import { CATEGORIAS_PRECIOS } from '../datos/precios';
+    // Selector de servicio y, dentro de cada uno con varias tablas, el selector de tabla. Un enlace /precios/#electricidad abre ese servicio.
+    const ids = CATEGORIAS_PRECIOS.map((c) => c.id);
+    const desdeUrl = ids.find((id) => id === location.hash.slice(1)) ?? ids[0];
+    const mostrarCat = grupo('cat', desdeUrl);
+    CATEGORIAS_PRECIOS.forEach((c) => c.bloques.length > 1 && grupo(`b-${c.id}`, c.bloques[0].id));
+    window.addEventListener('hashchange', () => { const id = ids.find((x) => x === location.hash.slice(1)); if (id) mostrarCat(`cat-${id}`); });
   </script>
 </Base>

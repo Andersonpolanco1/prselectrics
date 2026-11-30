@@ -64,3 +64,9 @@ En desarrollo se usa memoria (se pierde al reiniciar) y `ADMIN_TOKEN` se lee de 
 ### Por confirmar con el dueño
 - **Garantía:** el texto ahora dice «garantía de satisfacción, condiciones al confirmar». Si de verdad devuelven el dinero, decirlo y definir las condiciones.
 - **Chequeo RD$ 1,000:** viene de flyers de 2024–2025; confirmar que sigue vigente.
+
+## Precios por servicio (listo para crecer)
+
+`/precios` se arma sola desde `CATEGORIAS_PRECIOS` en `src/datos/precios.ts`. Hoy el cliente **solo publica tarifas de aires acondicionados** (Instagram, 2022-2026), así que las otras tres categorías (electricidad, agua y gas, seguridad) muestran «se cotiza según tu caso» y los factores que definen el precio, sin cifras inventadas.
+
+Para publicar tarifas de otro servicio: en su categoría pasar `publicado: true`, llenar `fecha`, `alcance` y `bloques` (tipos `lista`, `tarjetas` o `tabla`) y, si quiere, `destacado` (como el chequeo). No hay que tocar la página. `/precios/#electricidad` abre directamente esa categoría.
