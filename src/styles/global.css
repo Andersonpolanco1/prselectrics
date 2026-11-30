@@ -108,3 +108,15 @@ input[data-valido="true"]:not(:focus) { border-color: rgb(16 185 129 / .65); }
 .js .cinturon-nudo { scale: .55; opacity: 0; transform-origin: top center; transition: scale .6s cubic-bezier(.2, .9, .3, 1.5) .75s, opacity .35s ease .75s; }
 .js .visto .cinturon-nudo { scale: 1; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .js .cinturon-linea { transform: none; transition: none; } .js .cinturon-nudo { scale: 1; opacity: 1; transition: none; } }
+
+/* Selector de síntomas de La escuelita: paneles apilados en la misma celda que se cruzan con fundido y ascenso (la altura no salta) */
+.paneles { display: grid; }
+.paneles > [data-resultado] { grid-area: 1 / 1; opacity: 0; transform: translateY(12px); visibility: hidden; pointer-events: none; transition: opacity .25s ease, transform .3s ease, visibility 0s linear .3s; }
+.paneles > [data-resultado][data-activo="true"] { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .4s ease .1s, transform .45s cubic-bezier(.2, .7, .2, 1) .1s, visibility 0s; }
+.paneles > [data-resultado][data-activo="true"] li { animation: aparece .4s ease both; animation-delay: calc(var(--i, 0) * 80ms + 160ms); }
+.chip-sintoma.pop { animation: pop-chip .32s ease; }
+@keyframes pop-chip { 0% { transform: scale(.94); } 55% { transform: scale(1.07); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .paneles > [data-resultado], .paneles > [data-resultado][data-activo="true"] { transition: none; transform: none; }
+  .paneles > [data-resultado][data-activo="true"] li, .chip-sintoma.pop { animation: none; }
+}

@@ -1,0 +1,48 @@
+---
+// Selector de síntomas de La escuelita: el primero queda seleccionado por defecto y al elegir otro las causas cambian con una
+// transición suave. Los paneles van apilados en la misma celda, así que la altura no salta al cambiar. Ver src/scripts/sintomas.ts.
+import Icono from './Icono.astro';
+import { telefonoLlamada } from '../datos/negocio';
+import { CHEQUEO, rd } from '../datos/precios';
+import type { Sintoma } from '../datos/escuelita';
+
+const { lista, tarjeta = 'bg-hielo', prefijo = 'Problema: ', chequeo = false } = Astro.props as {
+  lista: Sintoma[];
+  tarjeta?: string; // clase de fondo de la tarjeta de botones (según el fondo de la sección)
+  prefijo?: string; // inicio del detalle que se lleva al formulario de cotización
+  chequeo?: boolean; // muestra el precio del chequeo (solo aires)
+};
+const tel = `tel:${telefonoLlamada()}`;
+const ICONO_TEL = ['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'];
+const cotizar = (servicio: string, detalle: string) => `/?servicio=${encodeURIComponent(servicio)}&detalle=${encodeURIComponent(detalle)}#reservar`;
+---
+<div data-sintomas class="mt-8 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
+  <div class:list={['rounded-3xl p-5 shadow-sm ring-1 ring-azul/10 sm:p-7', tarjeta]}>
+    <h3 class="font-heading text-xl font-extrabold">Elige un síntoma</h3>
+    <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Síntomas">
+      {lista.map((si, i) => (
+        <button type="button" data-sintoma={si.id} aria-pressed={i === 0 ? 'true' : 'false'} class="chip-sintoma rounded-full border border-azul/20 bg-white px-4 py-2.5 text-sm font-bold text-azul-oscuro transition duration-200 hover:border-azul active:scale-[.97] aria-pressed:border-azul aria-pressed:bg-azul aria-pressed:text-white">{si.t}</button>
+      ))}
+    </div>
+    <p class="mt-5 text-sm text-tinta/60">Son causas orientativas: solo una revisión en el sitio confirma la causa real.</p>
+  </div>
+
+  <div class="paneles rounded-3xl bg-azul-noche p-5 text-white sm:p-7" aria-live="polite">
+    {lista.map((si, i) => (
+      <div data-resultado={si.id} data-activo={i === 0 ? 'true' : 'false'} inert={i !== 0}>
+        <p class="text-sm font-bold uppercase tracking-widest text-amarillo">Posibles causas: {si.t.toLowerCase()}</p>
+        {si.urgente && (
+          <div class="mt-3 flex flex-col gap-3 rounded-xl bg-amarillo p-3.5 text-azul-noche sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-sm font-bold leading-snug">{si.urgente}</p>
+            <a href={tel} class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-azul-noche px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-azul-oscuro"><Icono paths={ICONO_TEL} class="size-4" />Llamar ahora</a>
+          </div>
+        )}
+        <ul class="mt-4 space-y-2.5">
+          {si.causas.map((c, k) => <li class="flex gap-2.5" style={'--i:' + k}><span class="mt-2 size-1.5 shrink-0 rounded-full bg-amarillo"></span>{c}</li>)}
+        </ul>
+        {chequeo && <p class="mt-4 text-sm text-white/75">El chequeo cuesta {rd(CHEQUEO.precio)} y {CHEQUEO.nota.toLowerCase()}</p>}
+        <a href={cotizar(si.servicio, prefijo + si.t.toLowerCase() + '.')} class="mt-5 inline-block rounded-full bg-amarillo px-6 py-3.5 font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar la revisión</a>
+      </div>
+    ))}
+  </div>
+</div>

@@ -36,14 +36,22 @@ export const REELS = [
 
 // ---- Otras categorías ----
 // ORIGEN del contenido: «dueño» = lo dijo él en su Instagram; «general» = consejo técnico y de seguridad de uso común, escrito para
-// completar la sección y POR REVISAR con el dueño antes de publicar. No sustituye la revisión de un técnico.
+// completar la sección y POR REVISAR con el dueño antes de publicar. Las causas de cada síntoma son posibles causas comunes, no un
+// diagnóstico: solo la revisión en el sitio lo confirma. No sustituye la revisión de un técnico.
+export type Sintoma = {
+  id: string;
+  t: string;
+  causas: string[];
+  servicio: string; // título de tarjeta/servicio que entiende el formulario de cotización
+  urgente?: string; // si existe, se muestra como urgencia con este aviso (y botón de llamar)
+};
 export type TemaEscuelita = {
   id: string;
   tab: string;
   titulo: string;
   intro: string;
-  servicio: string; // título exacto de un servicio del formulario
-  senales: string[];
+  servicio: string;
+  sintomas: Sintoma[]; // el primero queda seleccionado por defecto
   bien: { t: string; d: string; origen: 'dueño' | 'general' }[];
   mientras: string[];
   gas?: boolean; // muestra el aviso de llamar ya
@@ -56,7 +64,14 @@ export const TEMAS: TemaEscuelita[] = [
     titulo: 'Calentadores de agua',
     intro: 'Cómo reconocer un calentador bien instalado y qué hacer si falla.',
     servicio: 'Calentadores de agua',
-    senales: ['No sale agua caliente o sale tibia', 'Gotea o hay humedad alrededor del equipo', 'Salta el breaker al encenderlo', 'Tarda mucho en calentar o hace ruidos', 'Si es a gas: la llama es inestable o hay olor a gas'],
+    sintomas: [
+      { id: 'sin-caliente', t: 'No sale agua caliente', servicio: 'Calentadores de agua', causas: ['Resistencia o termostato dañados (eléctrico)', 'Breaker disparado o sin corriente', 'Encendido o piloto con falla (a gas)', 'Filtro o llave de paso obstruidos'] },
+      { id: 'tibia', t: 'El agua sale tibia', servicio: 'Calentadores de agua', causas: ['Capacidad insuficiente para el consumo', 'Termostato mal ajustado o dañado', 'Sedimentos acumulados en el tanque', 'Una válvula en mal estado que mezcla agua fría'] },
+      { id: 'gotea', t: 'Gotea o hay humedad', servicio: 'Calentadores de agua', causas: ['Conexiones o mangueras flojas o gastadas', 'Válvula de alivio descargando por exceso de presión', 'Tanque con corrosión (puede requerir cambio)'] },
+      { id: 'breaker', t: 'Salta el breaker', servicio: 'Electricidad', causas: ['Resistencia en cortocircuito o con fuga a tierra', 'Cable o breaker de capacidad insuficiente', 'Humedad en las conexiones eléctricas'] },
+      { id: 'ruidos', t: 'Ruidos o tarda en calentar', servicio: 'Calentadores de agua', causas: ['Sedimentos o sarro acumulados', 'Resistencia con incrustaciones', 'Presión o caudal de agua bajos'] },
+      { id: 'llama', t: 'A gas: llama inestable', servicio: 'Calentadores de agua', urgente: 'Si además hueles a gas, es una urgencia: no enciendas llamas ni interruptores, ventila y cierra la llave del gas.', causas: ['Poca presión de gas o regulador con falla', 'Quemadores sucios u obstruidos', 'Mala ventilación o tiro del calentador'] },
+    ],
     bien: [
       { t: 'Filtro en la entrada de agua', d: 'Protege el equipo de sedimentos y alarga su vida.', origen: 'dueño' },
       { t: 'Válvulas bien puestas', d: 'Para aislar el equipo y aliviar la presión de forma segura.', origen: 'dueño' },
@@ -73,7 +88,14 @@ export const TEMAS: TemaEscuelita[] = [
     titulo: 'Electricidad',
     intro: 'Señales de que tu instalación eléctrica necesita revisión y cómo se ve un trabajo bien hecho.',
     servicio: 'Electricidad',
-    senales: ['El breaker se dispara seguido', 'Tomacorrientes o cables calientes, o con olor a quemado', 'Las luces parpadean o bajan de intensidad', 'Chispazos o ruido al conectar algo', 'Un tomacorriente o una línea que no da corriente'],
+    sintomas: [
+      { id: 'breaker', t: 'El breaker se dispara', servicio: 'Electricidad', causas: ['Sobrecarga: demasiados equipos en la misma línea', 'Cortocircuito en un cable o en un equipo', 'Breaker desgastado o de menor capacidad que la carga', 'Humedad en cajas o tomacorrientes'] },
+      { id: 'caliente', t: 'Tomacorrientes calientes u olor a quemado', servicio: 'Electricidad', urgente: 'Desconecta lo que esté conectado, no uses esa línea y llama a un técnico. Si ves humo, corta la energía general si puedes hacerlo con seguridad y sal del lugar.', causas: ['Conexión floja o cable de calibre insuficiente', 'Sobrecarga sostenida en la línea', 'Tomacorriente desgastado o de mala calidad'] },
+      { id: 'parpadean', t: 'Las luces parpadean', servicio: 'Electricidad', causas: ['Conexión floja en el circuito', 'Bombillo o balasto dañado', 'Variaciones de voltaje o neutro flojo'] },
+      { id: 'chispas', t: 'Chispazos o ruido al conectar', servicio: 'Electricidad', urgente: 'Deja de usar ese tomacorriente y desconecta el equipo. No lo manipules: llama a un técnico.', causas: ['Tomacorriente o enchufe dañados', 'Contactos flojos o sulfatados', 'Equipo con falla interna'] },
+      { id: 'sin-corriente', t: 'Una línea sin corriente', servicio: 'Electricidad', causas: ['Breaker apagado o dañado', 'Conexión suelta en el tablero o en una caja', 'Cable cortado o dañado'] },
+      { id: 'toques', t: 'Sientes toques al tocar un equipo', servicio: 'Electricidad', urgente: 'Deja de usar ese equipo, desconéctalo y no lo toques con las manos mojadas. Llama a un técnico.', causas: ['Falta de conexión a tierra', 'Fuga de corriente en el equipo', 'Humedad en la instalación'] },
+    ],
     bien: [
       { t: 'Breakers del amperaje correcto', d: 'Cada línea con la protección que le corresponde.', origen: 'general' },
       { t: 'Cables del calibre adecuado', d: 'Según la carga que van a llevar.', origen: 'general' },
@@ -89,7 +111,13 @@ export const TEMAS: TemaEscuelita[] = [
     titulo: 'Inversores y respaldo',
     intro: 'Venta, reparación e instalación de inversores: cómo elegir y cuándo pedir ayuda.',
     servicio: 'Inversores y respaldo',
-    senales: ['Se va la luz y el inversor no responde o pita', 'Las baterías duran muy poco', 'El inversor se apaga al conectar ciertos equipos', 'Se calienta demasiado o hace ruido', 'No carga las baterías'],
+    sintomas: [
+      { id: 'no-respalda', t: 'Se va la luz y no respalda', servicio: 'Inversores y respaldo', causas: ['Baterías descargadas o agotadas', 'Inversor apagado, con falla o fusible dañado', 'Breaker de entrada o de salida disparado'] },
+      { id: 'duran-poco', t: 'Las baterías duran poco', servicio: 'Inversores y respaldo', causas: ['Baterías envejecidas', 'Consumo mayor al que el inversor puede respaldar', 'Carga incompleta o cargador con falla'] },
+      { id: 'se-apaga', t: 'Se apaga al conectar equipos', servicio: 'Inversores y respaldo', causas: ['Sobrecarga: la suma de vatios supera la capacidad', 'Equipos de arranque fuerte (aires, bombas, neveras)', 'Baterías sin capacidad de entrega suficiente'] },
+      { id: 'pita', t: 'Pita, se calienta o hace ruido', servicio: 'Inversores y respaldo', causas: ['Poca ventilación o polvo acumulado', 'Alarma por sobrecarga o batería baja', 'Ventilador o componentes desgastados'] },
+      { id: 'no-carga', t: 'No carga las baterías', servicio: 'Inversores y respaldo', causas: ['Cargador interno dañado', 'Bornes o conexiones sulfatadas o flojas', 'Baterías sulfatadas o defectuosas'] },
+    ],
     bien: [
       { t: 'Capacidad según lo que quieres respaldar', d: 'Suma los vatios de los equipos que quieres mantener encendidos.', origen: 'general' },
       { t: 'Baterías adecuadas al inversor', d: 'Del tipo y capacidad que el equipo necesita.', origen: 'general' },
@@ -105,7 +133,13 @@ export const TEMAS: TemaEscuelita[] = [
     intro: 'Señales de problemas de agua y qué hacer si hueles a gas.',
     servicio: 'Plomería',
     gas: true,
-    senales: ['Baja presión de agua', 'Manchas de humedad en paredes o techos', 'Una tubería o llave que gotea', 'La bomba presurizadora no para o hace ruido', 'Olor a gas (es una urgencia)'],
+    sintomas: [
+      { id: 'presion', t: 'Baja presión de agua', servicio: 'Plomería', causas: ['Filtro u obstrucción en la tubería', 'Bomba presurizadora con falla', 'Fuga o llave de paso parcialmente cerrada'] },
+      { id: 'humedad', t: 'Manchas de humedad', servicio: 'Plomería', causas: ['Filtración en una tubería empotrada', 'Conexión o sifón con fuga', 'Humedad por lluvia o por condensación'] },
+      { id: 'gotea', t: 'Una llave o tubería gotea', servicio: 'Plomería', causas: ['Empaque o cartucho gastado', 'Conexión floja', 'Tubería dañada o corroída'] },
+      { id: 'bomba', t: 'La bomba no para o hace ruido', servicio: 'Plomería', causas: ['Presostato desajustado', 'Fuga en la instalación', 'Aire en la tubería o bomba desgastada'] },
+      { id: 'gas', t: 'Olor a gas', servicio: 'Fuga de gas', urgente: 'Es una urgencia: no enciendas llamas ni interruptores, ventila, cierra la llave del gas, sal y llama desde afuera.', causas: ['Fuga en una conexión, manguera o regulador', 'Llama apagada con salida de gas'] },
+    ],
     bien: [
       { t: 'Tuberías y conexiones del material adecuado', d: 'Pensadas para la presión y el uso que van a tener.', origen: 'general' },
       { t: 'Llaves de paso accesibles', d: 'Para cortar el agua rápido ante una fuga.', origen: 'general' },
