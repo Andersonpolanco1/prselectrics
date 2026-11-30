@@ -16,7 +16,7 @@ const tel = `tel:${telefonoLlamada()}`;
 const ICONO_TEL = ['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'];
 const cotizar = (servicio: string, detalle: string) => `/?servicio=${encodeURIComponent(servicio)}&detalle=${encodeURIComponent(detalle)}#reservar`;
 ---
-<div data-sintomas class="mt-8 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
+<div data-sintomas class="mt-8 grid items-start gap-5 lg:grid-cols-[1fr_1.1fr]">
   <div class:list={['rounded-3xl p-5 shadow-sm ring-1 ring-azul/10 sm:p-7', tarjeta]}>
     <h3 class="font-heading text-xl font-extrabold">Elige un síntoma</h3>
     <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Síntomas">
@@ -27,7 +27,8 @@ const cotizar = (servicio: string, detalle: string) => `/?servicio=${encodeURICo
     <p class="mt-5 text-sm text-tinta/60">Son causas orientativas: solo una revisión en el sitio confirma la causa real.</p>
   </div>
 
-  <div class="paneles rounded-3xl bg-azul-noche p-5 text-white sm:p-7" aria-live="polite">
+  <div class="self-start rounded-3xl bg-azul-noche p-5 text-white sm:p-7" aria-live="polite">
+  <div class="paneles">
     {lista.map((si, i) => (
       <div data-resultado={si.id} data-activo={i === 0 ? 'true' : 'false'} inert={i !== 0}>
         <p class="text-sm font-bold uppercase tracking-widest text-amarillo">Posibles causas: {si.t.toLowerCase()}</p>
@@ -44,5 +45,6 @@ const cotizar = (servicio: string, detalle: string) => `/?servicio=${encodeURICo
         <a href={cotizar(si.servicio, prefijo + si.t.toLowerCase() + '.')} class="mt-5 inline-block rounded-full bg-amarillo px-6 py-3.5 font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar la revisión</a>
       </div>
     ))}
+  </div>
   </div>
 </div>

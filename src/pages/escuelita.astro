@@ -11,7 +11,7 @@ import CinturonDivisor from '../components/CinturonDivisor.astro';
 import { PROVISIONAL } from '../datos/resultados';
 import { enlaceWhatsApp, telefonoLlamada } from '../datos/negocio';
 import { CHEQUEO, rd } from '../datos/precios';
-import { SINTOMAS, CRITERIOS, CONSEJOS, REELS, TEMAS } from '../datos/escuelita';
+import { TODOS } from '../datos/escuelita';
 
 const AWARD = ['M12 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12z', 'M15.477 12.89 17 22l-5-3-5 3 1.523-9.11'];
 const ICONO_TEL = ['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'];
@@ -19,7 +19,7 @@ const tel = `tel:${telefonoLlamada()}`;
 const wa = enlaceWhatsApp('URGENCIA\nProblema: \nCiudad y sector: \nNombre: ');
 // Los botones llevan al formulario de la portada con el servicio y el detalle ya escritos.
 const cotizar = (servicio: string, detalle: string) => `/?servicio=${encodeURIComponent(servicio)}&detalle=${encodeURIComponent(detalle)}#reservar`;
-const TABS = [{ id: 'aires', t: 'Aires acondicionados' }, ...TEMAS.map((x) => ({ id: x.id, t: x.tab }))];
+const TABS = TODOS.map((x) => ({ id: x.id, t: x.tab }));
 ---
 <Base
   noindex={PROVISIONAL}
@@ -56,105 +56,78 @@ const TABS = [{ id: 'aires', t: 'Aires acondicionados' }, ...TEMAS.map((x) => ({
       </div>
     </section>
 
-    <!-- ============ AIRES ============ -->
-    <div data-panel="e-aires">
-      <!-- ¿Qué le pasa a tu aire? -->
-      <section id="diagnostico" class="scroll-mt-16 bg-white pb-16 pt-10">
-        <div class="mx-auto max-w-6xl px-5">
-          <div class="revelar max-w-2xl">
-            <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Aires acondicionados</p>
-            <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">¿Qué le pasa a tu aire?</h2>
-            <p class="mt-4 text-lg text-tinta/70">Elige el síntoma y mira las causas más comunes. Son orientativas: solo una revisión en el sitio confirma la causa real.</p>
+    <!-- ============ UN PANEL POR CATEGORÍA, TODOS CON LAS MISMAS TRES SECCIONES ============ -->
+    {TODOS.map((t) => (
+      <div id={t.id} data-panel={`e-${t.id}`} class="scroll-mt-16">
+        <!-- 1. Síntomas -->
+        <section id={t.id === 'aires' ? 'diagnostico' : `${t.id}-sintomas`} class="scroll-mt-16 bg-white pb-16 pt-10">
+          <div class="mx-auto max-w-6xl px-5">
+            <div class="revelar max-w-2xl">
+              <p class="text-sm font-extrabold uppercase tracking-widest text-azul">{t.tab}</p>
+              <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">{t.tituloSintomas}</h2>
+              <p class="mt-4 text-lg text-tinta/70">{t.introSintomas}</p>
+            </div>
+            {t.gas && (
+              <div class="mt-8 flex flex-col gap-4 rounded-2xl bg-amarillo p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                <div>
+                  <p class="font-heading text-xl font-extrabold text-azul-noche">¿Hueles a gas? Es una urgencia.</p>
+                  <p class="text-sm text-azul-noche/85">No enciendas llamas ni interruptores, ventila, cierra la llave del gas y llámanos desde afuera.</p>
+                </div>
+                <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
+                  <a href={tel} class="inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche px-6 py-3.5 font-extrabold text-white transition hover:bg-azul-oscuro"><Icono paths={ICONO_TEL} class="size-5" />Llamar ahora</a>
+                  <a href={wa} class="rounded-full border-2 border-azul-noche px-6 py-3.5 text-center font-extrabold text-azul-noche transition hover:bg-azul-noche hover:text-white">Escribir urgencia</a>
+                </div>
+              </div>
+            )}
+            <Sintomas lista={t.sintomas} tarjeta="bg-hielo" prefijo={t.prefijo ?? 'Problema: '} chequeo={t.chequeo} />
           </div>
-          <Sintomas lista={SINTOMAS} tarjeta="bg-hielo" prefijo="Mi aire: " chequeo />
-        </div>
-      </section>
+        </section>
 
-      <!-- Así se hace bien una instalación -->
-      <section id="instalacion" class="scroll-mt-16 bg-hielo py-16">
-        <div class="mx-auto max-w-6xl px-5">
-          <div class="revelar max-w-2xl">
-            <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Instalación</p>
-            <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Así se hace bien una instalación.</h2>
-            <p class="mt-4 text-lg text-tinta/70">Seis puntos que puedes comprobar tú mismo. Si tu técnico los cumple, el trabajo está bien hecho.</p>
+        <!-- 2. Cómo se ve un trabajo bien hecho -->
+        <section id={t.id === 'aires' ? 'instalacion' : `${t.id}-bien`} class="scroll-mt-16 bg-hielo py-16">
+          <div class="mx-auto max-w-6xl px-5">
+            <div class="revelar max-w-2xl">
+              <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Trabajo bien hecho</p>
+              <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">{t.tituloBien}</h2>
+              <p class="mt-4 text-lg text-tinta/70">{t.introBien}</p>
+            </div>
+            <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {t.bien.map((c, i) => (
+                <li class="revelar rounded-2xl border border-azul/10 bg-white p-6 shadow-sm">
+                  <span class="grid size-10 place-items-center rounded-full bg-amarillo font-heading text-lg font-extrabold text-azul-noche">{i + 1}</span>
+                  <h3 class="mt-4 font-heading text-lg font-extrabold leading-snug">{c.t}</h3>
+                  <p class="mt-1 text-sm text-tinta/70">{c.d}</p>
+                </li>
+              ))}
+            </ol>
+            {t.reels && (
+              <div class="mt-8">
+                <p class="text-sm font-bold text-tinta/70">Míralo en video, en la escuelita de Instagram:</p>
+                <ul class="mt-3 flex flex-wrap gap-2">
+                  {t.reels.map((r) => <li><a href={r.enlace} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center rounded-full border-2 border-azul px-5 text-sm font-extrabold text-azul transition hover:bg-azul hover:text-white">{r.t} ↗</a></li>)}
+                </ul>
+              </div>
+            )}
           </div>
-          <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CRITERIOS.map((c, i) => (
-              <li class="revelar rounded-2xl border border-azul/10 bg-white p-6 shadow-sm">
-                <span class="grid size-10 place-items-center rounded-full bg-amarillo font-heading text-lg font-extrabold text-azul-noche">{i + 1}</span>
-                <h3 class="mt-4 font-heading text-lg font-extrabold leading-snug">{c.t}</h3>
-                <p class="mt-1 text-sm text-tinta/70">{c.d}</p>
-              </li>
-            ))}
-          </ol>
-          <div class="mt-8">
-            <p class="text-sm font-bold text-tinta/70">Míralo en video, en la escuelita de Instagram:</p>
-            <ul class="mt-3 flex flex-wrap gap-2">
-              {REELS.map((r) => <li><a href={r.enlace} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center rounded-full border-2 border-azul px-5 text-sm font-extrabold text-azul transition hover:bg-azul hover:text-white">{r.t} ↗</a></li>)}
+        </section>
+
+        <!-- 3. Consejos / Mientras llega el técnico -->
+        <section id={t.id === 'aires' ? 'consejos' : `${t.id}-consejos`} class="scroll-mt-16 bg-azul-noche py-16 text-white">
+          <div class="mx-auto max-w-6xl px-5">
+            <div class="revelar max-w-2xl">
+              <p class="text-sm font-extrabold uppercase tracking-widest text-amarillo">{t.id === 'aires' ? 'Consejos' : 'Qué hacer'}</p>
+              <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">{t.tituloFinal}</h2>
+            </div>
+            <ul class="mt-8 grid gap-4 md:grid-cols-2">
+              {t.mientras.map((x) => <li class="revelar flex gap-4 rounded-2xl bg-white/[.06] p-5 ring-1 ring-white/10"><span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-amarillo text-azul-noche"><Icono paths={['M5 12l5 5L20 7']} class="size-4" /></span><span class="font-semibold leading-snug">{x}</span></li>)}
             </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Consejos del técnico -->
-      <section id="consejos" class="scroll-mt-16 bg-azul-noche py-16 text-white">
-        <div class="mx-auto max-w-6xl px-5">
-          <div class="revelar max-w-2xl">
-            <p class="text-sm font-extrabold uppercase tracking-widest text-amarillo">Consejos</p>
-            <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Consejos del técnico.</h2>
-          </div>
-          <ul class="mt-8 grid gap-4 md:grid-cols-2">
-            {CONSEJOS.map((t) => <li class="revelar flex gap-4 rounded-2xl bg-white/[.06] p-5 ring-1 ring-white/10"><span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-amarillo text-azul-noche"><Icono paths={['M5 12l5 5L20 7']} class="size-4" /></span><span class="font-semibold leading-snug">{t}</span></li>)}
-          </ul>
-        </div>
-      </section>
-    </div>
-
-    <!-- ============ OTRAS CATEGORÍAS ============ -->
-    {TEMAS.map((t) => (
-      <section id={t.id} data-panel={`e-${t.id}`} class="scroll-mt-16 bg-hielo py-14">
-        <div class="mx-auto max-w-6xl px-5">
-          <div class="max-w-2xl">
-            <p class="text-sm font-extrabold uppercase tracking-widest text-azul">{t.tab}</p>
-            <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">{t.titulo}</h2>
-            <p class="mt-4 text-lg text-tinta/70">{t.intro}</p>
-          </div>
-
-          {t.gas && (
-            <div class="mt-8 flex flex-col gap-4 rounded-2xl bg-amarillo p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-              <div>
-                <p class="font-heading text-xl font-extrabold text-azul-noche">¿Hueles a gas? Es una urgencia.</p>
-                <p class="text-sm text-azul-noche/85">No enciendas llamas ni interruptores, ventila, cierra la llave del gas y llámanos desde afuera.</p>
-              </div>
-              <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
-                <a href={tel} class="inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche px-6 py-3.5 font-extrabold text-white transition hover:bg-azul-oscuro"><Icono paths={ICONO_TEL} class="size-5" />Llamar ahora</a>
-                <a href={wa} class="rounded-full border-2 border-azul-noche px-6 py-3.5 text-center font-extrabold text-azul-noche transition hover:bg-azul-noche hover:text-white">Escribir urgencia</a>
-              </div>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={cotizar(t.servicio, `Quiero ayuda con: ${t.titulo.toLowerCase()}.`)} class="rounded-full bg-amarillo px-7 py-4 text-center font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar {t.tab.toLowerCase()}</a>
             </div>
-          )}
-
-          <Sintomas lista={t.sintomas} tarjeta="bg-white" />
-
-          <div class="mt-5 grid gap-5 lg:grid-cols-2">
-            <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7">
-              <h3 class="font-heading text-xl font-extrabold">Cómo se ve un trabajo bien hecho</h3>
-              <ul class="mt-4 space-y-4">
-                {t.bien.map((x) => (
-                  <li class="flex gap-3"><span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-azul text-white"><Icono paths={['M5 12l5 5L20 7']} class="size-4" /></span><span><span class="block font-bold leading-snug">{x.t}</span><span class="text-sm text-tinta/70">{x.d}</span></span></li>
-                ))}
-              </ul>
-            </div>
-            <div class="rounded-3xl bg-azul-noche p-5 text-white sm:p-7">
-              <h3 class="font-heading text-xl font-extrabold text-amarillo">Mientras llega el técnico</h3>
-              <ul class="mt-4 space-y-3 text-sm text-white/90">
-                {t.mientras.map((x) => <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>{x}</li>)}
-              </ul>
-              <a href={cotizar(t.servicio, `Quiero ayuda con: ${t.titulo.toLowerCase()}.`)} class="mt-6 inline-block rounded-full bg-amarillo px-6 py-3.5 font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar {t.tab.toLowerCase()}</a>
-            </div>
+            {t.id !== 'aires' && <p class="mt-6 text-xs text-white/50">Consejos generales: cada caso se confirma con una revisión en el sitio.</p>}
           </div>
-          <p class="mt-6 text-xs text-tinta/60">Consejos generales: cada caso se confirma con una revisión en el sitio.</p>
-        </div>
-      </section>
+        </section>
+      </div>
     ))}
 
     <!-- Cierre -->
@@ -177,12 +150,18 @@ const TABS = [{ id: 'aires', t: 'Aires acondicionados' }, ...TEMAS.map((x) => ({
   <script>
     import { grupo } from '../scripts/comun';
 
-    // Pestañas por tema; el tema se puede abrir con /escuelita/#calentadores, #electricidad, #inversores o #agua-gas.
-    const ids = [...document.querySelectorAll<HTMLElement>('[data-tab^="e-"]')].map((t) => t.dataset.tab!.slice(2));
-    const hash = location.hash.slice(1);
-    const tema = ids.includes(hash) ? hash : 'aires';
-    grupo('e', tema);
-    if (tema !== 'aires') document.getElementById('temas')?.scrollIntoView();
+    // Pestañas por tema. Cualquier ancla de la página abre su categoría: /escuelita/#calentadores, #electricidad-sintomas, #diagnostico…
+    const mostrar = grupo('e', 'aires');
+    const panelDe = (h: string) => document.getElementById(h)?.closest<HTMLElement>('[data-panel]')?.dataset.panel?.slice(2);
+    const abrirDesdeHash = () => {
+      const h = location.hash.slice(1);
+      const id = h ? panelDe(h) : undefined;
+      if (!id) return;
+      mostrar('e-' + id);
+      setTimeout(() => (h === id ? document.getElementById('temas') : document.getElementById(h))?.scrollIntoView(), 30);
+    };
+    abrirDesdeHash();
+    addEventListener('hashchange', abrirDesdeHash);
     document.querySelectorAll<HTMLElement>('[data-tab^="e-"]').forEach((t) =>
       t.addEventListener('click', () => history.replaceState(null, '', '#' + t.dataset.tab!.slice(2))),
     );

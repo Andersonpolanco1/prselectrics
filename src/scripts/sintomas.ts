@@ -5,6 +5,12 @@ document.querySelectorAll<HTMLElement>('[data-sintomas]').forEach((grupo) => {
   const paneles = [...grupo.querySelectorAll<HTMLElement>('[data-resultado]')];
   if (!botones.length) return;
 
+  const caja = grupo.querySelector<HTMLElement>('.paneles');
+  // La caja toma la altura del panel activo (con transición CSS): sin huecos vacíos cuando el síntoma tiene pocas causas.
+  const ajustar = () => {
+    const activo = paneles.find((p) => p.dataset.activo === 'true');
+    if (caja && activo && activo.offsetHeight > 0) caja.style.height = activo.offsetHeight + 'px';
+  };
   const elegir = (id: string) => {
     botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sintoma === id)));
     paneles.forEach((p) => {
@@ -12,6 +18,7 @@ document.querySelectorAll<HTMLElement>('[data-sintomas]').forEach((grupo) => {
       p.dataset.activo = String(activo);
       p.toggleAttribute('inert', !activo);
     });
+    ajustar();
   };
 
   botones.forEach((b) =>
@@ -37,4 +44,6 @@ document.querySelectorAll<HTMLElement>('[data-sintomas]').forEach((grupo) => {
   );
 
   elegir(botones.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.sintoma ?? botones[0].dataset.sintoma!);
+  // Si el grupo cambia de tamaño (se muestra su pestaña, gira el teléfono, se parte distinto el texto), se vuelve a medir.
+  new ResizeObserver(ajustar).observe(grupo);
 });

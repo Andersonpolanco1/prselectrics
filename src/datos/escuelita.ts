@@ -51,6 +51,14 @@ export type TemaEscuelita = {
   titulo: string;
   intro: string;
   servicio: string;
+  tituloSintomas: string;
+  introSintomas: string;
+  tituloBien: string;
+  introBien: string;
+  tituloFinal: string; // título de la tercera sección (consejos o «mientras llega el técnico»)
+  prefijo?: string; // inicio del detalle que va al formulario (por defecto «Problema: »)
+  chequeo?: boolean; // muestra el precio del chequeo (solo aires)
+  reels?: { t: string; enlace: string }[];
   sintomas: Sintoma[]; // el primero queda seleccionado por defecto
   bien: { t: string; d: string; origen: 'dueño' | 'general' }[];
   mientras: string[];
@@ -64,6 +72,11 @@ export const TEMAS: TemaEscuelita[] = [
     titulo: 'Calentadores de agua',
     intro: 'Cómo reconocer un calentador bien instalado y qué hacer si falla.',
     servicio: 'Calentadores de agua',
+    tituloSintomas: '¿Qué le pasa a tu calentador?',
+    introSintomas: 'Elige el síntoma y mira las causas más comunes.',
+    tituloBien: 'Cómo se ve un calentador bien instalado.',
+    introBien: 'Seis puntos que puedes comprobar tú mismo en tu instalación.',
+    tituloFinal: 'Mientras llega el técnico.',
     sintomas: [
       { id: 'sin-caliente', t: 'No sale agua caliente', servicio: 'Calentadores de agua', causas: ['Resistencia o termostato dañados (eléctrico)', 'Breaker disparado o sin corriente', 'Encendido o piloto con falla (a gas)', 'Filtro o llave de paso obstruidos'] },
       { id: 'tibia', t: 'El agua sale tibia', servicio: 'Calentadores de agua', causas: ['Capacidad insuficiente para el consumo', 'Termostato mal ajustado o dañado', 'Sedimentos acumulados en el tanque', 'Una válvula en mal estado que mezcla agua fría'] },
@@ -88,6 +101,11 @@ export const TEMAS: TemaEscuelita[] = [
     titulo: 'Electricidad',
     intro: 'Señales de que tu instalación eléctrica necesita revisión y cómo se ve un trabajo bien hecho.',
     servicio: 'Electricidad',
+    tituloSintomas: '¿Qué señales ves en tu instalación?',
+    introSintomas: 'Elige la señal y mira las causas más comunes.',
+    tituloBien: 'Cómo se ve un trabajo eléctrico bien hecho.',
+    introBien: 'Puntos que puedes comprobar en tu tablero y tu cableado.',
+    tituloFinal: 'Mientras llega el técnico.',
     sintomas: [
       { id: 'breaker', t: 'El breaker se dispara', servicio: 'Electricidad', causas: ['Sobrecarga: demasiados equipos en la misma línea', 'Cortocircuito en un cable o en un equipo', 'Breaker desgastado o de menor capacidad que la carga', 'Humedad en cajas o tomacorrientes'] },
       { id: 'caliente', t: 'Tomacorrientes calientes u olor a quemado', servicio: 'Electricidad', urgente: 'Desconecta lo que esté conectado, no uses esa línea y llama a un técnico. Si ves humo, corta la energía general si puedes hacerlo con seguridad y sal del lugar.', causas: ['Conexión floja o cable de calibre insuficiente', 'Sobrecarga sostenida en la línea', 'Tomacorriente desgastado o de mala calidad'] },
@@ -111,6 +129,11 @@ export const TEMAS: TemaEscuelita[] = [
     titulo: 'Inversores y respaldo',
     intro: 'Venta, reparación e instalación de inversores: cómo elegir y cuándo pedir ayuda.',
     servicio: 'Inversores y respaldo',
+    tituloSintomas: '¿Qué le pasa a tu inversor?',
+    introSintomas: 'Elige el síntoma y mira las causas más comunes.',
+    tituloBien: 'Cómo se ve un respaldo bien instalado.',
+    introBien: 'Lo que debe tener un inversor bien elegido e instalado.',
+    tituloFinal: 'Mientras llega el técnico.',
     sintomas: [
       { id: 'no-respalda', t: 'Se va la luz y no respalda', servicio: 'Inversores y respaldo', causas: ['Baterías descargadas o agotadas', 'Inversor apagado, con falla o fusible dañado', 'Breaker de entrada o de salida disparado'] },
       { id: 'duran-poco', t: 'Las baterías duran poco', servicio: 'Inversores y respaldo', causas: ['Baterías envejecidas', 'Consumo mayor al que el inversor puede respaldar', 'Carga incompleta o cargador con falla'] },
@@ -132,6 +155,11 @@ export const TEMAS: TemaEscuelita[] = [
     titulo: 'Plomería y gas',
     intro: 'Señales de problemas de agua y qué hacer si hueles a gas.',
     servicio: 'Plomería',
+    tituloSintomas: '¿Qué problema tienes con el agua o el gas?',
+    introSintomas: 'Elige el problema y mira las causas más comunes.',
+    tituloBien: 'Cómo se ve un trabajo de plomería bien hecho.',
+    introBien: 'Lo que debe cumplir una instalación de agua bien hecha.',
+    tituloFinal: 'Mientras llega el técnico.',
     gas: true,
     sintomas: [
       { id: 'presion', t: 'Baja presión de agua', servicio: 'Plomería', causas: ['Filtro u obstrucción en la tubería', 'Bomba presurizadora con falla', 'Fuga o llave de paso parcialmente cerrada'] },
@@ -149,3 +177,25 @@ export const TEMAS: TemaEscuelita[] = [
     mientras: ['Si hay una fuga de agua, cierra la llave de paso y seca lo que pueda mojarse.', 'Si hueles a gas: no enciendas llamas ni interruptores, ventila, cierra la llave del gas, sal y llama desde afuera.', 'No intentes reparar tuberías de gas por tu cuenta.'],
   },
 ];
+
+// Aires: mismos bloques que el resto, armados con los datos ya existentes (síntomas, los seis criterios del dueño y sus consejos).
+export const TEMA_AIRES: TemaEscuelita = {
+  id: 'aires',
+  tab: 'Aires acondicionados',
+  titulo: 'Aires acondicionados',
+  intro: 'Qué le pasa a tu aire y cómo se instala bien.',
+  servicio: 'Instalación de aires',
+  tituloSintomas: '¿Qué le pasa a tu aire?',
+  introSintomas: 'Elige el síntoma y mira las causas más comunes.',
+  tituloBien: 'Así se hace bien una instalación.',
+  introBien: 'Seis puntos que puedes comprobar tú mismo. Si tu técnico los cumple, el trabajo está bien hecho.',
+  tituloFinal: 'Consejos del técnico.',
+  prefijo: 'Mi aire: ',
+  chequeo: true,
+  reels: REELS,
+  sintomas: SINTOMAS,
+  bien: CRITERIOS.map((c) => ({ ...c, origen: 'dueño' as const })),
+  mientras: CONSEJOS,
+};
+
+export const TODOS: TemaEscuelita[] = [TEMA_AIRES, ...TEMAS];

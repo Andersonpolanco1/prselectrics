@@ -80,4 +80,5 @@ export const grupo = (pref: string, def: string) => {
   };
   tabs.forEach((t) => t.addEventListener('click', () => mostrar(t.dataset.tab!)));
   mostrar(`${pref}-${def}`);
+  return mostrar;
 };
