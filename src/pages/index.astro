@@ -5,7 +5,8 @@ import { NEGOCIO, enlaceWhatsApp } from '../datos/negocio';
 import { CATEGORIAS, OPCIONES_RESERVA } from '../datos/servicios';
 import { RESULTADOS, PROVISIONAL } from '../datos/resultados';
 import { REDES } from '../datos/redes';
-import { INSTALACION, MANTENIMIENTO, DESINSTALACION, PRECIOS_FECHA, rd } from '../datos/precios';
+import { INSTALACION, MANTENIMIENTO, DESINSTALACION, PRECIOS_FECHA, CHEQUEO, rd } from '../datos/precios';
+import { EQUIPOS } from '../datos/equipos';
 
 const wa = enlaceWhatsApp('Hola, necesito ayuda con una urgencia.');
 const waGeneral = enlaceWhatsApp('Hola, quiero información de sus servicios.');
@@ -15,6 +16,23 @@ const SLIDES = [
   { src: '/img/hero/calentador-tablero.webp', pos: '50% 45%', cat: 'Electricidad y agua', titulo: 'Calentador y tablero instalados', alt: 'Calentador de agua con su tablero eléctrico instalados en la pared' },
   { src: '/img/hero/diagnostico.webp', pos: '50% 40%', cat: 'Electricidad', titulo: 'Diagnóstico con instrumentos de medición', alt: 'Mano sosteniendo un multímetro midiendo una instalación eléctrica' },
   { src: '/img/hero/calentador.webp', pos: '50% 35%', cat: 'Agua y gas', titulo: 'Instalación de calentadores de agua', alt: 'Calentador de agua eléctrico con pantalla digital instalado' },
+];
+const SINTOMAS = [
+  { id: 'no-enfria', t: 'No enfría bien', causas: ['Filtros o serpentín sucios', 'Falta de gas refrigerante (posible fuga)', 'Unidad exterior sucia o con falla'], servicio: 'Reparación y diagnóstico' },
+  { id: 'congela', t: 'Se congela', causas: ['Poca circulación de aire por suciedad', 'Baja carga de gas refrigerante', 'Sensor o tarjeta con falla'], servicio: 'Reparación y diagnóstico' },
+  { id: 'gotea', t: 'Gotea agua', causas: ['Desagüe tapado o sin buena pendiente', 'Bandeja de condensados sucia', 'Unidad mal nivelada'], servicio: 'Mantenimiento y limpieza' },
+  { id: 'ruido', t: 'Hace ruido', causas: ['Turbina o ventilador sucios o flojos', 'Soportes o piezas sueltas', 'Desgaste del compresor'], servicio: 'Reparación y diagnóstico' },
+  { id: 'olor', t: 'Mal olor', causas: ['Humedad y suciedad en el evaporador', 'Bandeja o desagüe con residuos'], servicio: 'Mantenimiento y limpieza' },
+  { id: 'error', t: 'Muestra un error', causas: ['Código de falla de la tarjeta', 'Sensor dañado', 'Problema eléctrico'], servicio: 'Reparación y diagnóstico' },
+  { id: 'no-enciende', t: 'No enciende', causas: ['Breaker disparado o sin corriente', 'Tarjeta o capacitor dañados', 'Falla del control o de la pantalla'], servicio: 'Reparación y diagnóstico' },
+];
+const listaPrevia = [
+  ['Marca y modelo del equipo', 'Están en la etiqueta de la unidad interior.'],
+  ['Capacidad en BTU', 'Si no la sabes, la calculadora de arriba te da una idea.'],
+  ['En qué piso está', 'Primero, segundo, tercero o último: el precio cambia según el piso.'],
+  ['Dónde está la corriente', 'Si queda a más de un metro del aire, la electricidad se cobra aparte.'],
+  ['Si hay un desagüe cercano', 'Si hay que hacer un desagüe nuevo, también se cobra aparte.'],
+  ['Una foto del equipo y del lugar', 'Envíala por WhatsApp: cotizamos más rápido y sin sorpresas.'],
 ];
 const pasos = [
   { t: 'Cuéntanos qué necesitas', d: 'Elige el servicio y déjanos tu ciudad y tu fecha. Toma un minuto.' },
@@ -48,7 +66,8 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <nav class="hidden items-center gap-7 text-sm font-semibold text-azul-oscuro md:flex" aria-label="Principal">
         <a href="#servicios" data-nav class="hover:text-azul">Servicios</a>
         <a href="#precios" data-nav class="hover:text-azul">Precios</a>
-        <a href="#como-funciona" data-nav class="hover:text-azul">Cómo funciona</a>
+        <a href="#equipos" data-nav class="hover:text-azul">Equipos</a>
+        <a href="#herramientas" data-nav class="hover:text-azul">Herramientas</a>
         <a href="#trabajos" data-nav class="hover:text-azul">Trabajos</a>
         <a href="#preguntas" data-nav class="hover:text-azul">Preguntas</a>
       </nav>
@@ -58,7 +77,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </summary>
         <nav class="absolute right-0 top-14 w-64 rounded-2xl border border-azul/10 bg-white p-2 shadow-2xl" aria-label="Menú">
-          {[['#servicios','Servicios'],['#precios','Precios'],['#como-funciona','Cómo funciona'],['#trabajos','Trabajos'],['#preguntas','Preguntas']].map(([h,t]) => <a href={h} class="block rounded-xl px-4 py-3.5 text-base font-bold text-azul-oscuro active:bg-hielo">{t}</a>)}
+          {[['#servicios','Servicios'],['#precios','Precios'],['#equipos','Equipos'],['#herramientas','Herramientas'],['#trabajos','Trabajos'],['#preguntas','Preguntas']].map(([h,t]) => <a href={h} class="block rounded-xl px-4 py-3.5 text-base font-bold text-azul-oscuro active:bg-hielo">{t}</a>)}
           <a href="#reservar" class="mt-1 block rounded-xl bg-amarillo px-4 py-3.5 text-center text-base font-extrabold text-azul-noche">Reservar visita</a>
           <div class="mt-2 flex justify-center gap-2 border-t border-azul/10 pt-3">
             {REDES.map((r) => <a href={r.enlace} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-full bg-hielo text-azul"><Icono paths={r.icono} class="size-5" /></a>)}
@@ -226,12 +245,12 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
 
         <div class="mt-8 inline-flex max-w-full overflow-x-auto rounded-full bg-white p-1 ring-1 ring-azul/15" role="tablist" aria-label="Tipo de servicio">
           {[['instalacion', 'Instalación'], ['mantenimiento', 'Mantenimiento'], ['desinstalacion', 'Desinstalación']].map(([id, t], i) => (
-            <button type="button" role="tab" data-tab={id} aria-selected={i === 0 ? 'true' : 'false'} class="whitespace-nowrap rounded-full px-5 py-3 text-sm font-extrabold text-azul-oscuro transition aria-selected:bg-azul aria-selected:text-white">{t}</button>
+            <button type="button" role="tab" data-tab={`p-${id}`} aria-selected={i === 0 ? 'true' : 'false'} class="whitespace-nowrap rounded-full px-5 py-3 text-sm font-extrabold text-azul-oscuro transition aria-selected:bg-azul aria-selected:text-white">{t}</button>
           ))}
         </div>
 
         <!-- Instalación -->
-        <div data-panel="instalacion" class="mt-6 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+        <div data-panel="p-instalacion" class="mt-6 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
           <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7">
             <h3 class="font-heading text-xl font-extrabold">{INSTALACION.titulo}</h3>
             <ul class="mt-3">
@@ -258,7 +277,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         </div>
 
         <!-- Mantenimiento -->
-        <div data-panel="mantenimiento" class="mt-6 grid gap-5 md:grid-cols-3">
+        <div data-panel="p-mantenimiento" class="mt-6 grid gap-5 md:grid-cols-3">
           {MANTENIMIENTO.columnas.map((col, ci) => (
             <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-6">
               <h3 class="inline-block rounded-full bg-amarillo px-4 py-1.5 font-heading text-base font-extrabold text-azul-noche">{col}</h3>
@@ -275,7 +294,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         </div>
 
         <!-- Desinstalación -->
-        <div data-panel="desinstalacion" class="mt-6 overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-azul/10">
+        <div data-panel="p-desinstalacion" class="mt-6 overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-azul/10">
           <table class="w-full min-w-[640px] text-left text-sm">
             <thead>
               <tr class="bg-azul-noche text-white">
@@ -294,11 +313,165 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           </table>
         </div>
 
-        <div class="revelar mt-8 flex flex-col gap-4 rounded-2xl bg-white p-5 ring-1 ring-azul/10 sm:flex-row sm:items-center sm:justify-between">
+        <div class="revelar mt-6 rounded-2xl bg-amarillo p-5 sm:p-6">
+          <p class="font-heading text-lg font-extrabold text-azul-noche">Chequeo de tu aire: {rd(CHEQUEO.precio)}</p>
+          <p class="mt-1 text-sm text-azul-noche/85">{CHEQUEO.nota} <span class="opacity-80">(Precio publicado en {CHEQUEO.fecha}.)</span></p>
+        </div>
+
+        <div class="revelar mt-6 flex flex-col gap-4 rounded-2xl bg-white p-5 ring-1 ring-azul/10 sm:flex-row sm:items-center sm:justify-between">
           <p class="text-sm text-tinta/75">Precios de referencia publicados en {PRECIOS_FECHA}, de mano de obra y solo para aires tipo split. Los equipos y casos distintos se cotizan aparte.</p>
           <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
             <a href="#reservar" class="rounded-full bg-azul px-6 py-3.5 text-center font-extrabold text-white transition hover:bg-azul-oscuro">Reservar una visita</a>
             <a href={enlaceWhatsApp('Hola, vi los precios en la web y quiero cotizar.')} class="rounded-full border-2 border-azul px-6 py-3.5 text-center font-extrabold text-azul transition hover:bg-azul hover:text-white">Preguntar por mi caso</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipos en venta (src/datos/equipos.ts) -->
+    <section id="equipos" class="mx-auto max-w-6xl px-5 py-20">
+      <div class="revelar max-w-2xl">
+        <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Equipos en venta</p>
+        <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Además de instalar, también vendemos.</h2>
+        <p class="mt-4 text-lg text-tinta/70">Calentadores, inversores y accesorios. Escríbenos para conocer el precio y la disponibilidad; si quieres, te lo instalamos.</p>
+      </div>
+      <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+        {EQUIPOS.map((e) => (
+          <li class="revelar flex">
+            <article class="flex w-full flex-col overflow-hidden rounded-2xl border border-azul/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <img src={e.foto} alt={e.alt} width="640" height="640" loading="lazy" class="aspect-square w-full object-cover" />
+              <div class="flex flex-1 flex-col p-4 sm:p-5">
+                <span class="w-fit rounded-full bg-hielo px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-azul sm:text-xs">{e.cat}</span>
+                <h3 class="mt-2 font-heading text-base font-extrabold leading-snug sm:text-lg">{e.nombre}</h3>
+                <p class="mt-1 line-clamp-3 text-[13px] text-tinta/70 sm:text-sm">{e.texto}</p>
+                <a href="#reservar" data-servicio="Compra de un equipo" data-detalle={`Quiero precio y disponibilidad de: ${e.nombre}`} class="mt-auto pt-4 text-sm font-extrabold text-azul underline-offset-4 hover:underline">Preguntar precio →</a>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+      <div class="revelar mt-8 flex flex-col gap-4 rounded-2xl bg-azul-noche p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+        <div><h3 class="font-heading text-xl font-extrabold">¿Buscas otro equipo?</h3><p class="text-white/75">Dinos cuál necesitas y te cotizamos.</p></div>
+        <a href="#reservar" data-servicio="Compra de un equipo" data-detalle="Busco este equipo: " class="rounded-full bg-amarillo px-6 py-3.5 text-center font-extrabold text-azul-noche transition hover:brightness-95">Pedir cotización</a>
+      </div>
+    </section>
+
+    <!-- Herramientas para el cliente -->
+    <section id="herramientas" class="bg-hielo py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="revelar max-w-2xl">
+          <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Antes de cotizar</p>
+          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Herramientas para decidir con información.</h2>
+          <p class="mt-4 text-lg text-tinta/70">Calcula qué aire necesitas, cuánto gasta y qué le puede pasar al tuyo. Son estimados orientativos: el técnico confirma en el sitio.</p>
+        </div>
+
+        <div class="mt-8 inline-flex max-w-full overflow-x-auto rounded-full bg-white p-1 ring-1 ring-azul/15" role="tablist" aria-label="Herramientas">
+          {[['btu', 'Calculadora de BTU'], ['consumo', '¿Cuánto gasta?'], ['diagnostico', 'Mi aire falla'], ['lista', 'Antes de cotizar']].map(([id, t], i) => (
+            <button type="button" role="tab" data-tab={`h-${id}`} aria-selected={i === 0 ? 'true' : 'false'} class="whitespace-nowrap rounded-full px-5 py-3 text-sm font-extrabold text-azul-oscuro transition aria-selected:bg-azul aria-selected:text-white">{t}</button>
+          ))}
+        </div>
+
+        <!-- Calculadora de BTU -->
+        <div data-panel="h-btu" class="mt-6 grid gap-5 lg:grid-cols-2">
+          <form id="f-btu" class="space-y-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7" novalidate>
+            <h3 class="font-heading text-xl font-extrabold">¿Qué aire necesita tu espacio?</h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label for="btu-area" class="mb-1.5 block text-sm font-bold">Área (m²)</label><input id="btu-area" type="number" min="4" max="300" step="0.5" inputmode="decimal" placeholder="Ej.: 20" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" /></div>
+              <div><label for="btu-personas" class="mb-1.5 block text-sm font-bold">Personas</label><input id="btu-personas" type="number" min="1" max="30" value="2" inputmode="numeric" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" /></div>
+            </div>
+            <div><label for="btu-espacio" class="mb-1.5 block text-sm font-bold">Tipo de espacio</label>
+              <select id="btu-espacio" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3">
+                <option value="0">Dormitorio, sala, comedor u oficina</option>
+                <option value="4000">Cocina o cocina abierta</option>
+              </select></div>
+            <div><label for="btu-sol" class="mb-1.5 block text-sm font-bold">Sol y calor del espacio</label>
+              <select id="btu-sol" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3">
+                <option value="0.9">Poco sol (sombra, sin ventanales)</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.15">Mucho sol (ventanales, techo de zinc o último piso)</option>
+              </select></div>
+            <div><label for="btu-equipos" class="mb-1.5 block text-sm font-bold">Equipos que dan calor <span class="font-normal text-tinta/60">(TV, computadoras, neveras)</span></label><input id="btu-equipos" type="number" min="0" max="20" value="1" inputmode="numeric" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" /></div>
+          </form>
+          <div id="r-btu" class="rounded-3xl bg-azul-noche p-5 text-white sm:p-7" aria-live="polite">
+            <p id="btu-vacio" class="text-white/75">Escribe el área de tu espacio y verás aquí el aire recomendado.</p>
+            <div id="btu-res" class="hidden">
+              <p class="text-sm font-bold uppercase tracking-widest text-amarillo">Aire recomendado</p>
+              <p class="mt-1 font-heading text-5xl font-extrabold"><span id="btu-rec">12,000</span> <span class="text-2xl">BTU</span></p>
+              <p id="btu-ton" class="mt-1 text-white/80"></p>
+              <p id="btu-est" class="mt-4 text-sm text-white/75"></p>
+              <p id="btu-aviso" class="mt-3 hidden rounded-xl bg-white/10 p-3 text-sm"></p>
+              <div class="mt-6 flex flex-col gap-2 sm:flex-row">
+                <a id="btu-cta" href="#reservar" data-servicio="Instalación de aires" data-detalle="" class="rounded-full bg-amarillo px-6 py-3.5 text-center font-extrabold text-azul-noche transition hover:brightness-95">Cotizar este aire</a>
+                <a href="#precios" class="rounded-full border border-white/30 px-6 py-3.5 text-center font-bold transition hover:bg-white/10">Ver tarifas de instalación</a>
+              </div>
+              <p class="mt-4 text-xs text-white/55">Regla de uso general: 600 BTU por m² más ajustes por personas, calor, cocina y equipos. No sustituye la visita técnica.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ¿Cuánto gasta? -->
+        <div data-panel="h-consumo" class="mt-6 grid gap-5 lg:grid-cols-2">
+          <form id="f-consumo" class="space-y-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7" novalidate>
+            <h3 class="font-heading text-xl font-extrabold">¿Cuánta electricidad gasta tu aire?</h3>
+            <div><label for="c-btu" class="mb-1.5 block text-sm font-bold">Capacidad del aire</label>
+              <select id="c-btu" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3">
+                <option value="9000">9,000 BTU</option><option value="12000" selected>12,000 BTU</option><option value="18000">18,000 BTU</option><option value="24000">24,000 BTU</option><option value="36000">36,000 BTU</option>
+              </select></div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label for="c-horas" class="mb-1.5 block text-sm font-bold">Horas por día</label><input id="c-horas" type="number" min="1" max="24" value="8" inputmode="numeric" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" /></div>
+              <div><label for="c-dias" class="mb-1.5 block text-sm font-bold">Días al mes</label><input id="c-dias" type="number" min="1" max="31" value="30" inputmode="numeric" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" /></div>
+            </div>
+            <div><label for="c-tarifa" class="mb-1.5 block text-sm font-bold">Precio del kWh (RD$) <span class="font-normal text-tinta/60">(míralo en tu factura)</span></label><input id="c-tarifa" type="number" min="1" step="0.1" inputmode="decimal" placeholder="Ej.: el de tu factura" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" /></div>
+          </form>
+          <div class="rounded-3xl bg-azul-noche p-5 text-white sm:p-7" aria-live="polite">
+            <p class="text-sm font-bold uppercase tracking-widest text-amarillo">Consumo estimado al mes</p>
+            <div class="mt-4 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-white/10 p-4"><p class="text-sm text-white/75">Aire convencional</p><p class="mt-1 font-heading text-2xl font-extrabold"><span id="c-conv-kwh">—</span> kWh</p><p id="c-conv-rd" class="text-sm text-amarillo"></p></div>
+              <div class="rounded-2xl bg-white/10 p-4"><p class="text-sm text-white/75">Aire inverter</p><p class="mt-1 font-heading text-2xl font-extrabold"><span id="c-inv-kwh">—</span> kWh</p><p id="c-inv-rd" class="text-sm text-amarillo"></p></div>
+            </div>
+            <p id="c-dif" class="mt-4 hidden rounded-xl bg-white/10 p-3 text-sm"></p>
+            <p class="mt-4 text-xs text-white/55">Estimado con consumos típicos (convencional ≈ 10 BTU por vatio, inverter ≈ 14). El gasto real varía según el equipo, el clima y cómo lo uses.</p>
+          </div>
+        </div>
+
+        <!-- Mi aire falla -->
+        <div data-panel="h-diagnostico" class="mt-6 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
+          <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7">
+            <h3 class="font-heading text-xl font-extrabold">¿Qué le pasa a tu aire?</h3>
+            <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Síntomas">
+              {SINTOMAS.map((si) => <button type="button" data-sintoma={si.id} aria-pressed="false" class="rounded-full border border-azul/20 px-4 py-2.5 text-sm font-bold text-azul-oscuro transition hover:border-azul aria-pressed:border-azul aria-pressed:bg-azul aria-pressed:text-white">{si.t}</button>)}
+            </div>
+          </div>
+          <div class="rounded-3xl bg-azul-noche p-5 text-white sm:p-7" aria-live="polite">
+            <p id="s-vacio" class="text-white/75">Elige un síntoma y verás las causas más comunes y qué servicio conviene pedir.</p>
+            {SINTOMAS.map((si) => (
+              <div data-resultado={si.id} class="hidden">
+                <p class="text-sm font-bold uppercase tracking-widest text-amarillo">Posibles causas: {si.t.toLowerCase()}</p>
+                <ul class="mt-3 space-y-2">{si.causas.map((c) => <li class="flex gap-2"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-amarillo"></span>{c}</li>)}</ul>
+                <p class="mt-4 text-sm text-white/75">Solo una revisión en el sitio confirma la causa real. El chequeo cuesta {rd(CHEQUEO.precio)} y {CHEQUEO.nota.toLowerCase()}</p>
+                <a href="#reservar" data-servicio={si.servicio} data-detalle={`Mi aire: ${si.t.toLowerCase()}.`} class="mt-5 inline-block rounded-full bg-amarillo px-6 py-3.5 font-extrabold text-azul-noche transition hover:brightness-95">Cotizar la revisión</a>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Antes de cotizar -->
+        <div data-panel="h-lista" class="mt-6 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+          <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-azul/10 sm:p-7">
+            <h3 class="font-heading text-xl font-extrabold">Ten esto a mano y cotizamos más rápido</h3>
+            <ol class="mt-4 space-y-4">
+              {listaPrevia.map(([t, d], i) => (
+                <li class="flex gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-amarillo font-heading font-extrabold text-azul-noche">{i + 1}</span><span><span class="block font-bold">{t}</span><span class="text-sm text-tinta/70">{d}</span></span></li>
+              ))}
+            </ol>
+          </div>
+          <div class="rounded-3xl bg-azul-noche p-5 text-white sm:p-7">
+            <h3 class="font-heading text-xl font-extrabold text-amarillo">Consejos del técnico</h3>
+            <ul class="mt-4 space-y-3 text-sm text-white/90">
+              <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>Haz la limpieza completa del sistema al menos cada dos años: evita daños serios en el equipo y en tu salud.</li>
+              <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>Deja siempre espacio alrededor de la unidad interior para que el aire circule bien y el mantenimiento sea de calidad.</li>
+              <li class="flex gap-2"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-amarillo"></span>Un buen servicio y uno barato no son lo mismo: pregunta qué incluye antes de decidir.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -355,8 +528,8 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           </fieldset>
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
-              <label for="fecha" class="mb-1.5 block text-sm font-bold">Día preferido</label>
-              <input id="fecha" name="fecha" type="date" min={hoyIso} required class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
+              <label for="fecha" class="mb-1.5 block text-sm font-bold">Día preferido <span class="font-normal text-tinta/60">(opcional)</span></label>
+              <input id="fecha" name="fecha" type="date" min={hoyIso} class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
             </div>
             <div>
               <label for="franja" class="mb-1.5 block text-sm font-bold">Franja</label>
@@ -509,8 +682,14 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       a.addEventListener('click', () => { servicio.value = a.dataset.servicio ?? ''; listo.classList.add('hidden'); }),
     );
 
+    // Botones de equipos, herramientas y diagnóstico: llevan servicio y detalle ya escritos al formulario.
+    const detalle = document.getElementById('detalle') as HTMLTextAreaElement;
+    document.querySelectorAll<HTMLElement>('[data-detalle]').forEach((a) =>
+      a.addEventListener('click', () => { if (a.dataset.detalle) detalle.value = a.dataset.detalle; if (a.dataset.servicio) servicio.value = a.dataset.servicio; listo.classList.add('hidden'); }),
+    );
+
     const fechaLarga = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' });
-    const CAMPOS: Record<string, string> = { servicio: 'el servicio', fecha: 'el día', sector: 'la ciudad y el sector', nombre: 'tu nombre', telefono: 'un teléfono válido (10 dígitos)' };
+    const CAMPOS: Record<string, string> = { servicio: 'el servicio', sector: 'la ciudad y el sector', nombre: 'tu nombre', telefono: 'un teléfono válido (10 dígitos)' };
     const marcar = (id: string, mal: boolean) => {
       const el = document.getElementById(id) as HTMLElement;
       el.classList.toggle('!border-red-500', mal);
@@ -537,7 +716,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         `Hola ${NEGOCIO.nombre}, quiero reservar una visita.`,
         `Servicio: ${v('servicio')}`,
         `Lugar: ${v('lugar')}`,
-        `Día: ${fechaLarga(v('fecha'))} (${v('franja').toLowerCase()})`,
+        `Día: ${v('fecha') ? fechaLarga(v('fecha')) + ' (' + v('franja').toLowerCase() + ')' : 'a coordinar (' + v('franja').toLowerCase() + ')'}`,
         `Ciudad y sector: ${v('sector')}`,
         `Nombre: ${v('nombre')}`,
         `Teléfono: ${v('telefono')}`,
@@ -589,15 +768,76 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     car.addEventListener('pointerup', (e) => { const dx = e.clientX - x0; if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1)); if (e.pointerType === 'touch') car.classList.remove('pausa'); });
     ir(0);
 
-    // Pestañas de precios.
-    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
-    const paneles = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
-    const mostrar = (id: string) => {
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
-      paneles.forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== id));
+    // Pestañas (precios: «p», herramientas: «h»).
+    const grupo = (pref: string, def: string) => {
+      const tabs = [...document.querySelectorAll<HTMLButtonElement>(`[data-tab^="${pref}-"]`)];
+      const paneles = [...document.querySelectorAll<HTMLElement>(`[data-panel^="${pref}-"]`)];
+      const mostrar = (id: string) => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+        paneles.forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== id));
+      };
+      tabs.forEach((t) => t.addEventListener('click', () => mostrar(t.dataset.tab!)));
+      mostrar(`${pref}-${def}`);
     };
-    tabs.forEach((t) => t.addEventListener('click', () => mostrar(t.dataset.tab!)));
-    mostrar('instalacion');
+    grupo('p', 'instalacion');
+    grupo('h', 'btu');
+
+    // Calculadora de BTU: 600 BTU por m² + 600 por persona extra (desde la 3.ª) + 400 por equipo que da calor + cocina, todo × factor de sol.
+    const num = (id: string) => parseFloat((document.getElementById(id) as HTMLInputElement).value);
+    const TAMANOS = [9000, 12000, 18000, 24000, 36000, 48000, 60000];
+    const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
+    const calcBtu = () => {
+      const area = num('btu-area'), personas = num('btu-personas') || 1, equipos = num('btu-equipos') || 0;
+      const vacio = document.getElementById('btu-vacio')!, res = document.getElementById('btu-res')!;
+      if (!(area >= 4)) { vacio.classList.remove('hidden'); res.classList.add('hidden'); return; }
+      const cocina = parseFloat((document.getElementById('btu-espacio') as HTMLSelectElement).value);
+      const sol = parseFloat((document.getElementById('btu-sol') as HTMLSelectElement).value);
+      const estimado = (area * 600 + Math.max(0, personas - 2) * 600 + equipos * 400 + cocina) * sol;
+      const rec = TAMANOS.find((t) => t * 1.05 >= estimado) ?? 60000;
+      vacio.classList.add('hidden'); res.classList.remove('hidden');
+      document.getElementById('btu-rec')!.textContent = fmt(rec);
+      document.getElementById('btu-ton')!.textContent = `≈ ${(rec / 12000).toLocaleString('es-DO', { maximumFractionDigits: 1 })} tonelada${rec === 12000 ? '' : 's'} de refrigeración`;
+      document.getElementById('btu-est')!.textContent = `Tu espacio necesita unos ${fmt(estimado)} BTU; se elige el tamaño comercial más cercano.`;
+      const aviso = document.getElementById('btu-aviso')!;
+      const grande = estimado > 36000;
+      aviso.classList.toggle('hidden', !grande);
+      if (grande) aviso.textContent = 'Para un espacio tan grande suele convenir más de un equipo o un sistema distinto. Cotiza con nosotros para evaluarlo.';
+      const cta = document.getElementById('btu-cta') as HTMLElement;
+      cta.dataset.detalle = `Quiero cotizar un aire de ${fmt(rec)} BTU (espacio de ${area} m², ${personas} persona${personas === 1 ? '' : 's'}).`;
+    };
+    ['btu-area', 'btu-personas', 'btu-equipos', 'btu-espacio', 'btu-sol'].forEach((id) => document.getElementById(id)?.addEventListener('input', calcBtu));
+    calcBtu();
+
+    // ¿Cuánto gasta?: vatios = BTU / EER (convencional ≈ 10, inverter ≈ 14); kWh = vatios × horas × días / 1000.
+    const calcConsumo = () => {
+      const btu = num('c-btu'), horas = num('c-horas'), dias = num('c-dias'), tarifa = num('c-tarifa');
+      if (!(horas > 0 && dias > 0)) return;
+      const kwh = (eer: number) => (btu / eer) * horas * dias / 1000;
+      const conv = kwh(10), inv = kwh(14);
+      document.getElementById('c-conv-kwh')!.textContent = fmt(conv);
+      document.getElementById('c-inv-kwh')!.textContent = fmt(inv);
+      const dif = document.getElementById('c-dif')!;
+      if (tarifa > 0) {
+        document.getElementById('c-conv-rd')!.textContent = `≈ RD$ ${fmt(conv * tarifa)} al mes`;
+        document.getElementById('c-inv-rd')!.textContent = `≈ RD$ ${fmt(inv * tarifa)} al mes`;
+        dif.classList.remove('hidden');
+        dif.textContent = `Con tu uso, un inverter podría ahorrarte unos RD$ ${fmt((conv - inv) * tarifa)} al mes frente a uno convencional.`;
+      } else {
+        document.getElementById('c-conv-rd')!.textContent = 'Escribe el precio del kWh para ver el costo';
+        document.getElementById('c-inv-rd')!.textContent = '';
+        dif.classList.add('hidden');
+      }
+    };
+    ['c-btu', 'c-horas', 'c-dias', 'c-tarifa'].forEach((id) => document.getElementById(id)?.addEventListener('input', calcConsumo));
+    calcConsumo();
+
+    // Mi aire falla: muestra las causas del síntoma elegido.
+    const botonesS = [...document.querySelectorAll<HTMLButtonElement>('[data-sintoma]')];
+    botonesS.forEach((b) => b.addEventListener('click', () => {
+      botonesS.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.getElementById('s-vacio')!.classList.add('hidden');
+      document.querySelectorAll<HTMLElement>('[data-resultado]').forEach((r) => r.classList.toggle('hidden', r.dataset.resultado !== b.dataset.sintoma));
+    }));
 
     // Menú móvil: se cierra al elegir un enlace.
     const menu = document.getElementById('menu-movil') as HTMLDetailsElement;

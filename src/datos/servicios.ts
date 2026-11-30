@@ -49,4 +49,4 @@ export const CATEGORIAS: Categoria[] = [
 ];
 
 export const SERVICIOS = CATEGORIAS.flatMap((c) => c.servicios);
-export const OPCIONES_RESERVA = [...SERVICIOS.map((s) => s.titulo), 'No estoy seguro / otro'];
+export const OPCIONES_RESERVA = [...SERVICIOS.map((s) => s.titulo), 'Compra de un equipo', 'No estoy seguro / otro'];

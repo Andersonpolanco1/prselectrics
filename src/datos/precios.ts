@@ -48,3 +48,7 @@ export const DESINSTALACION = {
 };
 
 export const rd = (n: number) => `RD$ ${n.toLocaleString('en-US')}`;
+
+// Chequeo (diagnóstico) de aires: flyers de noviembre de 2024 y enero de 2025 («solo RD$1,000 por chequeo; si vas a reparar
+// el equipo el chequeo no se paga»). Es MÁS VIEJO que las tarifas de octubre de 2026: POR CONFIRMAR que sigue vigente.
+export const CHEQUEO = { precio: 1000, nota: 'Si repara el equipo con nosotros, el chequeo no se cobra.', fecha: 'enero de 2025' };
