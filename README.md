@@ -3,6 +3,7 @@
 Página de una sola pantalla para **PRS Electrics Electricidad & Climatización S.R.L** (@prselectrics). Astro 7 + Tailwind 4, estática.
 
 - `npm run dev` / `npm run build` / `npm run preview`
+- **Páginas:** `/` (presentación y servicios; `src/pages/index.astro`) y `/precios/` (tarifas; `src/pages/precios.astro`). El encabezado, el pie y la barra móvil son componentes compartidos (`src/components/Encabezado.astro`, `Pie.astro`) y los comportamientos comunes están en `src/scripts/comun.ts`. Una página nueva usa esos tres y listo.
 - Todo lo del cliente está en `src/datos/negocio.ts`; los servicios en `src/datos/servicios.ts`.
 - **La reserva** es un formulario que arma el mensaje y abre WhatsApp (`wa.me/18098773377`) con los datos escritos. Sin servidor ni mensualidad.
 - **Logo: solo sobre superficies blancas.** El archivo original trae fondo blanco y su recorte a transparente no quedó limpio (bordes con ruido de JPG), así que se usa en el encabezado, la tarjeta de la portada y la caja blanca del pie. Para ponerlo en otro fondo hace falta el archivo vectorial (SVG/AI) del cliente.
