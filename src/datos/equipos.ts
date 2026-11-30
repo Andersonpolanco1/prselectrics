@@ -3,6 +3,7 @@
 export type Equipo = { id: string; cat: string; nombre: string; texto: string; foto: string; alt: string };
 
 export const EQUIPOS: Equipo[] = [
+  { id: 'aire-inverter', cat: 'Aires', nombre: 'Aires acondicionados inverter', texto: 'Mini split inverter nuevo con kit de instalación. Pregunta por capacidades y marcas disponibles.', foto: '/img/equipos/aire-inverter.webp', alt: 'Aire acondicionado mini split inverter nuevo con su unidad exterior y kit de tubería' },
   { id: 'calentador-paso', cat: 'Calentadores', nombre: 'Calentador eléctrico de paso', texto: 'Agua caliente al instante, con pantalla digital de temperatura.', foto: '/img/equipos/calentador-paso.webp', alt: 'Calentador eléctrico de paso EcoHeat con pantalla digital' },
   { id: 'calentador-gas', cat: 'Calentadores', nombre: 'Calentador a gas Lorenzetti LZ 750 BP', texto: 'Calentador a gas de paso, el más buscado de su línea.', foto: '/img/equipos/calentador-gas.webp', alt: 'Calentador de gas Lorenzetti LZ 750 BP instalado' },
   { id: 'calentador-tanque', cat: 'Calentadores', nombre: 'Calentador eléctrico de tanque', texto: 'Tanque con filtro, válvulas y tubería, instalados completos.', foto: '/img/equipos/calentador-tanque.webp', alt: 'Calentador eléctrico de tanque instalado con filtro y válvulas' },

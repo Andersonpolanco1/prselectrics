@@ -12,6 +12,10 @@ Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirma
 
 ## Por confirmar con el cliente (no vienen de Instagram)
 
+- [ ] **Promociones:** en 300 publicaciones (2022-2026) el dueño no publica descuentos ni ofertas con fecha, así que la sección está vacía (`src/datos/promociones.ts`) y no se ve. Ideas a proponerle: «mudanza de aire» (desinstalar + instalar + mantener; en enero de 2024 lo publicó a RD$5,500, precio viejo) y mantener visible el chequeo de RD$1,000. Una rifa de septiembre de 2026 fue solo para seguidores.
+- [ ] **Equipos en venta** (`src/datos/equipos.ts`): salen de sus reels y de un flyer de 2022 (aire Milexus inverter de 12,000 BTU a RD$27,000 con instalación básica; precio viejo, no se publica). Confirmar catálogo, marcas y disponibilidad.
+- [ ] **Herramientas:** la calculadora de BTU usa 600 BTU por m² más ajustes (regla de uso general); el consumo usa EER 10 (convencional) y 14 (inverter). Son orientativos. El chequeo de RD$1,000 es de 2024-2025: confirmar vigencia.
+
 - [ ] **Precios** (`src/datos/precios.ts`): salen de sus reels del 4 y 6 de octubre de 2026 (instalación de 12,000 BTU, mantenimiento por capacidad y desinstalación). Confirmar que siguen vigentes; si cambian, se editan solo ahí.
 - [ ] **Garantía «si no te gusta, te devolvemos el dinero»**: es palabra del dueño en un reel del 6 de octubre. Confirmar condiciones (plazo, qué cubre) antes de publicarla.
 - [ ] **Fotos** (`public/img/hero` y `public/img/trabajos`): son fotos de su Instagram. Confirmar que autoriza usarlas y, mejor, pedirle fotos originales y horizontales de sus trabajos (y una de él o su equipo con uniforme) para el carrusel.

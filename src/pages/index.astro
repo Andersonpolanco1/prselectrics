@@ -7,6 +7,7 @@ import { RESULTADOS, PROVISIONAL } from '../datos/resultados';
 import { REDES } from '../datos/redes';
 import { INSTALACION, MANTENIMIENTO, DESINSTALACION, PRECIOS_FECHA, CHEQUEO, rd } from '../datos/precios';
 import { EQUIPOS } from '../datos/equipos';
+import { PROMOCIONES } from '../datos/promociones';
 
 const wa = enlaceWhatsApp('Hola, necesito ayuda con una urgencia.');
 const waGeneral = enlaceWhatsApp('Hola, quiero información de sus servicios.');
@@ -177,6 +178,24 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         </section>
       );
     })()}
+
+    <!-- Promociones: vacía hasta que haya una real (src/datos/promociones.ts) -->
+    {PROMOCIONES.length > 0 && (
+      <section id="promociones" class="bg-amarillo" aria-label="Promociones">
+        <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 md:flex-row md:items-stretch">
+          {PROMOCIONES.map((p) => (
+            <article data-hasta={p.hasta} class="promo flex flex-1 flex-col justify-between gap-4 rounded-2xl bg-azul-noche p-6 text-white sm:flex-row sm:items-center">
+              <div>
+                {p.etiqueta && <span class="rounded-full bg-amarillo px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-azul-noche">{p.etiqueta}</span>}
+                <h3 class="mt-2 font-heading text-xl font-extrabold">{p.titulo}</h3>
+                <p class="mt-1 text-white/80">{p.texto}</p>
+              </div>
+              <a href="#reservar" data-servicio="No estoy seguro / otro" data-detalle={p.detalle} class="shrink-0 rounded-full bg-amarillo px-6 py-3.5 text-center font-extrabold text-azul-noche transition hover:brightness-95">Aprovechar</a>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
     <!-- Servicios -->
     <section id="servicios" class="mx-auto max-w-6xl px-5 py-20">
@@ -838,6 +857,10 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       document.getElementById('s-vacio')!.classList.add('hidden');
       document.querySelectorAll<HTMLElement>('[data-resultado]').forEach((r) => r.classList.toggle('hidden', r.dataset.resultado !== b.dataset.sintoma));
     }));
+
+    // Promociones con fecha: se ocultan solas al vencer.
+    document.querySelectorAll<HTMLElement>('.promo[data-hasta]').forEach((p) => { if (new Date(p.dataset.hasta + 'T23:59:59') < new Date()) p.remove(); });
+    const secPromo = document.getElementById('promociones'); if (secPromo && !secPromo.querySelector('.promo')) secPromo.remove();
 
     // Menú móvil: se cierra al elegir un enlace.
     const menu = document.getElementById('menu-movil') as HTMLDetailsElement;
