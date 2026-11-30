@@ -11,10 +11,12 @@ Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirma
 
 ## Por confirmar con el cliente (no vienen de Instagram)
 
+- [ ] **Otras redes** (Facebook, TikTok…): hoy solo están Instagram y WhatsApp. Si tiene más, poner el enlace en `negocio.ts` (`facebook`) y aparecen solas en el menú, el cierre y el pie. Para TikTok u otra, agregarla en `src/datos/redes.ts`.
+
 - [ ] Teléfono de llamadas, correo, dirección (no tienen local físico) y horario (`negocio.ts`: se muestran solo si se llenan).
 - [ ] Confirmar que 18098773377 es el WhatsApp que quieren para reservas (sale del enlace wa.link de su bio).
 - [ ] Fotos reales de trabajos (antes y después) → `negocio.fotos`.
-- [ ] **⚠ Cifras provisionales** (`src/datos/resultados.ts`): servicios realizados (+600), clientes (+400) y servicios por categoría están INVENTADOS para el diseño. Pedirle los reales al dueño, corregirlos y poner `PROVISIONAL = false` (mientras sea true la web lleva `noindex` y el build avisa). Los +5.800 seguidores sí son reales de Instagram (29-nov-2026).
+- [ ] **⚠ Cifras provisionales** (`src/datos/resultados.ts`): servicios realizados (+600), clientes (+400) y servicios por categoría están INVENTADOS para el diseño. Pedirle los reales al dueño, corregirlos y poner `PROVISIONAL = false` (mientras sea true la web lleva `noindex` y el build avisa). Ya no se menciona el número de seguidores.
 - [ ] Años de experiencia, garantía, marcas y licencia: no se afirma nada hasta que lo confirmen.
 - [ ] Que el dueño revise y tache lo que no hace en `servicios.ts` (4 categorías). Vienen de su bio y sus reels, pero los sub-ítems (p. ej. «Fallas eléctricas y electrónicas del aire», «Revisión de la instalación» de gas, «Para casas, edificios y negocios») no están verificados.
 - [ ] Confirmar los pasos de «Cómo funciona» (confirmación por WhatsApp, visita de un técnico) y las respuestas de las preguntas frecuentes.

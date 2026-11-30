@@ -4,6 +4,7 @@ import Icono from '../components/Icono.astro';
 import { NEGOCIO, enlaceWhatsApp } from '../datos/negocio';
 import { CATEGORIAS, OPCIONES_RESERVA } from '../datos/servicios';
 import { RESULTADOS, PROVISIONAL } from '../datos/resultados';
+import { REDES } from '../datos/redes';
 
 const wa = enlaceWhatsApp('Hola, necesito ayuda con una urgencia.');
 const waGeneral = enlaceWhatsApp('Hola, quiero información de sus servicios.');
@@ -49,6 +50,9 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         <nav class="absolute right-0 top-14 w-64 rounded-2xl border border-azul/10 bg-white p-2 shadow-2xl" aria-label="Menú">
           {[['#servicios','Servicios'],['#como-funciona','Cómo funciona'],['#trabajos','Trabajos'],['#preguntas','Preguntas']].map(([h,t]) => <a href={h} class="block rounded-xl px-4 py-3.5 text-base font-bold text-azul-oscuro active:bg-hielo">{t}</a>)}
           <a href="#reservar" class="mt-1 block rounded-xl bg-amarillo px-4 py-3.5 text-center text-base font-extrabold text-azul-noche">Reservar visita</a>
+          <div class="mt-2 flex justify-center gap-2 border-t border-azul/10 pt-3">
+            {REDES.map((r) => <a href={r.enlace} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-full bg-hielo text-azul"><Icono paths={r.icono} class="size-5" /></a>)}
+          </div>
         </nav>
       </details>
     </div>
@@ -100,12 +104,12 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       </ul>
     </section>
 
-    <!-- Resultados: servicios y clientes son PROVISIONALES (src/datos/resultados.ts); los seguidores son reales de Instagram -->
+    <!-- Resultados: servicios y clientes son PROVISIONALES (src/datos/resultados.ts); las 7 especialidades salen de su bio -->
     {(() => {
       const cifras = [
         { n: RESULTADOS.servicios, t: 'servicios realizados' },
         { n: RESULTADOS.clientes, t: 'clientes atendidos' },
-        { n: NEGOCIO.seguidores, t: 'personas nos siguen en Instagram' },
+        { n: 7, t: 'especialidades en un solo equipo' },
       ];
       return (
         <section class="bg-azul text-white" aria-label="Resultados">
@@ -327,6 +331,10 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           <a href={waGeneral} class="rounded-full border border-white/40 px-7 py-3.5 font-bold transition hover:bg-white/10">Hablar por WhatsApp</a>
         </div>
       </div>
+      <div class="mx-auto mt-8 flex max-w-6xl items-center gap-3 px-5 text-sm font-semibold text-white/85">
+        <span>Síguenos en</span>
+        {REDES.filter((r) => r.id !== 'whatsapp').map((r) => <a href={r.enlace} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 font-bold text-white ring-1 ring-white/25 transition hover:bg-amarillo hover:text-azul-noche"><Icono paths={r.icono} class="size-5" />{r.texto}</a>)}
+      </div>
     </section>
   </main>
 
@@ -335,6 +343,10 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       <div>
         <img src="/logo-recortado.png" alt="PRS Electrics" class="h-14 w-auto rounded-lg bg-white p-1.5" width="912" height="725" />
         <p class="mt-4 text-sm">{NEGOCIO.nombreLegal}</p>
+        <div class="mt-4 flex gap-2.5">
+          {REDES.map((r) => <a href={r.enlace} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-amarillo hover:text-azul-noche"><Icono paths={r.icono} class="size-5" /></a>)}
+        </div>
+        <p class="mt-2 text-sm"><a class="hover:text-amarillo" href={NEGOCIO.instagram} target="_blank" rel="noopener">{NEGOCIO.instagramUsuario}</a></p>
       </div>
       <div class="text-sm">
         <p class="font-bold text-white">Contacto</p>
@@ -342,7 +354,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           <li><a class="hover:text-amarillo" href={waGeneral}>WhatsApp</a></li>
           {NEGOCIO.telefono && <li><a class="hover:text-amarillo" href={`tel:${NEGOCIO.telefono}`}>{NEGOCIO.telefono}</a></li>}
           {NEGOCIO.correo && <li><a class="hover:text-amarillo" href={`mailto:${NEGOCIO.correo}`}>{NEGOCIO.correo}</a></li>}
-          <li><a class="hover:text-amarillo" href={NEGOCIO.instagram} target="_blank" rel="noopener">Instagram {NEGOCIO.instagramUsuario}</a></li>
+          
           {NEGOCIO.zona && <li>{NEGOCIO.zona}</li>}
         </ul>
       </div>
