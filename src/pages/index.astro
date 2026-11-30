@@ -47,8 +47,6 @@ const preguntas = [
   { p: '¿Las opiniones de la web son reales?', r: 'Sí. Cada reseña la escribe el propio cliente con un enlace personal que enviamos al terminar su servicio. Nosotros solo decidimos si se publica; no podemos editar lo que dice.' },
   { p: '¿Qué marcas de aire acondicionado atienden?', r: 'Trabajamos con los equipos más comunes del mercado. Cuéntanos la marca y el modelo en el formulario y te confirmamos.' },
 ];
-const hoy = new Date();
-const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 ---
 <Base
   noindex={PROVISIONAL}
@@ -359,7 +357,8 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
               <label for="fecha" class="mb-1.5 block text-sm font-bold">Día preferido <span class="font-normal text-tinta/60">(opcional)</span></label>
-              <input id="fecha" name="fecha" type="date" min={hoyIso} class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
+              <input id="fecha" name="fecha" type="date" aria-describedby="fecha-ayuda" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
+              <p id="fecha-ayuda" class="mt-1.5 text-xs text-tinta/60">Desde mañana. Para algo urgente usa <a href={wa} target="_blank" rel="noopener" class="font-bold text-azul underline underline-offset-2">Escribir urgencia</a>.</p>
             </div>
             <div>
               <label for="franja" class="mb-1.5 block text-sm font-bold">Franja</label>
@@ -839,6 +838,13 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       setTimeout(() => (el as HTMLInputElement).focus?.({ preventScroll: true }), 350);
     }));
 
+    // El día de la visita es desde mañana (nunca el mismo día). Se calcula aquí, en vivo y con la hora de República Dominicana (UTC-4, sin horario de verano),
+    // porque la página es estática y un valor fijado al compilar quedaría desactualizado.
+    const manana = () => { const d = new Date(Date.now() - 4 * 3600e3); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+    const fechaEl = document.getElementById('fecha') as HTMLInputElement;
+    const fijarMinimo = () => { fechaEl.min = manana(); };
+    fijarMinimo();
+    fechaEl.addEventListener('focus', fijarMinimo);
     let ultimoTexto = '';
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -857,6 +863,13 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         const el = pend[0].campo();
         el.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
         setTimeout(() => (el as HTMLInputElement).focus?.({ preventScroll: true }), 350);
+        return;
+      }
+      if (fechaEl.value && fechaEl.value < manana()) {
+        error.textContent = 'El día de la visita debe ser desde mañana. Si es una urgencia, usa «Escribir urgencia» o llámanos.';
+        abrir(errorCaja, true);
+        fechaEl.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(() => fechaEl.focus({ preventScroll: true }), 350);
         return;
       }
       abrir(errorCaja, false);
