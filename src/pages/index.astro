@@ -472,52 +472,64 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
           </div>
           <div>
             <label for="sector" class="mb-1.5 block text-sm font-bold">Ciudad y sector</label>
-            <input id="sector" name="sector" type="text" required autocomplete="street-address" placeholder="Ej.: Baní, Villa Sombrero" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
+            <input id="sector" name="sector" type="text" required autocomplete="street-address" placeholder="Ej.: Naco, Santo Domingo" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
           </div>
           <div>
             <label for="referencia" class="mb-1.5 block text-sm font-bold">Punto de referencia <span class="font-normal text-tinta/60">(opcional)</span></label>
-            <input id="referencia" name="referencia" type="text" placeholder="Ej.: frente al colmado Y, al lado de la farmacia X" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
+            <textarea id="referencia" name="referencia" rows="2" style="min-height:4.25rem" placeholder="Ej.: Av. Tiradentes esq. Gustavo Mejía Ricart, frente al colmado, edificio azul, 3er piso" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3"></textarea>
           </div>
           <fieldset id="ubicacion">
-            <legend class="mb-1.5 text-sm font-bold">Ubicación en el mapa <span class="font-normal text-tinta/60">(opcional; ayuda al técnico a llegar)</span></legend>
-            <p class="mb-2 text-xs text-tinta/60">Abre el mapa, toca el lugar exacto y confirma. El técnico recibe un enlace de Google Maps.</p>
-            <div class="grid gap-2 sm:grid-cols-2">
-              <button type="button" id="ubic-mapa-btn" class="flex min-h-12 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-bold transition duration-200 active:scale-[.98] border-azul bg-azul text-white hover:bg-azul-oscuro"><Icono paths={['M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z', 'M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z']} class="size-5" />Elegir en el mapa</button>
-              <button type="button" id="ubic-enlace-btn" aria-expanded="false" class="flex min-h-12 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-bold transition duration-200 active:scale-[.98] border-azul/20 bg-white text-azul-oscuro hover:border-azul"><Icono paths={['M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71', 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71']} class="size-5" />Pegar enlace de Google Maps</button>
-            </div>
-            <div id="ubic-enlace-caja" class="plegable !m-0" data-abierto="false" inert>
-              <div class="plegable-in"><div class="pt-3">
-                <label for="ubic-enlace" class="sr-only">Enlace de Google Maps</label>
-                <input id="ubic-enlace" type="url" inputmode="url" autocomplete="off" placeholder="Pega aquí el enlace de Google Maps" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
-                <p class="mt-2 text-xs text-tinta/60"><a href="https://www.google.com/maps" target="_blank" rel="noopener" class="font-bold text-azul underline underline-offset-2">Abre Google Maps</a>, busca el lugar, toca «Compartir», copia el enlace y pégalo aquí.</p>
-              </div></div>
+            <legend class="mb-1 text-sm font-bold">Ubicación en el mapa <span class="font-normal text-tinta/60">(opcional)</span></legend>
+            <p class="mb-2 text-xs text-tinta/60">Marca el lugar exacto para que el técnico llegue más fácil. Puedes enviar sin hacerlo.</p>
+            <div id="ubic-btn-caja" class="plegable !m-0" data-abierto="true">
+              <div class="plegable-in">
+                <button type="button" id="ubic-mapa-btn" class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-azul bg-white px-4 text-sm font-bold text-azul transition duration-200 hover:bg-azul hover:text-white active:scale-[.98]"><Icono paths={['M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z', 'M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z']} class="size-5" />Elegir ubicación en el mapa</button>
+              </div>
             </div>
             <div id="ubic-ok-caja" class="plegable !m-0" data-abierto="false" inert>
-              <div class="plegable-in"><div class="pt-3">
-                <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-3 ring-2 ring-azul">
-                  <p class="flex items-center gap-2 text-sm font-bold text-azul-oscuro"><span class="grid size-6 place-items-center rounded-full bg-azul text-white"><Icono paths={['M5 12l5 5L20 7']} class="size-4" /></span><span id="ubic-ok-texto">Ubicación añadida</span></p>
-                  <span class="flex items-center gap-3 text-sm"><a id="ubic-ver" href="#" target="_blank" rel="noopener" class="font-bold text-azul underline underline-offset-2">Ver en el mapa</a><button type="button" id="ubic-cambiar" class="font-bold text-azul underline underline-offset-2">Cambiar</button><button type="button" id="ubic-quitar" class="font-bold text-tinta/60 underline underline-offset-2 hover:text-red-600">Quitar</button></span>
+              <div class="plegable-in">
+                <div class="overflow-hidden rounded-2xl bg-white ring-2 ring-azul">
+                  <div id="ubic-mini" class="h-36 w-full bg-hielo" aria-hidden="true"></div>
+                  <div class="flex flex-wrap items-center justify-between gap-3 p-3">
+                    <p class="flex items-center gap-2 text-sm font-bold text-azul-oscuro"><span class="grid size-6 place-items-center rounded-full bg-azul text-white"><Icono paths={['M5 12l5 5L20 7']} class="size-4" /></span><span id="ubic-ok-texto">Ubicación elegida</span></p>
+                    <span class="flex gap-2"><button type="button" id="ubic-cambiar" class="rounded-full border border-azul/30 px-4 py-2 text-sm font-bold text-azul transition hover:bg-azul hover:text-white active:scale-95">Cambiar</button><button type="button" id="ubic-quitar" class="rounded-full px-4 py-2 text-sm font-bold text-tinta/60 transition hover:bg-red-50 hover:text-red-600 active:scale-95">Quitar</button></span>
+                  </div>
                 </div>
-              </div></div>
-            </div>
-            <div id="ubic-error-caja" class="plegable !m-0" data-abierto="false" inert>
-              <div class="plegable-in"><p id="ubic-error" class="mt-3 rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p></div>
+              </div>
             </div>
             <p class="mt-2 text-xs text-tinta/60">Tu ubicación solo se incluye en el mensaje que tú envías por WhatsApp.</p>
           </fieldset>
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
               <label for="nombre" class="mb-1.5 block text-sm font-bold">Tu nombre</label>
-              <input id="nombre" name="nombre" type="text" required autocomplete="name" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
+              <input id="nombre" name="nombre" type="text" required autocomplete="name" placeholder="Ej.: María Rodríguez" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
             </div>
             <div>
               <label for="telefono" class="mb-1.5 block text-sm font-bold">Tu teléfono</label>
-              <input id="telefono" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="809 000 0000" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
+              <input id="telefono" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Ej.: 809 555 0123" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3" />
             </div>
           </div>
           <div>
             <label for="detalle" class="mb-1.5 block text-sm font-bold">Cuéntanos el problema <span class="font-normal text-tinta/60">(opcional)</span></label>
-            <textarea id="detalle" name="detalle" rows="3" placeholder="Ej.: mini split de 12.000 BTU que no enfría" class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3"></textarea>
+            <textarea id="detalle" name="detalle" rows="3" placeholder="Ej.: Mi mini split de 12,000 BTU en la sala no enfría y gotea. Es en un segundo piso." class="w-full rounded-xl border border-azul/20 bg-white px-4 py-3"></textarea>
+          </div>
+          <div id="progreso" class="rounded-2xl bg-white p-4 ring-1 ring-azul/15" aria-live="polite">
+            <div class="flex items-center justify-between gap-3">
+              <p id="progreso-texto" class="text-sm font-bold text-azul-oscuro">Te faltan 5 datos para enviar</p>
+              <span id="progreso-num" class="shrink-0 text-xs font-bold text-tinta/60">0 de 5</span>
+            </div>
+            <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-azul/10"><div id="progreso-barra" class="h-full w-0 rounded-full bg-azul transition-[width] duration-500 ease-out"></div></div>
+            <div id="faltan-caja" class="plegable !m-0" data-abierto="true">
+              <div class="plegable-in">
+                <ul id="faltan" class="mt-3 space-y-1">
+                  <li data-req="categoria"><button type="button" data-ir="categoria" class="flex w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left text-sm transition hover:bg-hielo"><span class="chk"></span><span class="txt font-semibold">Tipo de servicio</span></button></li>
+                  <li data-req="servicio"><button type="button" data-ir="servicio" class="flex w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left text-sm transition hover:bg-hielo"><span class="chk"></span><span class="txt font-semibold">Al menos un servicio</span></button></li>
+                  <li data-req="sector"><button type="button" data-ir="sector" class="flex w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left text-sm transition hover:bg-hielo"><span class="chk"></span><span class="txt font-semibold">Ciudad y sector</span></button></li>
+                  <li data-req="nombre"><button type="button" data-ir="nombre" class="flex w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left text-sm transition hover:bg-hielo"><span class="chk"></span><span class="txt font-semibold">Tu nombre</span></button></li>
+                  <li data-req="telefono"><button type="button" data-ir="telefono" class="flex w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left text-sm transition hover:bg-hielo"><span class="chk"></span><span class="txt font-semibold">Tu teléfono (10 dígitos)</span></button></li>
+                </ul>
+              </div>
+            </div>
           </div>
           <div id="error-caja" class="plegable !m-0" data-abierto="false" inert><div class="plegable-in"><div class="pb-5"><p id="error" class="rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p></div></div></div>
           <div id="listo-caja" class="plegable !m-0" data-abierto="false" inert><div class="plegable-in"><div class="pb-5"><div id="listo" class="rounded-xl bg-white p-4 text-sm ring-2 ring-azul" role="status">
@@ -525,8 +537,8 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
             <p class="mt-1 text-tinta/75">Pulsa <strong>enviar</strong> allá para que la recibamos. ¿No se abrió?</p>
             <div class="mt-3 flex flex-wrap gap-2"><a id="reabrir" href="#" target="_blank" rel="noopener" class="rounded-full bg-azul px-4 py-2 font-bold text-white">Abrir WhatsApp</a><button id="copiar" type="button" class="rounded-full border border-azul/30 px-4 py-2 font-bold text-azul">Copiar mensaje</button></div>
           </div></div></div></div>
-          <button id="enviar" type="submit" class="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-azul px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-azul/25 transition hover:bg-azul-oscuro active:scale-[.98] disabled:opacity-70">
-            <span id="enviar-icono" class="contents"><Icono paths={['M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z']} class="size-5" /></span><svg id="enviar-giro" class="hidden size-5 animate-spin motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" /></svg> <span id="enviar-texto">Enviar por WhatsApp</span>
+          <button id="enviar" type="submit" data-listo="false" aria-disabled="true" class="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-azul px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-azul/25 transition hover:bg-azul-oscuro active:scale-[.98] disabled:opacity-70">
+            <span id="enviar-icono" class="contents"><Icono paths={['M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z']} class="size-5" /></span><svg id="enviar-giro" class="hidden size-5 animate-spin motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" /></svg> <span id="enviar-texto">Completa 5 datos para enviar</span>
           </button>
           <p class="text-center text-xs text-tinta/60">No pedimos pago para reservar. Tus datos solo se usan para coordinar la visita.</p>
         </form>
@@ -603,7 +615,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       </div>
       <form id="mapa-buscar" class="flex gap-2 px-4 pt-3 sm:px-5" role="search">
         <label for="mapa-q" class="sr-only">Buscar un lugar o dirección</label>
-        <input id="mapa-q" type="search" placeholder="Busca tu sector, calle o comercio" autocomplete="off" class="min-w-0 flex-1 rounded-xl border border-azul/20 bg-white px-4 py-3" />
+        <input id="mapa-q" type="search" placeholder="Ej.: Piantini" autocomplete="off" class="min-w-0 flex-1 rounded-xl border border-azul/20 bg-white px-4 py-3" />
         <button type="submit" class="rounded-xl bg-azul px-5 font-bold text-white transition hover:bg-azul-oscuro active:scale-95">Buscar</button>
       </form>
       <div class="relative px-4 sm:px-5">
@@ -662,6 +674,7 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       verCategoria(cat);
       checks.forEach((c) => (c.checked = false));
       cajas.forEach((c) => (c.checked = true));
+      form.dispatchEvent(new Event('change', { bubbles: true }));
     };
 
     // «Reservar este servicio» preselecciona el servicio.
@@ -683,7 +696,6 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     if (q.has('servicio') || q.has('detalle')) history.replaceState(null, '', location.pathname + location.hash);
 
     const fechaLarga = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' });
-    const CAMPOS: Record<string, string> = { sector: 'la ciudad y el sector', nombre: 'tu nombre', telefono: 'un teléfono válido (10 dígitos)' };
     const marcar = (id: string, mal: boolean) => {
       const el = document.getElementById(id) as HTMLElement;
       el.classList.toggle('!border-red-500', mal);
@@ -691,38 +703,13 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       el.setAttribute('aria-invalid', String(mal));
       if (mal) { el.classList.remove('sacudir'); void el.offsetWidth; el.classList.add('sacudir'); }
     };
-    Object.keys(CAMPOS).forEach((id) => document.getElementById(id)?.addEventListener('input', () => { marcar(id, false); abrir(errorCaja, false); }));
-
-    // Ubicación (opcional): la actual del teléfono o un enlace de Google Maps; va al mensaje de WhatsApp como enlace.
-    let ubicacion = '';
-    const uEnlaceBtn = document.getElementById('ubic-enlace-btn') as HTMLButtonElement;
-    const uEnlaceCaja = document.getElementById('ubic-enlace-caja') as HTMLElement;
-    const uEnlace = document.getElementById('ubic-enlace') as HTMLInputElement;
-    const uOkCaja = document.getElementById('ubic-ok-caja') as HTMLElement;
-    const uErrCaja = document.getElementById('ubic-error-caja') as HTMLElement;
-    const uErr = document.getElementById('ubic-error') as HTMLElement;
-    // Coordenadas de un enlace de Google Maps (si las trae): @lat,lng · !3dLAT!4dLNG · parámetros q, ll, query o center.
-    // Los enlaces cortos (maps.app.goo.gl) no se pueden resolver desde el navegador: van tal cual en el mensaje.
-    const coordsDe = (url: string): { lat: number; lng: number } | null => {
-      const m = url.match(/@(-?[0-9.]+),(-?[0-9.]+)/) || url.match(/!3d(-?[0-9.]+)!4d(-?[0-9.]+)/);
-      if (m) return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
-      try {
-        const u = new URL(url);
-        for (const k of ['q', 'll', 'query', 'center']) {
-          const v = u.searchParams.get(k);
-          if (!v) continue;
-          const [a, b] = v.split(',').map(Number);
-          if (Number.isFinite(a) && Number.isFinite(b)) return { lat: a, lng: b };
-        }
-      } catch { /* enlace inválido */ }
-      return null;
-    };
-    let ubicCoords: { lat: number; lng: number } | null = null;
     const NL = String.fromCharCode(10);
-    // Con coordenadas, el mensaje lleva un enlace para cada app de mapas (Google, Apple y Waze) y las coordenadas en texto,
-    // que sirven en cualquier mapa; sin coordenadas (enlace corto pegado), va el enlace tal cual.
+
+    // ---- Ubicación (opcional): se elige en un mapa (Leaflet + OpenStreetMap, sin claves) ----
+    // Va al mensaje con enlaces para Google Maps, Apple Maps y Waze y las coordenadas en texto. El mapa y su miniatura se cargan al usarlos.
+    let ubicCoords: { lat: number; lng: number } | null = null;
     const bloqueUbicacion = () => {
-      if (!ubicCoords) return 'Ubicación: ' + ubicacion;
+      if (!ubicCoords) return '';
       const c = ubicCoords.lat.toFixed(6) + ',' + ubicCoords.lng.toFixed(6);
       return [
         'Ubicación (ábrela en tu app de mapas):',
@@ -732,38 +719,9 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
         '• Coordenadas: ' + ubicCoords.lat.toFixed(6) + ', ' + ubicCoords.lng.toFixed(6),
       ].join(NL);
     };
-    const fijarUbicacion = (url: string, texto: string, coords?: { lat: number; lng: number }) => {
-      ubicacion = url;
-      ubicCoords = coords ?? coordsDe(url);
-      document.getElementById('ubic-ok-texto')!.textContent = texto;
-      (document.getElementById('ubic-ver') as HTMLAnchorElement).href = url;
-      abrir(uErrCaja, false);
-      abrir(uOkCaja, true);
-    };
-    const errorUbicacion = (msg: string) => { uErr.textContent = msg; abrir(uErrCaja, true); };
-    const quitarUbicacion = () => { ubicacion = ''; ubicCoords = null; uEnlace.value = ''; abrir(uOkCaja, false); abrir(uErrCaja, false); };
-    document.getElementById('ubic-quitar')!.addEventListener('click', quitarUbicacion);
-    uEnlaceBtn.addEventListener('click', () => {
-      const abierto = uEnlaceCaja.dataset.abierto !== 'true';
-      abrir(uEnlaceCaja, abierto);
-      uEnlaceBtn.setAttribute('aria-expanded', String(abierto));
-      if (abierto) setTimeout(() => uEnlace.focus(), 300);
-    });
-    // Acepta enlaces de Google Maps: google.com/maps, maps.google.*, maps.app.goo.gl y goo.gl/maps.
-    const esEnlaceMaps = (txt: string) => {
-      try {
-        const u = new URL(txt.trim());
-        const h = u.hostname.replace('www.', '');
-        return (h.startsWith('google.') && u.pathname.startsWith('/maps')) || (h.startsWith('maps.google.')) || h === 'maps.app.goo.gl' || (h === 'goo.gl' && u.pathname.startsWith('/maps'));
-      } catch { return false; }
-    };
-    uEnlace.addEventListener('input', () => {
-      const t = uEnlace.value.trim();
-      if (!t) { quitarUbicacion(); return; }
-      if (esEnlaceMaps(t)) fijarUbicacion(t, 'Enlace de Google Maps añadido');
-      else { ubicacion = ''; ubicCoords = null; abrir(uOkCaja, false); errorUbicacion('Ese enlace no parece de Google Maps. Cópialo con «Compartir» en Google Maps.'); }
-    });
-    // Selector de ubicación en un mapa (Leaflet + OpenStreetMap, sin claves). Se carga solo al abrirlo.
+    const uBtnCaja = document.getElementById('ubic-btn-caja') as HTMLElement;
+    const uOkCaja = document.getElementById('ubic-ok-caja') as HTMLElement;
+    const miniEl = document.getElementById('ubic-mini') as HTMLElement;
     const dlg = document.getElementById('dlg-mapa') as HTMLDialogElement;
     const mapaEl = document.getElementById('mapa') as HTMLElement;
     const mConfirmar = document.getElementById('mapa-confirmar') as HTMLButtonElement;
@@ -771,14 +729,22 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     const mResultados = document.getElementById('mapa-resultados') as HTMLElement;
     const mQ = document.getElementById('mapa-q') as HTMLInputElement;
     const AYUDA = 'Busca un lugar o toca el mapa para colocar el pin.';
+    const TESELAS = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+    const ATRIB = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let L: any = null, mp: any = null, pin: any = null;
+    let L: any = null, mp: any = null, pin: any = null, mini: any = null, miniPin: any = null;
     let punto: { lat: number; lng: number } | null = null;
+    const cargarLeaflet = async () => {
+      if (L) return;
+      const mod = await import('leaflet');
+      await import('leaflet/dist/leaflet.css');
+      L = mod.default ?? mod;
+    };
+    const iconoPin = () => L.divIcon({ className: 'pin-mapa', html: '<span></span>', iconSize: [36, 46], iconAnchor: [18, 43] });
     const ponerPin = (lat: number, lng: number, zoom?: number) => {
       punto = { lat, lng };
       if (!pin) {
-        const icono = L.divIcon({ className: 'pin-mapa', html: '<span></span>', iconSize: [36, 46], iconAnchor: [18, 43] });
-        pin = L.marker([lat, lng], { icon: icono, draggable: true }).addTo(mp);
+        pin = L.marker([lat, lng], { icon: iconoPin(), draggable: true }).addTo(mp);
         pin.on('dragend', () => { const p = pin.getLatLng(); punto = { lat: p.lat, lng: p.lng }; });
       } else pin.setLatLng([lat, lng]);
       if (zoom) mp.flyTo([lat, lng], zoom, { duration: reducir ? 0 : 0.8 });
@@ -788,11 +754,9 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
     const cargarMapa = async () => {
       if (mp) return;
       mEstado.textContent = 'Cargando el mapa…';
-      const mod = await import('leaflet');
-      await import('leaflet/dist/leaflet.css');
-      L = mod.default ?? mod;
+      await cargarLeaflet();
       mp = L.map(mapaEl).setView([18.7357, -70.1627], 8);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(mp);
+      L.tileLayer(TESELAS, { maxZoom: 19, attribution: ATRIB }).addTo(mp);
       mp.on('click', (e: { latlng: { lat: number; lng: number } }) => ponerPin(e.latlng.lat, e.latlng.lng));
       mEstado.textContent = AYUDA;
     };
@@ -801,20 +765,31 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       document.body.style.overflow = 'hidden';
       await cargarMapa();
       setTimeout(() => mp.invalidateSize(), 60);
-      const previo = coordsDe(ubicacion);
-      if (previo) { ponerPin(previo.lat, previo.lng); mp.setView([previo.lat, previo.lng], 17); }
+      if (ubicCoords) { ponerPin(ubicCoords.lat, ubicCoords.lng); mp.setView([ubicCoords.lat, ubicCoords.lng], 17); }
     };
+    // Miniatura del mapa con el pin, para confirmar de un vistazo lo que se eligió.
+    const actualizarMini = async () => {
+      if (!ubicCoords) return;
+      await cargarLeaflet();
+      const { lat, lng } = ubicCoords;
+      if (!mini) {
+        mini = L.map(miniEl, { zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, attributionControl: false });
+        L.tileLayer(TESELAS, { maxZoom: 19 }).addTo(mini);
+        L.control.attribution({ prefix: false }).addAttribution(ATRIB).addTo(mini);
+        miniPin = L.marker([lat, lng], { icon: iconoPin(), interactive: false }).addTo(mini);
+        mini.on('click', abrirMapa);
+      }
+      setTimeout(() => { mini.invalidateSize(); mini.setView([lat, lng], 16, { animate: false }); miniPin.setLatLng([lat, lng]); }, 450);
+    };
+    const fijarUbicacion = (coords: { lat: number; lng: number }) => { ubicCoords = coords; abrir(uBtnCaja, false); abrir(uOkCaja, true); actualizarMini(); };
+    const quitarUbicacion = () => { ubicCoords = null; abrir(uOkCaja, false); abrir(uBtnCaja, true); };
     dlg.addEventListener('close', () => { document.body.style.overflow = ''; mResultados.classList.add('hidden'); });
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     document.getElementById('mapa-cerrar')!.addEventListener('click', () => dlg.close());
     document.getElementById('ubic-mapa-btn')!.addEventListener('click', abrirMapa);
     document.getElementById('ubic-cambiar')!.addEventListener('click', abrirMapa);
-    mConfirmar.addEventListener('click', () => {
-      if (!punto) return;
-      uEnlace.value = '';
-      fijarUbicacion('https://www.google.com/maps/search/?api=1&query=' + punto.lat.toFixed(6) + ',' + punto.lng.toFixed(6), 'Ubicación elegida en el mapa', { lat: punto.lat, lng: punto.lng });
-      dlg.close();
-    });
+    document.getElementById('ubic-quitar')!.addEventListener('click', quitarUbicacion);
+    mConfirmar.addEventListener('click', () => { if (!punto) return; fijarUbicacion({ lat: punto.lat, lng: punto.lng }); dlg.close(); });
     // Mi ubicación (dentro del mapa): coloca el pin donde está el teléfono.
     document.getElementById('mapa-mi-ubicacion')!.addEventListener('click', () => {
       if (!('geolocation' in navigator)) { mEstado.textContent = 'Tu navegador no permite obtener la ubicación. Toca el mapa o busca un lugar.'; return; }
@@ -836,56 +811,115 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       try {
         const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=do&accept-language=es&q=' + encodeURIComponent(q));
         const datos = (await r.json()) as { lat: string; lon: string; display_name: string }[];
-        if (!datos.length) { mEstado.textContent = 'No encontramos ese lugar. Prueba con otro nombre o toca el mp.'; return; }
+        if (!datos.length) { mEstado.textContent = 'No encontramos ese lugar. Prueba con otro nombre o toca el mapa.'; return; }
         mResultados.replaceChildren(...datos.map((d) => {
           const li = document.createElement('li');
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'block w-full px-4 py-3 text-left text-sm hover:bg-hielo';
-          b.textContent = d.display_name;
-          b.addEventListener('click', () => { ponerPin(parseFloat(d.lat), parseFloat(d.lon), 17); mResultados.classList.add('hidden'); });
-          li.append(b);
+          const bt = document.createElement('button');
+          bt.type = 'button';
+          bt.className = 'block w-full px-4 py-3 text-left text-sm hover:bg-hielo';
+          bt.textContent = d.display_name;
+          bt.addEventListener('click', () => { ponerPin(parseFloat(d.lat), parseFloat(d.lon), 17); mResultados.classList.add('hidden'); });
+          li.append(bt);
           return li;
         }));
         mResultados.classList.remove('hidden');
-        mEstado.textContent = 'Elige un resultado o toca el mp.';
+        mEstado.textContent = 'Elige un resultado o toca el mapa.';
       } catch { mEstado.textContent = 'No pudimos buscar ahora. Toca el mapa para colocar el pin.'; }
     });
+
+    // ---- Datos necesarios para enviar, con avance y retroalimentación ----
+    // Necesarios: tipo de servicio, al menos un servicio, ciudad y sector, nombre y teléfono de 10 dígitos.
+    // Opcionales: día y franja, tipo de inmueble (ya viene marcado), referencia, detalle y ubicación en el mapa.
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+    const digitos = (t: string) => t.split('').filter((c) => c >= '0' && c <= '9').length;
+    const categoriaEl = document.getElementById('categoria') as HTMLElement;
+    const REQ = [
+      { k: 'categoria', t: 'el tipo de servicio', ok: () => radiosCat.some((r) => r.checked), campo: () => radiosCat[0] as HTMLElement },
+      { k: 'servicio', t: 'al menos un servicio', ok: () => checks.some((c) => c.checked), campo: () => (radiosCat.some((r) => r.checked) ? panelServicios : categoriaEl) },
+      { k: 'sector', t: 'la ciudad y el sector', ok: () => val('sector').length >= 3, campo: () => document.getElementById('sector') as HTMLElement },
+      { k: 'nombre', t: 'tu nombre', ok: () => val('nombre').length >= 2, campo: () => document.getElementById('nombre') as HTMLElement },
+      { k: 'telefono', t: 'un teléfono de 10 dígitos', ok: () => digitos(val('telefono')) >= 10, campo: () => document.getElementById('telefono') as HTMLElement },
+    ];
+    const pTexto = document.getElementById('progreso-texto') as HTMLElement;
+    const pNum = document.getElementById('progreso-num') as HTMLElement;
+    const pBarra = document.getElementById('progreso-barra') as HTMLElement;
+    const pBox = document.getElementById('progreso') as HTMLElement;
+    const faltanCaja = document.getElementById('faltan-caja') as HTMLElement;
+    let listoParaEnviar = false;
+    let enviando = false;
+    const actualizar = () => {
+      const estados = REQ.map((r) => r.ok());
+      const hechos = estados.filter(Boolean).length;
+      const faltan = REQ.length - hechos;
+      listoParaEnviar = faltan === 0;
+      REQ.forEach((r, i) => {
+        const li = document.querySelector('[data-req="' + r.k + '"]') as HTMLElement;
+        li.querySelector('.chk')!.classList.toggle('on', estados[i]);
+        li.classList.toggle('opacity-55', estados[i]);
+        li.querySelector('.txt')!.classList.toggle('line-through', estados[i]);
+      });
+      pBarra.style.width = (hechos / REQ.length) * 100 + '%';
+      pNum.textContent = hechos + ' de ' + REQ.length;
+      pTexto.textContent = listoParaEnviar ? '¡Todo listo! Ya puedes enviar.' : faltan === 1 ? 'Te falta 1 dato para enviar' : 'Te faltan ' + faltan + ' datos para enviar';
+      abrir(faltanCaja, !listoParaEnviar);
+      boton.dataset.listo = String(listoParaEnviar);
+      boton.setAttribute('aria-disabled', String(!listoParaEnviar));
+      if (!enviando) textoBoton.textContent = listoParaEnviar ? 'Enviar por WhatsApp' : faltan === 1 ? 'Completa 1 dato para enviar' : 'Completa ' + faltan + ' datos para enviar';
+      ['sector', 'nombre', 'telefono'].forEach((id) => {
+        const ok = REQ.find((r) => r.k === id)!.ok();
+        const el = document.getElementById(id) as HTMLElement;
+        el.dataset.valido = String(ok);
+        if (ok) marcar(id, false);
+      });
+    };
+    form.addEventListener('input', actualizar);
+    form.addEventListener('change', actualizar);
+    // Tocar un dato pendiente lleva a ese campo.
+    document.querySelectorAll<HTMLElement>('[data-ir]').forEach((b2) => b2.addEventListener('click', () => {
+      const r = REQ.find((x) => x.k === b2.dataset.ir)!;
+      const el = r.campo();
+      el.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(() => (el as HTMLInputElement).focus?.({ preventScroll: true }), 350);
+    }));
 
     let ultimoTexto = '';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const d = new FormData(form);
-      const v = (k: string) => String(d.get(k) ?? '').trim();
-      const malos = Object.keys(CAMPOS).filter((k) => (k === 'telefono' ? v(k).replace(/\D/g, '').length < 10 : !v(k)));
-      Object.keys(CAMPOS).forEach((k) => marcar(k, malos.includes(k)));
-      const sinCat = !radiosCat.some((r) => r.checked);
-      const sinServ = !sinCat && !checks.some((c) => c.checked);
-      document.getElementById('categoria')!.classList.toggle('ring-2', sinCat);
-      document.getElementById('categoria')!.classList.toggle('ring-red-400', sinCat);
-      panelServicios.classList.toggle('ring-2', sinServ);
-      panelServicios.classList.toggle('ring-red-400', sinServ);
-      if (malos.length || sinCat || sinServ) {
-        error.textContent = `Falta ${[sinCat && 'el tipo de servicio', sinServ && 'al menos un servicio', ...malos.map((k) => CAMPOS[k])].filter(Boolean).join(', ')}.`;
+      if (enviando) return;
+      if (!listoParaEnviar) {
+        // Todavía faltan datos: se marca lo pendiente y se lleva a lo primero que falta.
+        const pend = REQ.filter((r) => !r.ok());
+        ['sector', 'nombre', 'telefono'].forEach((id) => marcar(id, pend.some((r) => r.k === id)));
+        categoriaEl.classList.toggle('ring-2', pend.some((r) => r.k === 'categoria'));
+        categoriaEl.classList.toggle('ring-red-400', pend.some((r) => r.k === 'categoria'));
+        panelServicios.classList.toggle('ring-2', pend.some((r) => r.k === 'servicio'));
+        panelServicios.classList.toggle('ring-red-400', pend.some((r) => r.k === 'servicio'));
+        pBox.classList.remove('sacudir'); void pBox.offsetWidth; pBox.classList.add('sacudir');
+        error.textContent = 'Todavía falta: ' + pend.map((r) => r.t).join(', ') + '.';
         abrir(errorCaja, true);
-        (sinCat ? radiosCat[0] : sinServ ? (panelServicios.querySelector('input:not([type=hidden])') as HTMLElement) : (document.getElementById(malos[0]) as HTMLElement)).focus();
+        const el = pend[0].campo();
+        el.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(() => (el as HTMLInputElement).focus?.({ preventScroll: true }), 350);
         return;
       }
       abrir(errorCaja, false);
+      const d = new FormData(form);
+      const v = (k: string) => String(d.get(k) ?? '').trim();
       ultimoTexto = [
-        `Hola ${NEGOCIO.nombre}, quiero reservar una visita.`,
-        `Tipo de servicio: ${(radiosCat.find((r) => r.checked)!.nextElementSibling as HTMLElement).textContent}`,
-        `Servicios: ${checks.filter((c) => c.checked).map((c) => c.value).join(', ')}`,
-        `Lugar: ${v('lugar')}`,
-        `Día: ${v('fecha') ? fechaLarga(v('fecha')) + ' (' + v('franja').toLowerCase() + ')' : 'a coordinar (' + v('franja').toLowerCase() + ')'}`,
-        `Ciudad y sector: ${v('sector')}`,
-        v('referencia') && `Referencia: ${v('referencia')}`,
-        ubicacion && bloqueUbicacion(),
-        `Nombre: ${v('nombre')}`,
-        `Teléfono: ${v('telefono')}`,
-        v('detalle') && `Detalle: ${v('detalle')}`,
-      ].filter(Boolean).join('\n');
+        'Hola ' + NEGOCIO.nombre + ', quiero reservar una visita.',
+        'Tipo de servicio: ' + (radiosCat.find((r) => r.checked)!.nextElementSibling as HTMLElement).textContent,
+        'Servicios: ' + checks.filter((c) => c.checked).map((c) => c.value).join(', '),
+        'Lugar: ' + v('lugar'),
+        'Día: ' + (v('fecha') ? fechaLarga(v('fecha')) + ' (' + v('franja').toLowerCase() + ')' : 'a coordinar (' + v('franja').toLowerCase() + ')'),
+        'Ciudad y sector: ' + v('sector'),
+        v('referencia') && 'Referencia: ' + v('referencia'),
+        bloqueUbicacion(),
+        'Nombre: ' + v('nombre'),
+        'Teléfono: ' + v('telefono'),
+        v('detalle') && 'Detalle: ' + v('detalle'),
+      ].filter(Boolean).join(NL);
       const url = enlaceWhatsApp(ultimoTexto);
+      enviando = true;
       boton.disabled = true;
       textoBoton.textContent = 'Abriendo WhatsApp…';
       iconoEnviar.classList.add('hidden');
@@ -893,14 +927,16 @@ const hoyIso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOSt
       window.open(url, '_blank', 'noopener');
       (document.getElementById('reabrir') as HTMLAnchorElement).href = url;
       setTimeout(() => {
+        enviando = false;
         boton.disabled = false;
-        textoBoton.textContent = 'Enviar por WhatsApp';
         iconoEnviar.classList.remove('hidden');
         giroEnviar.classList.add('hidden');
+        actualizar();
         abrir(listoCaja, true);
         listo.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'nearest' });
       }, 900);
     });
+    actualizar();
     document.getElementById('copiar')?.addEventListener('click', async (ev) => {
       const b = ev.currentTarget as HTMLButtonElement;
       try { await navigator.clipboard.writeText(ultimoTexto); b.textContent = '¡Copiado!'; } catch { b.textContent = 'No se pudo copiar'; }
