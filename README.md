@@ -13,6 +13,9 @@ Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirma
 
 ## Por confirmar con el cliente (no vienen de Instagram)
 
+- [ ] **La escuelita por categorías** (`src/datos/escuelita.ts`): el contenido propio del dueño en Instagram es casi todo de aires; para calentadores solo hay su lista (filtro, válvulas, tubería, mangueras, piezas inoxidables). Lo de **electricidad, inversores y agua/gas es consejo general** (marcado `origen: 'general'` en el archivo, incluidas las indicaciones de seguridad ante olor a gas o breakers que se disparan): que el dueño lo revise y lo ajuste antes de publicar.
+- [ ] **Servicios del formulario** (`CATEGORIAS_FORM` en `src/datos/servicios.ts`): cada servicio exacto es una opción propia y se pueden combinar. Salen de sus tarifas y de su Instagram; los de **seguridad y acceso** no tienen ningún trabajo publicado: confirmar si los ofrece.
+
 - [ ] **Lema «cinta negra»:** sus 4 publicaciones con más «me gusta» (2,012; 1,017; 794 y 559) usan «Somos cinta negra», así que es la jerga con más alcance de su audiencia. Está en la píldora de la portada, en una banda propia («La escuelita de PRS», con sus criterios de instalación bien hecha y enlaces a sus reels), en el titular del cierre y en el pie. Es una afirmación del propio dueño: confirmar que quiere usarla así. No se usan «los mejores del país», «los más odiados» ni «puya frito».
 
 - [ ] **Llamadas:** los botones «Llamar» usan el mismo 809-877-3377 de WhatsApp. Confirmar que atiende llamadas ahí (o poner otro en `telefono` de `negocio.ts`). La web no promete tiempos de respuesta.
