@@ -49,9 +49,9 @@ const tabla = (b: Bloque): { columnas: string[]; filas: { t: string; p: (number 
               <>
                 {c.bloques.length > 1 && (
                   <>
-                    <div class="inline-flex max-w-full overflow-x-auto rounded-lg bg-hielo p-1" role="tablist" aria-label={`Tarifas de ${c.nombre}`}>
+                    <div class="grid w-full grid-cols-3 rounded-lg bg-hielo p-1 sm:inline-grid sm:w-auto" role="tablist" aria-label={`Tarifas de ${c.nombre}`}>
                       {c.bloques.map((b, i) => (
-                        <button type="button" role="tab" data-tab={`b-${c.id}-${b.id}`} aria-selected={i === 0 ? 'true' : 'false'} class="whitespace-nowrap rounded-md px-5 py-3 text-sm font-bold text-azul-oscuro transition aria-selected:bg-azul aria-selected:text-white">{b.tab}</button>
+                        <button type="button" role="tab" data-tab={`b-${c.id}-${b.id}`} aria-selected={i === 0 ? 'true' : 'false'} class="rounded-md px-2 py-3 text-sm font-bold text-azul-oscuro transition sm:px-5 aria-selected:bg-azul aria-selected:text-white">{b.tab}</button>
                       ))}
                     </div>
                   </>
@@ -62,7 +62,24 @@ const tabla = (b: Bloque): { columnas: string[]; filas: { t: string; p: (number 
                   return (
                   <div data-panel={`b-${c.id}-${b.id}`} class="mt-6">
                     <h2 class="text-xl">{b.tipo === 'lista' ? b.titulo : `${b.tab} según la capacidad del aire`}</h2>
-                    <div class:list={["mt-3 overflow-x-auto rounded-xl border border-azul/15", t.columnas.length === 1 && "max-w-2xl"]}>
+                    <!-- Móvil: cada servicio es un bloque con sus capacidades en una rejilla (sin desplazamiento lateral). La tabla de abajo es para pantallas anchas. -->
+                    <ul class="mt-3 divide-y divide-azul/15 rounded-xl border border-azul/15 md:hidden">
+                      {t.filas.map((r) => (
+                        t.columnas.length === 1 ? (
+                          <li class="flex items-baseline justify-between gap-4 px-4 py-3.5"><span class="font-semibold">{r.t}</span><span class="num shrink-0 whitespace-nowrap font-bold text-azul-noche">{r.p[0] === null ? <span class="font-sans text-azul">{r.nota}</span> : rd(r.p[0])}</span></li>
+                        ) : (
+                          <li class="px-4 py-3.5">
+                            <p class="font-semibold">{r.t}</p>
+                            <dl class="mt-2 grid grid-cols-2 gap-x-5 gap-y-1.5">
+                              {t.columnas.map((col, i) => (
+                                <div class="flex items-baseline justify-between gap-2 text-sm"><dt class="text-tinta/75">{col}</dt><dd class="num shrink-0 whitespace-nowrap font-bold text-azul-noche">{r.p[i] === null ? r.nota : rd(r.p[i])}</dd></div>
+                              ))}
+                            </dl>
+                          </li>
+                        )
+                      ))}
+                    </ul>
+                    <div class:list={["mt-3 hidden overflow-x-auto rounded-xl border border-azul/15 md:block", t.columnas.length === 1 && "max-w-2xl"]}>
                       <table class="w-full min-w-[480px] text-left">
                         <thead>
                           <tr class="bg-hielo">
@@ -87,7 +104,7 @@ const tabla = (b: Bloque): { columnas: string[]; filas: { t: string; p: (number 
                             <h3 class="text-lg">Extras</h3>
                             <ul class="mt-3 space-y-3">
                               {b.extras.map((e) => (
-                                <li class="flex items-start justify-between gap-4"><span><span class="font-semibold">{e.t}</span>{e.nota && <span class="block text-sm text-tinta/70">{e.nota}</span>}</span><span class="num shrink-0 font-bold text-azul-noche">{e.p ? rd(e.p) : e.nota}</span></li>
+                                <li class="flex items-start justify-between gap-4"><span><span class="font-semibold">{e.t}</span>{e.nota && <span class="block text-sm text-tinta/70">{e.nota}</span>}</span><span class="num shrink-0 whitespace-nowrap font-bold text-azul-noche">{e.p ? rd(e.p) : e.nota}</span></li>
                               ))}
                             </ul>
                           </div>
