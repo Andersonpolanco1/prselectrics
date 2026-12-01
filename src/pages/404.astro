@@ -3,26 +3,18 @@
 import Base from '../layouts/Base.astro';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
-import { enlaceWhatsApp } from '../datos/negocio';
+import Accion from '../components/Accion.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
 ---
 <Base noindex={true} titulo="Página no encontrada | PRS Electrics" descripcion="La página que buscas no existe o se movió.">
   <Encabezado />
   <main id="contenido">
-    <section class="relative overflow-hidden bg-azul-noche text-white">
-      <div class="rejilla absolute inset-0" aria-hidden="true"></div>
-      <div class="bajo-enc relative mx-auto max-w-3xl px-5 pb-24 text-center md:pb-32">
-        <p class="font-heading text-8xl font-extrabold text-amarillo sm:text-9xl">404</p>
-        <h1 class="mt-4 font-heading text-3xl font-extrabold sm:text-5xl">Esta página no existe o se movió.</h1>
-        <p class="mx-auto mt-5 max-w-xl text-lg text-white/75">Puedes volver al inicio o ir directo a lo que necesitas.</p>
-        <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href="/" class="rounded-full bg-amarillo px-8 py-4 font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Volver al inicio</a>
-          <a href="/precios/" class="rounded-full border border-white/30 px-8 py-4 font-bold transition hover:bg-white/10 active:scale-[.98]">Ver precios</a>
-          <a href={enlaceWhatsApp('Hola, no encontré lo que buscaba en la web.')} class="rounded-full border border-white/30 px-8 py-4 font-bold transition hover:bg-white/10 active:scale-[.98]">Escribirnos</a>
-        </div>
-      </div>
-    </section>
+    <CabeceraPagina titulo="Esta página no existe o se movió." lead="Vuelve al inicio o ve directo a lo que necesitas.">
+      <Accion tipo="primaria" href="/">Volver al inicio</Accion>
+      <Accion tipo="enlace" href="/precios/">Ver precios →</Accion>
+    </CabeceraPagina>
   </main>
-  <Pie />
+  <Pie barra={false} />
   <script>
     import '../scripts/comun';
   </script>

@@ -1,89 +1,56 @@
 ---
-// Pie de página, botón flotante de WhatsApp (escritorio) y barra inferior (móvil). Compartidos por todas las páginas.
+// Pie de página y barra inferior del móvil (compartidos). El pie solo lleva contacto, navegación, redes (una vez) y legales.
+// La barra móvil lleva las dos acciones persistentes: reservar y escribir por WhatsApp. En /reservar/ no se muestra (prop barra=false).
 import Icono from './Icono.astro';
 import IconoKarateka from './IconoKarateka.astro';
 import Logo from './Logo.astro';
-import { NEGOCIO, enlaceWhatsApp, telefonoLlamada, telefonoVisible } from '../datos/negocio';
-import { CATEGORIAS } from '../datos/servicios';
+import { NEGOCIO, telefonoLlamada, telefonoVisible, urlReservar, waDuda } from '../datos/negocio';
 import { REDES } from '../datos/redes';
 
-const waGeneral = enlaceWhatsApp('Hola, quiero información de sus servicios.');
-const tel = `tel:${telefonoLlamada()}`;
-const ICONO_TEL = ['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'];
+const { barra = true, tema = 'sus servicios' } = Astro.props as { barra?: boolean; tema?: string };
 const ICONO_WA = ['M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z'];
-
-// Mensaje de gancho del botón de WhatsApp, según la página. No promete tiempos de respuesta.
-const GANCHOS = {
-  inicio: { titulo: '¿Necesitas un técnico?', texto: 'Cotiza por WhatsApp', mensaje: 'Hola, vi la web y quiero cotizar.' },
-  precios: { titulo: '¿Dudas con los precios?', texto: 'Pregúntanos por WhatsApp', mensaje: 'Hola, vi los precios en la web y tengo una duda.' },
-  equipos: { titulo: '¿Buscas un equipo?', texto: 'Pregunta precio y disponibilidad', mensaje: 'Hola, vi los equipos en la web y quiero precio y disponibilidad.' },
-  herramientas: { titulo: '¿Ya sabes qué aire necesitas?', texto: 'Cotízalo por WhatsApp', mensaje: 'Hola, usé la calculadora de la web y quiero cotizar.' },
-  escuelita: { titulo: '¿Tu equipo está fallando?', texto: 'Cuéntanos y te orientamos', mensaje: 'Hola, vi la escuelita y quiero que revisen mi equipo.' },
-  nosotros: { titulo: '¿Te gustó cómo trabajamos?', texto: 'Cotiza por WhatsApp', mensaje: 'Hola, vi los trabajos en la web y quiero cotizar.' },
-  cotizar: { titulo: '¿Prefieres escribirnos?', texto: 'Cuéntanos por WhatsApp', mensaje: 'Hola, estoy en la web y quiero cotizar.' },
-};
-const { gancho = 'inicio' } = Astro.props as { gancho?: keyof typeof GANCHOS };
-const g = GANCHOS[gancho];
-const waGancho = enlaceWhatsApp(g.mensaje);
+const li = 'inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0';
 ---
-<footer class="bg-azul-noche pb-20 text-white/75 md:pb-0">
+<footer class:list={['bg-azul-noche text-white/75', barra && 'pb-20 md:pb-0']}>
   <div class="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-3">
     <div>
       <Logo fondo="oscuro" class="h-16 w-auto" />
       <p class="mt-4 text-sm">{NEGOCIO.nombreLegal}</p>
-      <p class="mt-1 flex items-center gap-1.5 text-sm font-bold text-amarillo"><IconoKarateka class="size-4" /> Cinta negra en climatización</p>
+      <p class="mt-1 flex items-center gap-1.5 text-sm font-bold text-amarillo"><IconoKarateka class="size-4" /> Cinta negra en climatización y electricidad</p>
       <div class="mt-4 flex gap-2.5">
-        {REDES.map((r) => <a href={r.enlace} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-amarillo hover:text-azul-noche"><Icono paths={r.icono} class="size-5" /></a>)}
+        {REDES.map((r) => <a href={r.enlace} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-lg bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-amarillo hover:text-azul-noche"><Icono paths={r.icono} class="size-5" /></a>)}
       </div>
-      <p class="mt-2 text-sm"><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href={NEGOCIO.instagram} target="_blank" rel="noopener">{NEGOCIO.instagramUsuario}</a></p>
     </div>
     <div class="text-sm">
       <p class="font-bold text-white">Contacto</p>
-      <ul class="mt-2 space-y-0 md:mt-3 md:space-y-1.5">
-        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href={waGeneral}>WhatsApp</a></li>
-        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href={tel}>Llamar al {telefonoVisible()}</a></li>
-        {NEGOCIO.correo && <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href={`mailto:${NEGOCIO.correo}`}>{NEGOCIO.correo}</a></li>}
+      <ul class="mt-2 md:mt-3 md:space-y-1.5">
+        <li><a class={li} href={waDuda(tema)}>Escribir por WhatsApp</a></li>
+        <li><a class={li} href={`tel:${telefonoLlamada()}`}>Llamar al {telefonoVisible()}</a></li>
+        {NEGOCIO.correo && <li><a class={li} href={`mailto:${NEGOCIO.correo}`}>{NEGOCIO.correo}</a></li>}
+        {NEGOCIO.horario && <li>{NEGOCIO.horario}</li>}
         {NEGOCIO.zona && <li>{NEGOCIO.zona}</li>}
       </ul>
     </div>
     <div class="text-sm">
       <p class="font-bold text-white">Explora</p>
-      <ul class="mt-2 space-y-0 md:mt-3 md:space-y-1.5">
-        {CATEGORIAS.map((c) => <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href={`/#cat-${c.id}`}>{c.titulo}</a></li>)}
-        <li class="pt-2"><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/precios/">Precios</a></li>
-        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/equipos/">Equipos en venta</a></li>
-        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/herramientas/">Calculadoras</a></li>
-        <li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/escuelita/">La escuelita</a></li><li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/nosotros/">Nosotros</a></li><li><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/seguimiento/">Seguimiento de mi servicio</a></li>
+      <ul class="mt-2 md:mt-3 md:space-y-1.5">
+        <li><a class={li} href="/precios/">Precios</a></li>
+        <li><a class={li} href="/equipos/">Equipos en venta</a></li>
+        <li><a class={li} href="/herramientas/">Calculadoras</a></li>
+        <li><a class={li} href="/escuelita/">La escuelita</a></li>
+        <li><a class={li} href="/nosotros/">Nosotros</a></li>
       </ul>
     </div>
   </div>
   <div class="border-t border-white/10 py-5 text-center text-xs">
     <p>© {new Date().getFullYear()} {NEGOCIO.nombre}. Todos los derechos reservados.</p>
-    <p class="mt-1 flex flex-wrap justify-center gap-x-5"><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/privacidad/">Política de privacidad</a><a class="inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0" href="/terminos/">Términos de uso</a></p>
+    <p class="mt-1 flex flex-wrap justify-center gap-x-5"><a class={li} href="/privacidad/">Política de privacidad</a><a class={li} href="/terminos/">Términos de uso</a></p>
   </div>
 </footer>
 
-<a href={waGancho} aria-label="Escribir por WhatsApp" class="fixed bottom-5 right-5 z-40 hidden size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-xl transition hover:scale-105 md:grid">
-  <span id="gancho-ping" class="pointer-events-none absolute inset-0 rounded-full bg-[#25d366]/50 opacity-0" aria-hidden="true"></span>
-  <Icono paths={ICONO_WA} class="relative size-7" />
-</a>
-
-<!-- Globo de gancho junto al botón de WhatsApp: aparece unos segundos después de entrar, una vez por visita, y se puede cerrar -->
-<div id="gancho" data-abierto="false" role="status" class="fixed bottom-[5.6rem] right-3 z-40 w-[min(17rem,calc(100vw-1.5rem))] md:bottom-7 md:right-24">
-  <div class="relative rounded-2xl bg-white p-4 pr-9 shadow-2xl ring-1 ring-azul/10">
-    <a href={waGancho} class="block">
-      <p class="font-heading text-base font-extrabold leading-tight text-azul-oscuro">{g.titulo}</p>
-      <p class="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-[#128c4a]"><span class="size-2 rounded-full bg-[#25d366]"></span>{g.texto}</p>
-    </a>
-    <button type="button" id="gancho-cerrar" aria-label="Cerrar el mensaje" class="absolute right-0 top-0 grid size-11 place-items-center rounded-full text-tinta/50 transition hover:bg-hielo hover:text-azul-oscuro active:scale-90">
-      <Icono paths={['M6 6l12 12', 'M18 6 6 18']} class="size-4" />
-    </button>
-    <span class="absolute -bottom-1.5 right-6 size-3 rotate-45 bg-white ring-1 ring-azul/10 md:-rotate-45 [clip-path:polygon(100%_0,100%_100%,0_100%)] md:-right-1.5 md:bottom-auto md:top-1/2 md:-translate-y-1/2" aria-hidden="true"></span>
+{barra && (
+  <div id="barra-movil" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_auto] gap-2 border-t border-azul/10 bg-white/95 px-3 pt-2.5 shadow-[0_-8px_24px_rgba(6,31,63,.12)] backdrop-blur transition-transform duration-300 md:hidden" style="padding-bottom:max(.65rem, env(safe-area-inset-bottom))">
+    <a href={urlReservar()} class="btn btn-primaria">Reservar visita</a>
+    <a href={waDuda(tema)} aria-label="Escribir por WhatsApp" class="btn btn-azul !size-12 !p-0"><Icono paths={ICONO_WA} class="size-6" /></a>
   </div>
-</div>
-
-<div id="barra-movil" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_auto_auto] gap-2 border-t border-azul/10 bg-white/95 px-3 pt-2.5 shadow-[0_-8px_24px_rgba(6,31,63,.12)] backdrop-blur transition-transform duration-300 md:hidden" style="padding-bottom:max(.65rem, env(safe-area-inset-bottom))">
-  <a href="/cotizar/" class="grid min-h-12 place-items-center rounded-full bg-amarillo px-5 text-base font-extrabold text-azul-noche active:scale-[.98]">Cotizar mi servicio</a>
-  <a href={tel} aria-label="Llamar ahora" class="grid size-12 place-items-center rounded-full bg-azul text-white active:scale-95"><Icono paths={ICONO_TEL} class="size-6" /></a>
-  <a href={waGancho} aria-label="Escribir por WhatsApp" class="grid size-12 place-items-center rounded-full bg-[#25d366] text-white active:scale-95"><Icono paths={ICONO_WA} class="size-6" /></a>
-</div>
+)}

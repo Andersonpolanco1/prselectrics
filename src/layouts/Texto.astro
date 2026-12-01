@@ -10,15 +10,13 @@ const { titulo, descripcion, h1, actualizado } = Astro.props as { titulo: string
 <Base noindex={PROVISIONAL} titulo={titulo} descripcion={descripcion}>
   <Encabezado />
   <main id="contenido">
-    <section class="relative overflow-hidden bg-azul-noche text-white">
-      <div class="rejilla absolute inset-0" aria-hidden="true"></div>
-      <div class="bajo-enc relative mx-auto max-w-3xl px-5 pb-12 md:pb-16">
-        <nav aria-label="Ruta" class="text-sm text-white/60"><a href="/" class="inline-flex min-h-11 items-center hover:text-amarillo">Inicio</a> <span aria-hidden="true">/</span> <span class="text-white">{h1}</span></nav>
-        <h1 class="mt-4 font-heading text-4xl font-extrabold leading-tight sm:text-5xl">{h1}</h1>
-        <p class="mt-3 text-sm text-white/60">Última actualización: {actualizado}</p>
+    <section class="border-b border-azul/10 bg-hielo">
+      <div class="bajo-enc mx-auto max-w-3xl px-5 pb-8 md:pb-12">
+        <h1 class="text-4xl text-azul-noche sm:text-5xl">{h1}</h1>
+        <p class="dato-etiqueta mt-3">Última actualización: {actualizado}</p>
       </div>
     </section>
-    <article class="mx-auto max-w-3xl px-5 py-14 md:py-20 [&_a]:font-semibold [&_a]:text-azul [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-extrabold [&_li]:mt-2 [&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-tinta/80 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:text-tinta/80">
+    <article class="mx-auto max-w-3xl px-5 py-14 md:py-20 [&_a]:font-semibold [&_a]:text-azul [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:text-2xl [&_li]:mt-2 [&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-tinta/80 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:text-tinta/80">
       <slot />
     </article>
   </main>

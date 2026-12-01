@@ -4,41 +4,9 @@
 const menu = document.getElementById('menu-movil') as HTMLDetailsElement | null;
 menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
 
-// La barra inferior del móvil se esconde sobre el formulario, para no tapar el botón de enviar.
-const barra = document.getElementById('barra-movil');
-const formulario = document.getElementById('reserva');
-if (barra && formulario) {
-  new IntersectionObserver((es) => es.forEach((x) => barra.classList.toggle('translate-y-full', x.isIntersecting)), { threshold: 0.25 }).observe(formulario);
-}
-
-// Globo de gancho del botón de WhatsApp: aparece unos segundos después de entrar, una sola vez por visita, se puede cerrar,
-// se esconde solo a los 14 s y cuando el formulario está a la vista (para no estorbar).
-const gancho = document.getElementById('gancho');
-if (gancho) {
-  const ping = document.getElementById('gancho-ping');
-  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cerrado = false;
-  let temporizador: number | undefined;
-  const marca = () => { try { sessionStorage.setItem('gancho-visto', '1'); } catch { /* sin almacenamiento */ } };
-  const visto = (() => { try { return sessionStorage.getItem('gancho-visto') === '1'; } catch { return false; } })();
-  const ocultar = () => { gancho.dataset.abierto = 'false'; clearTimeout(temporizador); };
-  const mostrar = () => {
-    if (cerrado || visto || document.querySelector('dialog[open]')) return;
-    if (formulario && formulario.getBoundingClientRect().top < innerHeight && formulario.getBoundingClientRect().bottom > 0) return;
-    gancho.dataset.abierto = 'true';
-    marca();
-    if (ping && !reducir) ping.classList.add('ping-on');
-    temporizador = window.setTimeout(ocultar, 14000);
-  };
-  document.getElementById('gancho-cerrar')?.addEventListener('click', () => { cerrado = true; ocultar(); marca(); });
-  gancho.querySelector('a')?.addEventListener('click', () => { cerrado = true; marca(); });
-  if (formulario) new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) ocultar(); }), { threshold: 0.1 }).observe(formulario);
-  setTimeout(mostrar, 6000);
-}
-
-// Encabezado: sombra al bajar.
+// Encabezado: pasa a blanco al bajar (las páginas con cabecera clara lo llevan siempre blanco: data-fijo).
 const enc = document.getElementById('encabezado');
-if (enc) {
+if (enc && !enc.dataset.fijo) {
   const sombra = () => { enc.dataset.scrolled = String(scrollY > 24); };
   sombra();
   addEventListener('scroll', sombra, { passive: true });

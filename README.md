@@ -1,19 +1,17 @@
 # PRS Electrics: web con reserva
 
-Página de una sola pantalla para **PRS Electrics Electricidad & Climatización S.R.L** (@prselectrics). Astro 7 + Tailwind 4, estática.
+Sitio web de **PRS Electrics Electricidad & Climatización S.R.L** (@prselectrics). Astro 7 + Tailwind 4, **100 % estático** (sin servidor ni base de datos).
 
 - `npm run dev` / `npm run build` / `npm run preview`
-- **Páginas:** `/` (presentación y servicios; `src/pages/index.astro`) `/precios/` (tarifas; `src/pages/precios.astro`) y `/escuelita/` (causas de fallas, instalación bien hecha y consejos; `src/pages/escuelita.astro`, contenido en `src/datos/escuelita.ts`). Los botones de la escuelita llevan al formulario de la portada con `?servicio=…&detalle=…`. El encabezado, el pie y la barra móvil son componentes compartidos (`src/components/Encabezado.astro`, `Pie.astro`) y los comportamientos comunes están en `src/scripts/comun.ts`. Una página nueva usa esos tres y listo.
+- **Páginas:** `/` (qué hacen y por qué confiar), `/precios/`, `/reservar/` (calendario de Cal.com), `/equipos/`, `/herramientas/` (calculadoras, enlazadas desde Precios y el pie), `/escuelita/` y `/nosotros/`. Encabezado, pie y barra móvil son componentes compartidos (`src/components/`); los comportamientos comunes están en `src/scripts/comun.ts`.
 - Todo lo del cliente está en `src/datos/negocio.ts`; los servicios en `src/datos/servicios.ts`.
-- **La reserva** es un formulario que arma el mensaje y abre WhatsApp (`wa.me/18098773377`) con los datos escritos. Sin servidor ni mensualidad.
-- **Logo: solo sobre superficies blancas.** El archivo original trae fondo blanco y su recorte a transparente no quedó limpio (bordes con ruido de JPG), así que se usa en el encabezado, la tarjeta de la portada y la caja blanca del pie. Para ponerlo en otro fondo hace falta el archivo vectorial (SVG/AI) del cliente.
-- Colores del logo: azul `#0d4c93`, amarillo `#ffc60b` (en `src/styles/global.css`).
+- **La reserva** la gestiona Cal.com (ver «Reservas» abajo). Sin mensualidad en el plan básico.
+- Colores del logo: azul `#0d4c93`, amarillo `#ffc60b` (en `src/styles/global.css`). Tipografía: Archivo (titulares), Source Sans 3 (cuerpo) y JetBrains Mono (precios y datos).
+- **Botones y acciones:** un solo sistema (`src/components/Accion.astro`, `Urgencia.astro`; textos y destinos en `src/datos/negocio.ts`). «Reservar visita» es la única acción primaria (amarilla, una por vista) y lleva el contexto a `/reservar/?categoria=&servicio=`; la urgencia (WhatsApp + llamar) vive solo en `Urgencia.astro` y el pie. No añadir botones sueltos con textos nuevos.
 
 Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirmar si hay zonas con recargo por traslado o tiempos de espera distintos.
 
 ## Por confirmar con el cliente (no vienen de Instagram)
-
-- [ ] **Mapa para elegir la ubicación** (formulario de cotización): usa **Leaflet + OpenStreetMap**, que no necesita claves ni facturación. El mapa interactivo de Google exige una clave con facturación; si el cliente la quiere, se cambia solo ese bloque del script de `index.astro`. Dos usos de servicios gratuitos de OpenStreetMap: los mosaicos (`tile.openstreetmap.org`) y la búsqueda de lugares (`nominatim.openstreetmap.org`). Su política permite un uso ligero con atribución (ya visible en el mapa); si el sitio llega a tener mucho tráfico, conviene un proveedor de mosaicos y de búsqueda propio. La ubicación elegida llega por WhatsApp con enlaces de **Google Maps, Apple Maps y Waze** y las coordenadas en texto, para que abra en cualquier app. Si el cliente pega un enlace corto de Google Maps (maps.app.goo.gl), va tal cual porque el navegador no puede resolverlo.
 
 - [ ] **Selector de síntomas** (La escuelita): cada categoría arranca con su primer síntoma seleccionado y las causas cambian con transición suave. Los síntomas y causas de **calentadores, electricidad, inversores y agua/gas** son conocimiento técnico general escrito por mí (no del dueño): revisarlos con él. Los marcados como urgentes (`urgente` en `src/datos/escuelita.ts`) muestran un aviso de seguridad y «Llamar ahora».
 - [ ] **La escuelita por categorías** (`src/datos/escuelita.ts`): el contenido propio del dueño en Instagram es casi todo de aires; para calentadores solo hay su lista (filtro, válvulas, tubería, mangueras, piezas inoxidables). Lo de **electricidad, inversores y agua/gas es consejo general** (marcado `origen: 'general'` en el archivo, incluidas las indicaciones de seguridad ante olor a gas o breakers que se disparan): que el dueño lo revise y lo ajuste antes de publicar.
@@ -40,30 +38,26 @@ Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirma
 - [ ] **⚠ Cifras provisionales** (`src/datos/resultados.ts`): servicios realizados (+600), clientes (+400) y servicios por categoría están INVENTADOS para el diseño. Pedirle los reales al dueño, corregirlos y poner `PROVISIONAL = false` (mientras sea true la web lleva `noindex` y el build avisa). Ya no se menciona el número de seguidores.
 - [ ] Años de experiencia, garantía, marcas y licencia: no se afirma nada hasta que lo confirmen.
 - [ ] Que el dueño revise y tache lo que no hace en `servicios.ts` (4 categorías). Vienen de su bio y sus reels, pero los sub-ítems (p. ej. «Fallas eléctricas y electrónicas del aire», «Revisión de la instalación» de gas, «Para casas, edificios y negocios») no están verificados.
-- [ ] Confirmar los pasos de «Cómo funciona» (confirmación por WhatsApp, visita de un técnico) y las respuestas de las preguntas frecuentes.
+- [ ] Confirmar los pasos de «Cómo funciona» y las preguntas frecuentes de `/reservar/`.
 - [ ] Dominio, y publicar (Cloudflare Pages).
-- [ ] Texto de privacidad si se agregan analíticas o formulario con servidor.
+- [ ] Texto de privacidad: revisarlo con un abogado y actualizarlo si se agregan analíticas.
 
-## Plataforma: reservas, seguimiento y reseñas verificadas
+## Reservas (Cal.com)
 
-Además de la web, hay un pequeño servidor (rutas `/api/*`, Astro + adaptador de Vercel):
+La web ya no tiene servidor: no hay panel admin, seguimiento por código ni reseñas. Las reservas son un calendario de **Cal.com** incrustado en `/reservar/`.
 
-- **Reserva:** el formulario guarda la solicitud, genera un código (`PRS-XXXX-XXXX`) y abre WhatsApp con el mensaje y el código. Si el servidor no responde, sigue funcionando solo por WhatsApp.
-- **Seguimiento** (`/seguimiento`): el cliente ve el estado con su código (recibida → confirmada → en camino → terminada). Solo expone estado, primer nombre y servicios.
-- **Reseñas verificadas** (`/resena?t=…`): solo se escriben con un enlace único (un solo uso) que el dueño envía al terminar el servicio. El dueño solo puede **publicar u ocultar**, nunca editar. Se muestran en la portada con «Servicio verificado»; sin reseñas aprobadas la sección no aparece.
-- **Panel del dueño** (`/admin`, pensado para el celular): solicitudes con acciones (WhatsApp, confirmar, en camino, terminado, pedir reseña), moderar reseñas y crear enlaces de reseña sueltos.
+Para activarlo (una sola vez):
+1. Crear la cuenta en cal.com y conectar Google Calendar.
+2. Crear **un tipo de evento por categoría** con estos *slugs* (o cambiarlos en `CAL_EVENTOS` de `src/datos/negocio.ts`): `visita-climatizacion`, `visita-electricidad`, `visita-agua-y-gas`, `visita-seguridad-y-acceso`, más `visita-tecnica` como general.
+3. En cada evento: duración de la visita, horario de atención, **tiempo de traslado entre visitas** (buffer), antelación mínima (desde mañana), días bloqueados, y preguntas obligatorias: servicio exacto, sector, referencia y teléfono. Activar correo de confirmación y recordatorio.
+4. Poner el usuario en `CAL_USUARIO` (`src/datos/negocio.ts`). Mientras esté vacío, `/reservar/` muestra «el calendario se abre muy pronto» y la reserva por WhatsApp.
 
-### Configuración en Vercel (una sola vez)
-
-1. **Storage → Create → Upstash Redis** y conectarlo al proyecto (crea `KV_REST_API_URL` y `KV_REST_API_TOKEN`).
-2. **Settings → Environment Variables:** `ADMIN_TOKEN` = una clave larga (mínimo 8 caracteres; es la del panel). Opcional: `SITE_URL` (p. ej. `https://prselectrics.com`) y, para avisos al celular del dueño, `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (bot creado con @BotFather).
-3. Redeploy. Sin Redis conectado, las APIs responden 503 y la web sigue funcionando solo con WhatsApp.
-
-En desarrollo se usa memoria (se pierde al reiniciar) y `ADMIN_TOKEN` se lee de `.env` (ignorado por git).
+Ya se pueden **borrar en Vercel** las variables `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `ADMIN_TOKEN`, `SITE_URL`, `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`, y la base de Upstash Redis (borrará las solicitudes y reseñas guardadas).
 
 ### Por confirmar con el dueño
-- **Garantía:** el texto ahora dice «garantía de satisfacción, condiciones al confirmar». Si de verdad devuelven el dinero, decirlo y definir las condiciones.
+- **Garantía:** el texto dice «garantía de satisfacción, condiciones al confirmar». Si de verdad devuelven el dinero, decirlo y definir las condiciones.
 - **Chequeo RD$ 1,000:** viene de flyers de 2024–2025; confirmar que sigue vigente.
+- **Horario, zonas con recargo, duración de cada visita** y si atiende llamadas en el 809-877-3377.
 
 ## Precios por servicio (listo para crecer)
 

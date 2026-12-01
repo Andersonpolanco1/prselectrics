@@ -1,20 +1,16 @@
-// ⚠ CIFRAS PROVISIONALES: inventadas para ver el diseño con datos que se sienten reales. NO son del cliente.
-// Antes de publicar: preguntarle al dueño los números reales, corregirlos aquí y poner PROVISIONAL = false.
-// Mientras sea true: la web lleva «noindex» (no sale en Google) y el build lo avisa.
+// ⚠ Mientras PROVISIONAL sea true: la web lleva «noindex» (no sale en Google) y el build lo avisa.
+// Antes de publicar: confirmar con el dueño fotos, horario, zonas y cuenta de Cal.com, y poner PROVISIONAL = false.
 export const PROVISIONAL = true;
 
+// ⚠ PROVISIONAL: estas cifras están INVENTADAS (no son del cliente). Se muestran en la portada con contador animado.
+// Antes de publicar: pedirle los números reales al dueño y corregirlos aquí.
 export const RESULTADOS = {
   servicios: 600, // servicios realizados (suma de las categorías)
   clientes: 400, // clientes atendidos
-  // Servicios realizados por categoría (ids de src/datos/servicios.ts)
-  porCategoria: {
-    climatizacion: 320,
-    electricidad: 180,
-    'agua-gas': 70,
-    seguridad: 30,
-  } as Record<string, number>,
+  climatizacion: 320, // servicios de climatización
+  electricidad: 180, // servicios de electricidad
 };
 
 if (PROVISIONAL) {
-  console.warn('\n⚠  PRS Electrics: las cifras de src/datos/resultados.ts son PROVISIONALES (inventadas). No publicar así.\n');
+  console.warn('\n⚠  PRS Electrics: el sitio sigue en modo PROVISIONAL (noindex). Ver src/datos/resultados.ts antes de publicar.\n');
 }

@@ -5,20 +5,15 @@ import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
+import Accion from '../components/Accion.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
 import Sintomas from '../components/Sintomas.astro';
-import IconoKarateka from '../components/IconoKarateka.astro';
-import CinturonDivisor from '../components/CinturonDivisor.astro';
 import { PROVISIONAL } from '../datos/resultados';
-import { enlaceWhatsApp, telefonoLlamada } from '../datos/negocio';
-import { CHEQUEO, rd } from '../datos/precios';
+import { telefonoLlamada, urlReservar, waUrgencia, waDuda } from '../datos/negocio';
 import { TODOS } from '../datos/escuelita';
 
-const AWARD = ['M12 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12z', 'M15.477 12.89 17 22l-5-3-5 3 1.523-9.11'];
 const ICONO_TEL = ['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'];
 const tel = `tel:${telefonoLlamada()}`;
-const wa = enlaceWhatsApp('URGENCIA\nProblema: \nCiudad y sector: \nNombre: ');
-// Los botones llevan al formulario de la portada con el servicio y el detalle ya escritos.
-const cotizar = (servicio: string, detalle: string) => `/cotizar/?servicio=${encodeURIComponent(servicio)}&detalle=${encodeURIComponent(detalle)}`;
 const TABS = TODOS.map((x) => ({ id: x.id, t: x.tab }));
 ---
 <Base
@@ -29,28 +24,16 @@ const TABS = TODOS.map((x) => ({ id: x.id, t: x.tab }));
   <Encabezado activa="escuelita" />
 
   <main id="contenido">
-    <!-- Cabecera -->
-    <section class="relative overflow-hidden bg-[#05080f] text-white">
-      <CinturonDivisor />
-      <div class="rejilla absolute inset-0" aria-hidden="true"></div>
-      <div class="bajo-enc relative mx-auto max-w-6xl px-5 pb-14 md:pb-20">
-        <nav aria-label="Ruta" class="text-sm text-white/60"><a href="/" class="inline-flex min-h-11 items-center hover:text-amarillo">Inicio</a> <span aria-hidden="true">/</span> <span class="text-white">La escuelita</span></nav>
-        <p class="entra mt-5 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.25em] text-amarillo sm:text-sm"><IconoKarateka class="size-5" /> Cinta negra</p>
-        <h1 style="--i:1" class="entra mt-3 font-heading text-4xl font-extrabold leading-[1.05] sm:text-6xl">La escuelita <span class="text-amarillo">de PRS.</span></h1>
-        <p style="--i:2" class="entra mt-5 max-w-2xl text-lg text-white/75">Aprende a reconocer cuándo algo falla, cómo se ve un trabajo bien hecho y qué hacer mientras llega el técnico. Elige tu tema.</p>
-        <div style="--i:3" class="entra mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="#temas" class="rounded-full bg-amarillo px-7 py-4 text-center font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Elegir mi tema</a>
-          <a href="/cotizar/" class="rounded-full border border-white/30 px-7 py-4 text-center font-bold transition hover:bg-white/10 active:scale-[.98]">Cotizar mi servicio</a>
-        </div>
-      </div>
-    </section>
+    <CabeceraPagina titulo="La escuelita de PRS." lead="Aprende a reconocer cuándo algo falla, cómo se ve un trabajo bien hecho y qué hacer mientras llega el técnico.">
+      <Accion tipo="azul" href="#temas">Elegir mi tema</Accion>
+    </CabeceraPagina>
 
     <!-- Temas -->
-    <section id="temas" class="scroll-mt-16 bg-white pt-10">
+    <section id="temas" class="scroll-mt-16 bg-white pt-8">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="inline-flex max-w-full overflow-x-auto rounded-full bg-hielo p-1 ring-1 ring-azul/15" role="tablist" aria-label="Temas de la escuelita">
+        <div class="inline-flex max-w-full overflow-x-auto rounded-lg bg-hielo p-1" role="tablist" aria-label="Temas de la escuelita">
           {TABS.map((x, i) => (
-            <button type="button" role="tab" data-tab={`e-${x.id}`} aria-selected={i === 0 ? 'true' : 'false'} class="whitespace-nowrap rounded-full px-5 py-3 text-sm font-extrabold text-azul-oscuro transition duration-200 active:scale-[.97] aria-selected:bg-azul aria-selected:text-white">{x.t}</button>
+            <button type="button" role="tab" data-tab={`e-${x.id}`} aria-selected={i === 0 ? 'true' : 'false'} class="whitespace-nowrap rounded-md px-5 py-3 text-sm font-bold text-azul-oscuro transition duration-200 active:scale-[.97] aria-selected:bg-azul aria-selected:text-white">{x.t}</button>
           ))}
         </div>
       </div>
@@ -63,19 +46,18 @@ const TABS = TODOS.map((x) => ({ id: x.id, t: x.tab }));
         <section id={t.id === 'aires' ? 'diagnostico' : `${t.id}-sintomas`} class="scroll-mt-16 bg-white pb-16 pt-10">
           <div class="mx-auto max-w-6xl px-5">
             <div class="revelar max-w-2xl">
-              <p class="text-sm font-extrabold uppercase tracking-widest text-azul">{t.tab}</p>
-              <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">{t.tituloSintomas}</h2>
+              <h2 class=" text-3xl font-extrabold sm:text-4xl">{t.tituloSintomas}</h2>
               <p class="mt-4 text-lg text-tinta/70">{t.introSintomas}</p>
             </div>
             {t.gas && (
-              <div class="mt-8 flex flex-col gap-4 rounded-2xl bg-amarillo p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div class="mt-8 flex flex-col gap-4 rounded-xl bg-amarillo p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div>
-                  <p class="font-heading text-xl font-extrabold text-azul-noche">¿Hueles a gas? Es una urgencia.</p>
+                  <p class="font-heading text-xl font-bold text-azul-noche">¿Hueles a gas? Es una urgencia.</p>
                   <p class="text-sm text-azul-noche/85">No enciendas llamas ni interruptores, ventila, cierra la llave del gas y llámanos desde afuera.</p>
                 </div>
                 <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
-                  <a href={tel} class="inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche px-6 py-3.5 font-extrabold text-white transition hover:bg-azul-oscuro"><Icono paths={ICONO_TEL} class="size-5" />Llamar ahora</a>
-                  <a href={wa} class="rounded-full border-2 border-azul-noche px-6 py-3.5 text-center font-extrabold text-azul-noche transition hover:bg-azul-noche hover:text-white">Escribir urgencia</a>
+                  <Accion tipo="azul" href={tel}><Icono paths={ICONO_TEL} class="size-5" />Llamar ahora</Accion>
+                  <Accion tipo="contorno" href={waUrgencia}>Escribir por WhatsApp</Accion>
                 </div>
               </div>
             )}
@@ -87,15 +69,14 @@ const TABS = TODOS.map((x) => ({ id: x.id, t: x.tab }));
         <section id={t.id === 'aires' ? 'instalacion' : `${t.id}-bien`} class="scroll-mt-16 bg-hielo py-16">
           <div class="mx-auto max-w-6xl px-5">
             <div class="revelar max-w-2xl">
-              <p class="text-sm font-extrabold uppercase tracking-widest text-azul">Trabajo bien hecho</p>
-              <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">{t.tituloBien}</h2>
+              <h2 class=" text-3xl font-extrabold sm:text-4xl">{t.tituloBien}</h2>
               <p class="mt-4 text-lg text-tinta/70">{t.introBien}</p>
             </div>
             <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {t.bien.map((c, i) => (
-                <li class="revelar rounded-2xl border border-azul/10 bg-white p-6 shadow-sm">
-                  <span class="grid size-10 place-items-center rounded-full bg-amarillo font-heading text-lg font-extrabold text-azul-noche">{i + 1}</span>
-                  <h3 class="mt-4 font-heading text-lg font-extrabold leading-snug">{c.t}</h3>
+                <li class="revelar rounded-xl border border-azul/10 bg-white p-6 shadow-sm">
+                  <span class="num grid size-9 place-items-center rounded-lg bg-amarillo font-bold text-azul-noche">{i + 1}</span>
+                  <h3 class="mt-4 font-heading text-lg font-bold leading-snug">{c.t}</h3>
                   <p class="mt-1 text-sm text-tinta/70">{c.d}</p>
                 </li>
               ))}
@@ -104,7 +85,7 @@ const TABS = TODOS.map((x) => ({ id: x.id, t: x.tab }));
               <div class="mt-8">
                 <p class="text-sm font-bold text-tinta/70">Míralo en video, en la escuelita de Instagram:</p>
                 <ul class="mt-3 flex flex-wrap gap-2">
-                  {t.reels.map((r) => <li><a href={r.enlace} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center rounded-full border-2 border-azul px-5 text-sm font-extrabold text-azul transition hover:bg-azul hover:text-white">{r.t} ↗</a></li>)}
+                  {t.reels.map((r) => <li><a href={r.enlace} target="_blank" rel="noopener" class="btn btn-contorno !min-h-11 !px-5 text-sm">{r.t} ↗</a></li>)}
                 </ul>
               </div>
             )}
@@ -115,37 +96,23 @@ const TABS = TODOS.map((x) => ({ id: x.id, t: x.tab }));
         <section id={t.id === 'aires' ? 'consejos' : `${t.id}-consejos`} class="scroll-mt-16 bg-azul-noche py-16 text-white">
           <div class="mx-auto max-w-6xl px-5">
             <div class="revelar max-w-2xl">
-              <p class="text-sm font-extrabold uppercase tracking-widest text-amarillo">{t.id === 'aires' ? 'Consejos' : 'Qué hacer'}</p>
-              <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">{t.tituloFinal}</h2>
+              <h2 class=" text-3xl font-extrabold sm:text-4xl">{t.tituloFinal}</h2>
             </div>
             <ul class="mt-8 grid gap-4 md:grid-cols-2">
-              {t.mientras.map((x) => <li class="revelar flex gap-4 rounded-2xl bg-white/[.06] p-5 ring-1 ring-white/10"><span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-amarillo text-azul-noche"><Icono paths={['M5 12l5 5L20 7']} class="size-4" /></span><span class="font-semibold leading-snug">{x}</span></li>)}
+              {t.mientras.map((x) => <li class="revelar flex gap-4 rounded-xl bg-white/[.06] p-5 ring-1 ring-white/10"><span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-amarillo text-azul-noche"><Icono paths={['M5 12l5 5L20 7']} class="size-4" /></span><span class="font-semibold leading-snug">{x}</span></li>)}
             </ul>
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={cotizar(t.servicio, `Quiero ayuda con: ${t.titulo.toLowerCase()}.`)} class="rounded-full bg-amarillo px-7 py-4 text-center font-extrabold text-azul-noche transition hover:brightness-95 active:scale-[.98]">Cotizar {t.tab.toLowerCase()}</a>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Accion tipo="primaria" href={urlReservar({ servicio: t.servicio, detalle: `Quiero ayuda con: ${t.titulo.toLowerCase()}.` })}>Reservar {t.tab.toLowerCase()}</Accion>
+              <Accion tipo="enlace-claro" href={waDuda(t.titulo.toLowerCase())}>Preguntar por WhatsApp →</Accion>
             </div>
             {t.id !== 'aires' && <p class="mt-6 text-xs text-white/50">Consejos generales: cada caso se confirma con una revisión en el sitio.</p>}
           </div>
         </section>
       </div>
     ))}
-
-    <!-- Cierre -->
-    <section class="bg-azul py-14 text-white">
-      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 md:flex-row md:items-center">
-        <div>
-          <h2 class="text-3xl font-extrabold">¿Quieres que lo revisemos?</h2>
-          <p class="mt-1 text-white/80">Chequeo de aires: {rd(CHEQUEO.precio)}; {CHEQUEO.nota.toLowerCase()}</p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <a href="/cotizar/" class="rounded-full bg-amarillo px-7 py-3.5 font-extrabold text-azul-noche transition hover:brightness-95">Cotizar mi servicio</a>
-          <a href={enlaceWhatsApp('Hola, quiero que revisen mi equipo.')} class="rounded-full border border-white/40 px-7 py-3.5 font-bold transition hover:bg-white/10">Hablar por WhatsApp</a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <Pie gancho="escuelita" />
+  <Pie tema="la escuelita" />
 
   <script>
     import { grupo } from '../scripts/comun';

@@ -1,0 +1,18 @@
+---
+// Bloque de urgencia: el único sitio donde se ofrece «escribir urgencia» y «llamar». Una sola plantilla de mensaje (waUrgencia).
+import Accion from './Accion.astro';
+import Icono from './Icono.astro';
+import { waUrgencia, telefonoLlamada } from '../datos/negocio';
+const { oscuro = false } = Astro.props as { oscuro?: boolean };
+const ICONO_TEL = ['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'];
+---
+<div class:list={['flex flex-col gap-5 rounded-xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8', oscuro ? 'bg-azul-noche text-white' : 'bg-hielo']}>
+  <div class="max-w-xl">
+    <h2 class="text-2xl">¿Huele a gas, hay un corto o sin luz?</h2>
+    <p class:list={['mt-2', oscuro ? 'text-white/80' : 'text-tinta/80']}>No esperes a una cita. Cuéntanos el problema y tu sector; si no contestamos enseguida es porque estamos en un trabajo, y te respondemos apenas podamos.</p>
+  </div>
+  <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
+    <Accion tipo="primaria" href={waUrgencia}>Escribir por WhatsApp</Accion>
+    <Accion tipo={oscuro ? 'contorno-claro' : 'contorno'} href={`tel:${telefonoLlamada()}`}><Icono paths={ICONO_TEL} class="size-5" />Llamar ahora</Accion>
+  </div>
+</div>

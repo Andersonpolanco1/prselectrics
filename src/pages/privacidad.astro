@@ -3,44 +3,35 @@
 import Texto from '../layouts/Texto.astro';
 import { NEGOCIO, enlaceWhatsApp } from '../datos/negocio';
 ---
-<Texto titulo="Política de privacidad | PRS Electrics" descripcion="Qué datos usamos cuando pides una cotización, para qué y con qué servicios de terceros." h1="Política de privacidad" actualizado="30 de noviembre de 2026">
-  <p>Esta política explica qué información usamos cuando visitas este sitio o pides una cotización a {NEGOCIO.nombreLegal} («PRS Electrics»).</p>
+<Texto titulo="Política de privacidad | PRS Electrics" descripcion="Qué datos usamos cuando reservas una visita, para qué y con qué servicios de terceros." h1="Política de privacidad" actualizado="30 de noviembre de 2026">
+  <p>Esta política explica qué información usamos cuando visitas este sitio o reservas una visita con {NEGOCIO.nombreLegal} («PRS Electrics»). El sitio no guarda datos en servidores propios: no tiene cuentas, formularios con base de datos ni panel de administración.</p>
 
   <h2>Qué datos usamos</h2>
-  <p>Solo los que tú escribes en el formulario de cotización:</p>
+  <p>Solo los que tú escribes al reservar o al escribirnos por WhatsApp:</p>
   <ul>
-    <li>Tipo de servicio y servicios que necesitas, tipo de inmueble, día y franja preferidos.</li>
-    <li>Ciudad y sector, y un punto de referencia si lo escribes.</li>
-    <li>Tu nombre y tu teléfono.</li>
+    <li>El servicio que necesitas y el día y la hora que eliges.</li>
+    <li>Tu sector y una referencia para llegar, si la escribes.</li>
+    <li>Tu nombre, tu correo y tu teléfono.</li>
     <li>Un detalle del problema, si lo agregas.</li>
-    <li>Tu ubicación en el mapa, <strong>solo si decides elegirla</strong>.</li>
   </ul>
 
-  <h2>Cómo se envían y para qué se usan</h2>
-  <p>Al pulsar «Enviar por WhatsApp», <strong>guardamos tu solicitud en nuestra base de datos</strong> y se abre WhatsApp con un mensaje ya armado y un código de seguimiento. Así podemos atenderte aunque no llegues a pulsar enviar en WhatsApp. El equipo recibe un aviso interno de la nueva solicitud. Usamos tus datos únicamente para responderte, cotizar, coordinar el servicio y darte seguimiento.</p>
-  <p>La página de seguimiento solo muestra, a quien tenga el código, el estado de la solicitud, el primer nombre y los servicios pedidos; nunca tu teléfono ni tu dirección. Conservamos la solicitud mientras sea necesaria para el servicio y su garantía.</p>
-
-  <h2>Reseñas</h2>
-  <p>Si recibes un enlace para dejar una reseña, lo que escribas se publica con el nombre que elijas, tu ciudad (si la pones), tu puntuación y el servicio realizado. No publicamos tu teléfono ni tu dirección. Solo nosotros decidimos si una reseña se publica u oculta y no editamos su texto.</p>
-
-  <h2>Tu ubicación</h2>
-  <p>Si eliges una ubicación en el mapa, se agrega al mensaje como enlaces de mapas y coordenadas, para que el técnico pueda llegar. Si usas «Usar mi ubicación actual», tu navegador te pedirá permiso y puedes negarlo. Se guarda únicamente dentro de tu solicitud, para coordinar la visita.</p>
+  <h2>Cómo se usan</h2>
+  <p>Las reservas las gestiona <strong>Cal.com</strong>: el calendario recibe tus datos, nos avisa de la reserva y te envía la confirmación y los recordatorios por correo. Si prefieres escribirnos por WhatsApp, el mensaje llega a nuestro número y aplican las condiciones de WhatsApp (Meta). Usamos tus datos únicamente para responderte, coordinar el servicio y darte garantía. Conservamos la información mientras sea necesaria para ello.</p>
 
   <h2>Servicios de terceros</h2>
   <ul>
-    <li><strong>WhatsApp (Meta):</strong> al enviar el mensaje, aplican sus propias condiciones de privacidad.</li>
-    <li><strong>OpenStreetMap:</strong> al abrir el mapa o buscar un lugar, tu navegador se conecta a sus servidores para mostrar el mapa y los resultados.</li>
-    <li><strong>Vercel y Upstash:</strong> alojan el sitio y la base de datos donde se guardan las solicitudes y reseñas.</li>
-    <li><strong>Mensajería interna:</strong> el aviso de nueva solicitud para el equipo se envía por un servicio de mensajería (Telegram).</li>
+    <li><strong>Cal.com:</strong> calendario de reservas, avisos y recordatorios. Aplican sus propias condiciones de privacidad.</li>
+    <li><strong>WhatsApp (Meta):</strong> al enviar un mensaje, aplican sus propias condiciones de privacidad.</li>
+    <li><strong>Vercel:</strong> aloja las páginas del sitio.</li>
     <li><strong>Instagram:</strong> algunos enlaces y videos llevan a nuestra cuenta; al abrirlos aplican las condiciones de Instagram.</li>
   </ul>
 
   <h2>Cookies y almacenamiento</h2>
-  <p>Este sitio no usa cookies de seguimiento ni herramientas de analítica. Solo recuerda, durante tu visita, que cerraste el mensaje de ayuda del botón de WhatsApp.</p>
+  <p>Este sitio no usa cookies de seguimiento ni herramientas de analítica. El calendario de Cal.com puede usar las suyas mientras lo tengas abierto.</p>
 
-  <h2>Tus derechos y contacto</h2>
-  <p>Puedes pedirnos que eliminemos o corrijamos los datos de tu solicitud o tu reseña, y los que nos hayas enviado por WhatsApp. Escríbenos por <a href={enlaceWhatsApp('Hola, quiero consultar sobre mis datos personales.')}>WhatsApp</a>.</p>
+  <h2>Calculadoras y guías</h2>
+  <p>Las calculadoras de capacidad y consumo, y los contenidos de La escuelita (síntomas, causas y consejos), son <strong>orientativos</strong>. No sustituyen la revisión de un técnico en el lugar. Ante un riesgo eléctrico o de gas, sigue las indicaciones de seguridad y contáctanos o llama a los servicios de emergencia.</p>
 
-  <h2>Cambios</h2>
-  <p>Si esta política cambia, publicaremos la nueva versión en esta página con su fecha.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes pedirnos que eliminemos o corrijamos los datos de tu reserva y los que nos hayas enviado por WhatsApp. Escríbenos por <a href={enlaceWhatsApp('Hola, quiero consultar sobre mis datos personales.')}>WhatsApp</a>.</p>
 </Texto>

@@ -1,9 +1,8 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import vercel from '@astrojs/vercel';
 
-// Sitio estático; solo /api/* corre en el servidor (solicitudes, seguimiento, reseñas y panel).
+// Sitio 100 % estático. Las reservas las gestiona Cal.com (ver src/datos/negocio.ts).
 export default defineConfig({
-  adapter: vercel(),
+  redirects: { '/cotizar': '/reservar/' },
   vite: { plugins: [tailwindcss()] },
 });

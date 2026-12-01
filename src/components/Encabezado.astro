@@ -1,48 +1,48 @@
 ---
-// Encabezado compartido. Arriba de la página es transparente sobre la banda oscura, con el logo para fondo oscuro y texto claro;
-// al hacer scroll pasa a blanco translúcido con el logo a color (data-scrolled lo pone src/scripts/comun.ts).
-// Los enlaces a secciones de la portada llevan «/» delante para funcionar desde cualquier página.
+// Encabezado compartido. En la portada (oscura) arranca transparente con logo claro y pasa a blanco al hacer scroll (data-scrolled lo
+// pone src/scripts/comun.ts). En las páginas interiores (cabecera clara) va siempre en blanco: prop `claro`.
 import Icono from './Icono.astro';
 import Logo from './Logo.astro';
+import Accion from './Accion.astro';
 import { REDES } from '../datos/redes';
+import { urlReservar } from '../datos/negocio';
 
-type Pagina = 'precios' | 'equipos' | 'herramientas' | 'escuelita' | 'nosotros' | 'cotizar';
-const { activa } = Astro.props as { activa?: Pagina };
+type Pagina = 'precios' | 'equipos' | 'herramientas' | 'escuelita' | 'nosotros' | 'reservar';
+const { activa, claro = true } = Astro.props as { activa?: Pagina; claro?: boolean };
 
 const enlaces: { h: string; t: string; pag?: Pagina }[] = [
   { h: '/#servicios', t: 'Servicios' },
-  { h: '/escuelita/', t: 'La escuelita', pag: 'escuelita' },
   { h: '/precios/', t: 'Precios', pag: 'precios' },
   { h: '/equipos/', t: 'Equipos', pag: 'equipos' },
-  { h: '/herramientas/', t: 'Herramientas', pag: 'herramientas' },
+  { h: '/escuelita/', t: 'La escuelita', pag: 'escuelita' },
   { h: '/nosotros/', t: 'Nosotros', pag: 'nosotros' },
 ];
 const clase =
-  'rounded-full px-1 py-1 text-sm font-semibold text-white/85 transition-colors hover:text-white data-[activo=true]:text-amarillo group-data-[scrolled=true]:text-azul-oscuro group-data-[scrolled=true]:hover:text-azul group-data-[scrolled=true]:data-[activo=true]:text-azul';
+  'py-1 text-sm font-semibold text-white/85 transition-colors hover:text-white data-[activo=true]:text-amarillo group-data-[scrolled=true]:text-azul-oscuro group-data-[scrolled=true]:hover:text-azul group-data-[scrolled=true]:data-[activo=true]:text-azul';
 ---
 <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-amarillo focus:px-3 focus:py-2 focus:font-bold">Saltar al contenido</a>
 
-<header id="encabezado" data-scrolled="false" class="group fixed inset-x-0 top-0 z-40 border-b border-transparent transition-[background-color,box-shadow,border-color] duration-300 data-[scrolled=true]:border-azul/10 data-[scrolled=true]:bg-white/95 data-[scrolled=true]:shadow-sm data-[scrolled=true]:backdrop-blur-md">
+<header id="encabezado" data-scrolled={claro ? 'true' : 'false'} data-fijo={claro ? 'true' : undefined} class="group fixed inset-x-0 top-0 z-40 border-b border-transparent transition-[background-color,box-shadow,border-color] duration-300 data-[scrolled=true]:border-azul/10 data-[scrolled=true]:bg-white/95 data-[scrolled=true]:backdrop-blur-md">
   <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5">
     <a href="/" aria-label="PRS Electrics, inicio" class="relative block h-10 w-[3.15rem] shrink-0 sm:h-12 sm:w-[3.8rem]">
       <Logo fondo="oscuro" class="absolute inset-0 h-full w-full object-contain transition-opacity duration-300 group-data-[scrolled=true]:opacity-0" />
       <Logo fondo="claro" class="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300 group-data-[scrolled=true]:opacity-100" />
     </a>
-    <nav class="hidden items-center gap-6 lg:flex" aria-label="Principal">
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Principal">
       {enlaces.map((e) => e.pag
         ? <a href={e.h} data-activo={activa === e.pag ? 'true' : 'false'} aria-current={activa === e.pag ? 'page' : undefined} class={clase + ' underline-offset-8 data-[activo=true]:underline'}>{e.t}</a>
         : <a href={e.h} data-nav data-activo="false" class={clase + ' underline-offset-8 data-[activo=true]:underline'}>{e.t}</a>)}
     </nav>
-    <a href="/cotizar/" class="hidden rounded-full bg-amarillo px-5 py-2.5 text-sm font-extrabold text-azul-noche shadow-sm transition hover:brightness-95 active:scale-[.98] lg:inline-block">Cotizar</a>
+    {activa !== 'reservar' && <Accion tipo="primaria" href={urlReservar()} class="hidden !min-h-10 !px-5 !py-2 text-sm lg:inline-flex">Reservar visita</Accion>}
     <details id="menu-movil" class="relative lg:hidden">
-      <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition-colors group-data-[scrolled=true]:bg-hielo group-data-[scrolled=true]:text-azul-oscuro group-data-[scrolled=true]:ring-0" aria-label="Abrir menú">
+      <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-lg bg-white/10 text-white ring-1 ring-white/20 transition-colors group-data-[scrolled=true]:bg-hielo group-data-[scrolled=true]:text-azul-oscuro group-data-[scrolled=true]:ring-0" aria-label="Abrir menú">
         <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </summary>
-      <nav class="absolute right-0 top-14 w-64 rounded-2xl border border-azul/10 bg-white p-2 shadow-2xl" aria-label="Menú">
-        {enlaces.map((e) => <a href={e.h} class:list={['block rounded-xl px-4 py-3.5 text-base font-bold active:bg-hielo', activa && e.pag === activa ? 'bg-hielo text-azul' : 'text-azul-oscuro']}>{e.t}</a>)}
-        <a href="/cotizar/" class="mt-1 block rounded-xl bg-amarillo px-4 py-3.5 text-center text-base font-extrabold text-azul-noche">Cotizar</a>
+      <nav class="absolute right-0 top-14 w-64 rounded-xl border border-azul/10 bg-white p-2 shadow-2xl" aria-label="Menú">
+        {enlaces.map((e) => <a href={e.h} class:list={['block rounded-lg px-4 py-3.5 text-base font-bold active:bg-hielo', activa && e.pag === activa ? 'bg-hielo text-azul' : 'text-azul-oscuro']}>{e.t}</a>)}
+        {activa !== 'reservar' && <Accion tipo="primaria" href={urlReservar()} class="mt-1 w-full">Reservar visita</Accion>}
         <div class="mt-2 flex justify-center gap-2 border-t border-azul/10 pt-3">
-          {REDES.map((r) => <a href={r.enlace} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-full bg-hielo text-azul"><Icono paths={r.icono} class="size-5" /></a>)}
+          {REDES.map((r) => <a href={r.enlace} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-lg bg-hielo text-azul"><Icono paths={r.icono} class="size-5" /></a>)}
         </div>
       </nav>
     </details>

@@ -39,3 +39,33 @@ export const telefonoVisible = () => {
   const d = (NEGOCIO.telefono ? NEGOCIO.telefono.replace(/\D/g, '') : NEGOCIO.whatsapp).replace(/^1(?=\d{10}$)/, '');
   return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
 };
+
+// ---------- Reservas (Cal.com) ----------
+// POR CONFIRMAR: crear la cuenta en cal.com y un tipo de evento por categoría; aquí solo van el usuario y el «slug» de cada evento.
+// Mientras CAL_USUARIO esté vacío, /reservar/ muestra el aviso y el WhatsApp en lugar del calendario.
+export const CAL_USUARIO = ''; // p. ej. 'prselectrics'
+export const CAL_EVENTOS: Record<string, string> = {
+  climatizacion: 'visita-climatizacion',
+  electricidad: 'visita-electricidad',
+  'agua-gas': 'visita-agua-y-gas',
+  seguridad: 'visita-seguridad-y-acceso',
+};
+export const CAL_EVENTO_GENERAL = 'visita-tecnica';
+
+// ---------- Acciones: un solo lugar para los textos y destinos que se repiten ----------
+type Contexto = { categoria?: string; servicio?: string; detalle?: string };
+
+// Destino de «Reservar visita»: lleva el contexto (qué servicio mirabas) a /reservar/ para llegar con el evento ya elegido.
+export const urlReservar = ({ categoria, servicio, detalle }: Contexto = {}) => {
+  const q = new URLSearchParams();
+  if (categoria) q.set('categoria', categoria);
+  if (servicio) q.set('servicio', servicio);
+  if (detalle) q.set('detalle', detalle);
+  const s = q.toString();
+  return `/reservar/${s ? `?${s}` : ''}`;
+};
+
+// Urgencia: una sola plantilla para completar, para que el dueño reciba lo esencial sin preguntar.
+export const waUrgencia = enlaceWhatsApp('*URGENCIA*\n\n*Problema:* \n\n*Ciudad y sector:* \n\n*Nombre:* ');
+// Duda o consulta: el mensaje cita la página desde donde se escribe.
+export const waDuda = (tema: string) => enlaceWhatsApp(`Hola, tengo una duda sobre ${tema}.`);

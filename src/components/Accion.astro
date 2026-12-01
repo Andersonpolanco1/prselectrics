@@ -1,0 +1,10 @@
+---
+// Único botón/enlace de acción del sitio. Los textos y destinos que se repiten viven en src/datos/negocio.ts (urlReservar, waUrgencia, waDuda).
+//   primaria        → «Reservar visita» (amarillo; máximo una por vista)
+//   azul            → acción principal sobre fondo claro cuando el amarillo no contrasta
+//   contorno(-claro)→ acción secundaria (sobre fondo claro / oscuro)
+//   enlace(-claro)  → acción terciaria, en texto
+const { tipo = 'primaria', href, class: clase = '', externo = false } = Astro.props as { tipo?: 'primaria' | 'azul' | 'contorno' | 'contorno-claro' | 'enlace' | 'enlace-claro'; href: string; class?: string; externo?: boolean };
+const base = tipo.startsWith('enlace') ? `enlace ${tipo === 'enlace-claro' ? 'enlace-claro' : ''}` : `btn btn-${tipo}`;
+---
+<a href={href} class:list={[base, clase]} {...(externo ? { target: '_blank', rel: 'noopener' } : {})}><slot /></a>

@@ -1,82 +1,63 @@
 ---
-// Inicio: portada, servicios y enlaces de acción. Lo demás tiene su página: /cotizar/, /precios/, /equipos/, /herramientas/, /escuelita/ y /nosotros/.
+// Inicio: qué hace PRS Electrics y por qué confiar. Todo lo demás vive en su página: /precios/, /reservar/, /equipos/, /escuelita/, /nosotros/.
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
-import IconoKarateka from '../components/IconoKarateka.astro';
-import { enlaceWhatsApp, telefonoLlamada } from '../datos/negocio';
+import Accion from '../components/Accion.astro';
+import Urgencia from '../components/Urgencia.astro';
+import { urlReservar } from '../datos/negocio';
 import { CATEGORIAS, DESTACADOS, GUIAS, CORTO } from '../datos/servicios';
-import { PROVISIONAL } from '../datos/resultados';
-import { REDES } from '../datos/redes';
+import { PROVISIONAL, RESULTADOS } from '../datos/resultados';
 import { PROMOCIONES } from '../datos/promociones';
 
-// La urgencia llega con una plantilla para completar: el dueño recibe lo esencial sin preguntar.
-const wa = enlaceWhatsApp('*URGENCIA*\n\n*Problema:* \n\n*Ciudad y sector:* \n\n*Nombre:* ');
-const tel = `tel:${telefonoLlamada()}`;
-const ICONO_TEL = ['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'];
-const waGeneral = enlaceWhatsApp('Hola, quiero información de sus servicios.');
 const SLIDES = [
-  { src: '/img/hero/limpieza.webp', pos: '50% 40%', cat: 'Climatización', titulo: 'Mantenimiento y limpieza de aires', alt: 'Dos técnicos de PRS Electrics limpiando un aire acondicionado de pared' },
+  { src: '/img/hero/limpieza.webp', pos: '50% 40%', cat: 'Climatización', titulo: 'Mantenimiento y limpieza de aires acondicionados', alt: 'Dos técnicos de PRS Electrics limpiando un aire acondicionado de pared' },
   { src: '/img/hero/vacio.webp', pos: '50% 45%', cat: 'Climatización', titulo: 'Vacío y carga de gas con equipo profesional', alt: 'Unidad exterior de aire acondicionado con manómetros y equipo de vacío en una azotea' },
   { src: '/img/hero/calentador-tablero.webp', pos: '50% 45%', cat: 'Electricidad y agua', titulo: 'Calentador y tablero instalados', alt: 'Calentador de agua con su tablero eléctrico instalados en la pared' },
   { src: '/img/hero/diagnostico.webp', pos: '50% 40%', cat: 'Electricidad', titulo: 'Diagnóstico con instrumentos de medición', alt: 'Mano sosteniendo un multímetro midiendo una instalación eléctrica' },
   { src: '/img/hero/calentador.webp', pos: '50% 35%', cat: 'Agua y gas', titulo: 'Instalación de calentadores de agua', alt: 'Calentador de agua eléctrico con pantalla digital instalado' },
 ];
+// Logros de la empresa, con contador animado. Son cifras PROVISIONALES (src/datos/resultados.ts): reemplazar por las reales antes de publicar.
+const DATOS: { n: number; t: string }[] = [
+  { n: RESULTADOS.servicios, t: 'servicios realizados' },
+  { n: RESULTADOS.clientes, t: 'clientes atendidos' },
+  { n: RESULTADOS.climatizacion, t: 'trabajos de climatización' },
+  { n: RESULTADOS.electricidad, t: 'trabajos de electricidad' },
+];
 ---
 <Base
   noindex={PROVISIONAL}
-  titulo="PRS Electrics | Electricidad, aires acondicionados y más. Cotiza en línea"
-  descripcion="Instalación, mantenimiento y reparación de aires acondicionados, electricidad, inversores, plomería, calentadores y controles de acceso. Solicita tu cotización en un minuto."
+  titulo="PRS Electrics | Somos cinta negra en climatización y electricidad"
+  descripcion="Somos cinta negra en climatización y electricidad: instalación, reparación y mantenimiento de aires acondicionados e instalaciones eléctricas en viviendas, negocios y empresas, en todo el país y con precios claros. Reserva tu visita."
 >
-  <Encabezado />
+  <Encabezado claro={false} />
 
   <main id="contenido">
     <!-- Portada -->
     <section id="inicio" class="relative overflow-hidden bg-azul-noche text-white">
-      <div class="absolute inset-0 bg-[radial-gradient(60%_80%_at_85%_20%,rgba(13,76,147,.7),transparent)]" aria-hidden="true"></div>
-      <div class="rejilla absolute inset-0" aria-hidden="true"></div>
-      <div class="bajo-enc relative mx-auto grid max-w-6xl gap-10 px-5 pb-14 md:grid-cols-[1.25fr_1fr] md:items-center md:pb-24">
+      <div class="bajo-enc relative mx-auto grid max-w-6xl gap-10 px-5 pb-12 md:grid-cols-[1.2fr_1fr] md:items-center md:pb-16">
         <div>
-          <p style="--i:0" class="entra mb-5 inline-flex items-center gap-2 rounded-full bg-amarillo px-4 py-2 text-xs font-extrabold uppercase tracking-[.18em] text-azul-noche shadow-lg shadow-amarillo/20 sm:text-sm">
-            <IconoKarateka class="size-5 sm:size-6" /> Cinta negra en climatización
-          </p>
-          <h1 style="--i:1" class="entra text-balance text-[2.15rem] font-extrabold leading-[1.06] sm:text-5xl lg:text-6xl">
-            Climatización y electricidad, <span class="text-amarillo">con calidad que puedes verificar.</span>
-          </h1>
-          <p style="--i:2" class="entra mt-6 max-w-xl text-lg text-white/80">
-            Aires acondicionados, electricidad, calentadores e inversores en todo el país, con precios publicados y garantía de satisfacción.
-          </p>
-          <div style="--i:3" class="entra mt-9">
-            <a href="/cotizar/" class="inline-flex w-full items-center justify-center rounded-full bg-amarillo px-9 py-4 text-base font-extrabold text-azul-noche shadow-lg shadow-amarillo/25 transition hover:brightness-95 active:scale-[.98] sm:w-auto">Cotizar mi servicio</a>
-            <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-white/75">
-              <a href="/escuelita/#diagnostico" class="inline-flex min-h-11 items-center underline-offset-4 transition hover:text-white hover:underline">¿Tu aire falla? Mira por qué →</a>
-              <a href={wa} class="inline-flex min-h-11 items-center gap-1.5 underline-offset-4 transition hover:text-white hover:underline"><Icono paths={['M13 2 3 14h9l-1 8 10-12h-9l1-8z']} class="size-4 text-amarillo" />¿Urgencia? Escríbenos ahora</a>
-            </p>
-          </div>
-          <div style="--i:4" class="entra mt-8 border-t border-white/10 pt-5">
-            <p class="text-xs font-bold uppercase tracking-[.2em] text-white/45">Lo que hacemos</p>
-            <ul class="mt-2 flex flex-wrap text-[13px] leading-relaxed text-white/70 sm:text-sm" aria-label="Qué hacemos">
-              {['Aires acondicionados', 'Electricidad', 'Electrónica', 'Inversores', 'Plomería', 'Calentadores de agua', 'Controles de acceso'].map((x) => (
-                <li class="after:mx-2 after:text-amarillo/70 after:content-['·']">{x}</li>
-              ))}
-              <li class="font-semibold text-white/90">y más</li>
-            </ul>
+          <h1 style="--i:0" class="entra text-[2.2rem] sm:text-5xl lg:text-[3.4rem]">Somos <span class="text-amarillo">cinta negra</span> en climatización y electricidad.</h1>
+          <p style="--i:1" class="entra medida mt-6 text-lg text-white/80">Instalación, mantenimiento y reparación de aires acondicionados y electricidad para viviendas y negocios, en todo el país.</p>
+          <div style="--i:2" class="entra mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Accion tipo="primaria" href={urlReservar()}>Reservar visita</Accion>
+            <Accion tipo="enlace-claro" href="/precios/">Ver precios →</Accion>
           </div>
         </div>
-        <div style="--i:3" class="entra" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Trabajos de PRS Electrics">
-          <div class="relative aspect-[5/6] overflow-hidden rounded-3xl bg-azul-oscuro shadow-2xl shadow-black/40 ring-1 ring-white/15 sm:aspect-[4/5]">
+        <div style="--i:2" class="entra" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Trabajos de PRS Electrics">
+          <div class="relative aspect-[5/6] overflow-hidden rounded-xl bg-azul-oscuro shadow-2xl shadow-black/40 ring-1 ring-white/15 sm:aspect-[4/5]">
             {SLIDES.map((sl, i) => (
               <figure data-slide class:list={['slide absolute inset-0 transition-opacity duration-700', i === 0 ? 'activa opacity-100' : 'opacity-0']} aria-hidden={i === 0 ? 'false' : 'true'}>
                 <img src={sl.src} alt={sl.alt} width="900" height="1125" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} class="size-full object-cover" style={`object-position:${sl.pos}`} />
-                <div class="absolute inset-0 bg-gradient-to-t from-azul-noche via-azul-noche/25 to-transparent"></div>
-                <figcaption class="absolute inset-x-0 bottom-0 p-5 pb-12 sm:p-6 sm:pb-14">
-                  <span class="inline-block rounded-full bg-amarillo px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-azul-noche">{sl.cat}</span>
-                  <p class="mt-2.5 font-heading text-xl font-extrabold leading-tight text-white sm:text-2xl">{sl.titulo}</p>
+                <div class="absolute inset-0 bg-gradient-to-t from-azul-noche via-azul-noche/20 to-transparent"></div>
+                <figcaption class="absolute inset-x-0 bottom-0 p-5 pb-14 sm:p-6 sm:pb-16">
+                  <span class="dato-etiqueta !text-amarillo">{sl.cat}</span>
+                  <p class="mt-1.5 font-heading text-xl font-bold leading-tight text-white sm:text-2xl">{sl.titulo}</p>
                 </figcaption>
               </figure>
             ))}
-            <div class="absolute inset-x-5 bottom-4 flex items-center gap-3 sm:inset-x-6 sm:bottom-5">
+            <div class="absolute inset-x-5 bottom-3 flex items-center gap-2 sm:inset-x-6 sm:bottom-4">
               <div class="flex flex-1 gap-1.5" role="group" aria-label="Elegir foto">
                 {SLIDES.map((sl, i) => (
                   <button type="button" data-dot aria-label={`Foto ${i + 1}: ${sl.titulo}`} class="relative h-10 flex-1">
@@ -84,29 +65,22 @@ const SLIDES = [
                   </button>
                 ))}
               </div>
-              <button type="button" data-prev aria-label="Foto anterior" class="hidden size-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-amarillo hover:text-azul-noche sm:grid"><Icono paths={['M15 18l-6-6 6-6']} class="size-5" /></button>
-              <button type="button" data-next aria-label="Foto siguiente" class="hidden size-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-amarillo hover:text-azul-noche sm:grid"><Icono paths={['M9 18l6-6-6-6']} class="size-5" /></button>
+              <button type="button" data-pausa aria-pressed="false" aria-label="Pausar el carrusel" class="grid size-10 place-items-center rounded-lg bg-white/15 text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-amarillo hover:text-azul-noche">
+                <Icono paths={['M8 5v14', 'M16 5v14']} class="size-5" />
+              </button>
             </div>
           </div>
-        </div>      </div>
-    </section>
-
-    <!-- Compromisos: solo lo verificable. Las cifras de servicios y clientes quedan fuera hasta que sean reales (src/datos/resultados.ts) -->
-    <section class="border-b border-azul/10 bg-white" aria-label="Nuestros compromisos">
-      <ul class="mx-auto grid max-w-6xl divide-y divide-azul/10 px-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-        {[
-          ['Precios publicados', 'Tarifas de referencia a la vista, antes de escribir.', '/precios/', ['M12 2v20', 'M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6']],
-          ['Garantía de satisfacción', 'Respaldamos el trabajo; las condiciones se te detallan al confirmar.', '', ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'M9 12l2 2 4-4']],
-          ['Todo el país', 'Sin local: vamos a donde estás.', '', ['M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z', 'M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z']],
-          ['Urgencias', 'Escríbenos o llámanos; respondemos apenas podamos.', '', ['M13 2 3 14h9l-1 8 10-12h-9l1-8z']],
-        ].map(([t, d, h, ic]) => (
-          <li class="revelar py-6 sm:px-6 sm:py-7 lg:first:pl-0 lg:last:pr-0">
-            <svg class="size-6 text-azul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic.map((d2) => <path d={d2} />)}</svg>
-            <p class="mt-3 font-heading text-base font-extrabold">{h ? <a href={h} class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{t}</a> : t}</p>
-            <p class="mt-1 text-sm leading-relaxed text-tinta/65">{d}</p>
-          </li>
+        </div>
+      </div>
+      <!-- Datos clave -->
+      <dl class="relative mx-auto grid max-w-6xl grid-cols-2 border-t border-white/15 px-5 lg:grid-cols-4" aria-label="PRS Electrics en cifras">
+        {DATOS.map((d) => (
+          <div class="flex flex-col border-b border-white/10 py-5 pr-4 last:border-b-0 lg:border-b-0 lg:border-l lg:pl-5 lg:first:border-l-0 lg:first:pl-0 [&:nth-child(3)]:border-b-0 [&:nth-child(4)]:border-b-0">
+            <dd class="num order-1 whitespace-nowrap text-3xl font-bold text-amarillo sm:text-5xl">+<span data-contar={d.n}>{d.n.toLocaleString('es-DO')}</span></dd>
+            <dt class="order-2 mt-1 text-sm text-white/75">{d.t}</dt>
+          </div>
         ))}
-      </ul>
+      </dl>
     </section>
 
     <!-- Promociones: vacía hasta que haya una real (src/datos/promociones.ts) -->
@@ -114,114 +88,63 @@ const SLIDES = [
       <section id="promociones" class="bg-amarillo" aria-label="Promociones">
         <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 md:flex-row md:items-stretch">
           {PROMOCIONES.map((p) => (
-            <article data-hasta={p.hasta} class="promo flex flex-1 flex-col justify-between gap-4 rounded-2xl bg-azul-noche p-6 text-white sm:flex-row sm:items-center">
+            <article data-hasta={p.hasta} class="promo flex flex-1 flex-col justify-between gap-4 rounded-xl bg-azul-noche p-6 text-white sm:flex-row sm:items-center">
               <div>
-                {p.etiqueta && <span class="rounded-full bg-amarillo px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-azul-noche">{p.etiqueta}</span>}
-                <h3 class="mt-2 font-heading text-xl font-extrabold">{p.titulo}</h3>
+                {p.etiqueta && <span class="dato-etiqueta !text-amarillo">{p.etiqueta}</span>}
+                <h3 class="mt-1 text-xl">{p.titulo}</h3>
                 <p class="mt-1 text-white/80">{p.texto}</p>
               </div>
-              <a href={`/cotizar/?servicio=${encodeURIComponent('No estoy seguro / otro')}&detalle=${encodeURIComponent(p.detalle ?? '')}`} class="shrink-0 rounded-full bg-amarillo px-6 py-3.5 text-center font-extrabold text-azul-noche transition hover:brightness-95">Aprovechar</a>
+              <Accion tipo="primaria" href={urlReservar({ detalle: p.detalle })}>Reservar con esta promoción</Accion>
             </article>
           ))}
         </div>
       </section>
     )}
 
-    <!-- Servicios: cuatro categorías; el detalle exacto se elige en el formulario -->
-    <section id="servicios" class="mx-auto max-w-6xl px-5 py-24 md:py-28">
-      <div class="revelar max-w-2xl">
-        <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Servicios</p>
-        <h2 class="mt-3 text-balance text-3xl font-extrabold leading-tight sm:text-5xl">Cuatro especialidades. Un mismo estándar de trabajo.</h2>
-        <p class="mt-5 text-lg leading-relaxed text-tinta/70">Climatización, electricidad, agua y gas, y seguridad y acceso para viviendas y negocios, con tarifas de referencia publicadas y garantía de satisfacción.</p>
-      </div>
-      <div class="mt-14 grid gap-6 md:grid-cols-2">
+    <!-- Servicios: una fila por categoría; el servicio exacto se elige en la reserva -->
+    <section id="servicios" class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <h2 class="revelar max-w-2xl text-3xl sm:text-4xl">¿Qué necesitas resolver?</h2>
+      <p class="revelar medida mt-4 text-lg text-tinta/80">Elige la especialidad y reserva: tu visita ya queda con el servicio elegido.</p>
+      <div class="mt-10 divide-y divide-azul/15 border-y border-azul/15">
         {CATEGORIAS.map((c) => (
-          <article id={`cat-${c.id}`} class="revelar group relative flex scroll-mt-24 flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgba(6,31,63,.06),0_24px_48px_-24px_rgba(6,31,63,.3)] ring-1 ring-azul/10 transition duration-300 hover:-translate-y-1 sm:p-9">
-            <span class="grid size-12 place-items-center rounded-2xl bg-azul text-amarillo"><Icono paths={c.icono} /></span>
-            <h3 class="mt-6 font-heading text-2xl font-extrabold">{c.titulo}</h3>
-            <p class="mt-1 text-tinta/70">{c.texto}</p>
-            <ul class="mt-6 space-y-3 border-t border-azul/10 pt-6">
-              {(DESTACADOS[c.id] ?? []).map((d) => <li class="flex gap-3 leading-snug"><span class="mt-[.55rem] size-1.5 shrink-0 rounded-full bg-amarillo ring-2 ring-amarillo/30"></span>{d}</li>)}
+          <article id={`cat-${c.id}`} class="revelar grid scroll-mt-24 gap-5 py-8 md:grid-cols-[1fr_1.2fr_auto] md:items-start md:gap-10">
+            <div>
+              <h3 class="text-2xl">{c.titulo}</h3>
+              <p class="mt-2 text-tinta/80">{c.texto}</p>
+            </div>
+            <ul class="space-y-2 text-tinta/90">
+              {(DESTACADOS[c.id] ?? []).map((d) => <li class="flex gap-3"><span class="mt-[.6rem] size-1.5 shrink-0 rounded-full bg-azul"></span>{d}</li>)}
             </ul>
-            <div class="mt-auto flex flex-wrap items-center justify-between gap-x-5 gap-y-3 pt-8">
-              <a href={`/cotizar/?categoria=${c.id}`} class="rounded-full bg-azul px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-azul-oscuro active:scale-[.98]">Cotizar {CORTO[c.id] ?? c.titulo.toLowerCase()}</a>
-              {GUIAS[c.id] && <a href={GUIAS[c.id].enlace} class="inline-flex min-h-11 items-center text-sm font-bold text-azul underline-offset-4 hover:underline">{GUIAS[c.id].texto} →</a>}
+            <div class="flex flex-col items-start gap-1 md:items-end">
+              <Accion tipo="azul" href={urlReservar({ categoria: c.id })}>Reservar {CORTO[c.id] ?? c.titulo.toLowerCase()}</Accion>
+              {GUIAS[c.id] && <Accion tipo="enlace" href={GUIAS[c.id].enlace}>{GUIAS[c.id].texto} →</Accion>}
             </div>
           </article>
         ))}
       </div>
-
-      <div class="revelar mt-8 flex flex-col gap-4 rounded-3xl bg-amarillo p-7 sm:flex-row sm:items-center sm:justify-between">
-        <div class="max-w-xl">
-          <h3 class="font-heading text-xl font-extrabold text-azul-noche">¿Huele a gas, hay un corto o te quedaste sin luz?</h3>
-          <p class="mt-1 text-azul-noche/80">No esperes a una cita: escríbenos o llámanos. Si no contestamos enseguida, es porque estamos en un trabajo; te respondemos apenas podamos.</p>
-        </div>
-        <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
-          <a href={wa} class="rounded-full bg-azul-noche px-6 py-3.5 text-center font-extrabold text-white transition hover:bg-azul-oscuro">Escribir urgencia</a>
-          <a href={tel} class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-azul-noche px-6 py-3.5 font-extrabold text-azul-noche transition hover:bg-azul-noche hover:text-white"><Icono paths={ICONO_TEL} class="size-5" />Llamar</a>
-        </div>
-      </div>
     </section>
 
-    <!-- Explora: enlaces de acción hacia las demás pestañas -->
-    <section class="bg-hielo py-20 md:py-24" aria-label="Más sobre PRS Electrics">
+    <!-- Urgencia y atajos -->
+    <section class="bg-white pb-16 md:pb-24">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="revelar max-w-2xl">
-          <p class="text-sm font-extrabold uppercase tracking-[.2em] text-azul">Explora</p>
-          <h2 class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">Precios, equipos y guías, cada uno en su lugar.</h2>
-        </div>
-        <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ['Precios', 'Tarifas de instalación, mantenimiento y desinstalación de aires, y el chequeo.', '/precios/', ['M12 2v20', 'M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6']],
-            ['Equipos en venta', 'Aires, calentadores, inversores y accesorios, con instalación profesional.', '/equipos/', ['M12 22v-5', 'M9 8V2', 'M15 8V2', 'M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z']],
-            ['Calculadoras', 'Qué capacidad de aire necesita tu espacio y cuánta electricidad consume.', '/herramientas/', ['M4 4h16v16H4z', 'M8 8h8', 'M8 12h2', 'M14 12h2', 'M8 16h2', 'M14 16h2']],
-            ['La escuelita', 'Qué le pasa a tu equipo, cómo se instala bien y consejos prácticos.', '/escuelita/', ['M22 10 12 5 2 10l10 5 10-5z', 'M6 12v5c3 2 9 2 12 0v-5']],
-          ].map(([t, d, h, ic]) => (
-            <li class="revelar">
-              <a href={h} class="group flex h-full flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgba(6,31,63,.06),0_16px_36px_-20px_rgba(6,31,63,.28)] ring-1 ring-azul/10 transition duration-300 hover:-translate-y-1">
-                <svg class="size-7 text-azul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic.map((d2) => <path d={d2} />)}</svg>
-                <h3 class="mt-5 font-heading text-xl font-extrabold">{t}</h3>
-                <p class="mt-2 leading-relaxed text-tinta/70">{d}</p>
-                <span class="mt-auto pt-6 text-sm font-extrabold text-azul transition group-hover:translate-x-1">Ver más →</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p class="revelar mt-8 text-tinta/70">¿Quieres ver trabajos reales y opiniones de clientes? <a href="/nosotros/" class="font-extrabold text-azul underline underline-offset-4">Conoce a PRS Electrics →</a></p>
+        <Urgencia />
+        <p class="mt-6 text-tinta/80">¿Todavía comparando? <a href="/precios/" class="enlace">Mira las tarifas</a> o <a href="/nosotros/" class="enlace">conoce cómo trabajamos</a>.</p>
       </div>
     </section>
-
-    <!-- Cierre -->
-    <section class="bg-azul py-16 text-white">
-      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 md:flex-row md:items-center">
-        <div>
-          <p class="text-sm font-extrabold uppercase tracking-[.2em] text-amarillo">Sin pagar para reservar</p>
-          <h2 class="mt-2 text-3xl font-extrabold">Cotiza hoy. Sigue cada paso con tu código.</h2>
-          <p class="mt-1 text-white/80">Te confirmamos por WhatsApp y ves el estado de tu servicio en cualquier momento.</p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <a href="/cotizar/" class="rounded-full bg-amarillo px-7 py-3.5 font-extrabold text-azul-noche transition hover:brightness-95">Cotizar mi servicio</a>
-          <a href={waGeneral} class="rounded-full border border-white/40 px-7 py-3.5 font-bold transition hover:bg-white/10">Hablar por WhatsApp</a>
-        </div>
-      </div>
-      <div class="mx-auto mt-8 flex max-w-6xl items-center gap-3 px-5 text-sm font-semibold text-white/85">
-        <span>Síguenos en</span>
-        {REDES.filter((r) => r.id !== 'whatsapp').map((r) => <a href={r.enlace} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 font-bold text-white ring-1 ring-white/25 transition hover:bg-amarillo hover:text-azul-noche"><Icono paths={r.icono} class="size-5" />{r.texto}</a>)}
-      </div>
-    </section>
-
   </main>
 
-  <Pie />
+  <Pie tema="sus servicios" />
 
   <script>
     import '../scripts/comun';
 
-    // Carrusel de la portada: avanza solo cuando termina la barra de progreso de la foto activa (sin movimiento reducido no hay autoplay).
+    // Carrusel de la portada: avanza cuando termina la barra de la foto activa; con botón de pausa. Sin movimiento reducido no hay autoplay (CSS).
     const car = document.getElementById('carrusel') as HTMLElement;
     const slides = [...car.querySelectorAll<HTMLElement>('[data-slide]')];
     const puntos = [...car.querySelectorAll<HTMLElement>('[data-dot]')];
+    const botonPausa = car.querySelector<HTMLButtonElement>('[data-pausa]')!;
     let actual = 0;
+    let fija = false; // pausa pedida con el botón
     const ir = (n: number) => {
       actual = (n + slides.length) % slides.length;
       slides.forEach((el, i) => {
@@ -235,15 +158,36 @@ const SLIDES = [
       puntos[actual].classList.add('activa');
     };
     puntos.forEach((d, i) => d.addEventListener('click', () => ir(i)));
-    car.querySelector('[data-prev]')?.addEventListener('click', () => ir(actual - 1));
-    car.querySelector('[data-next]')?.addEventListener('click', () => ir(actual + 1));
     car.querySelectorAll('.relleno').forEach((r) => r.addEventListener('animationend', () => ir(actual + 1)));
+    botonPausa.addEventListener('click', () => {
+      fija = !fija;
+      car.classList.toggle('pausa', fija);
+      botonPausa.setAttribute('aria-pressed', String(fija));
+      botonPausa.setAttribute('aria-label', fija ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+    });
     ['pointerenter', 'focusin'].forEach((e) => car.addEventListener(e, () => car.classList.add('pausa')));
-    ['pointerleave', 'focusout'].forEach((e) => car.addEventListener(e, () => car.classList.remove('pausa')));
+    ['pointerleave', 'focusout'].forEach((e) => car.addEventListener(e, () => { if (!fija) car.classList.remove('pausa'); }));
     let x0 = 0;
-    car.addEventListener('pointerdown', (e) => { x0 = e.clientX; car.classList.add('pausa'); });
-    car.addEventListener('pointerup', (e) => { const dx = e.clientX - x0; if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1)); if (e.pointerType === 'touch') car.classList.remove('pausa'); });
+    car.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    car.addEventListener('pointerup', (e) => { const dx = e.clientX - x0; if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1)); });
     ir(0);
+
+    // Contadores: suben de 0 al valor al entrar en pantalla (sin animar con «reducir movimiento»). Sin JS se ve el valor final.
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const contar = new IntersectionObserver((es) => es.forEach((x) => {
+      if (!x.isIntersecting) return;
+      contar.unobserve(x.target);
+      const el = x.target as HTMLElement, meta = Number(el.dataset.contar);
+      if (reducir) return;
+      const t0 = performance.now(), dur = 1400;
+      const paso = (t: number) => {
+        const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(meta * e).toLocaleString('es-DO');
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }), { threshold: 0.6 });
+    document.querySelectorAll('[data-contar]').forEach((el) => contar.observe(el));
 
     // Promociones con fecha: se ocultan solas al vencer.
     document.querySelectorAll<HTMLElement>('.promo[data-hasta]').forEach((p) => { if (new Date(p.dataset.hasta + 'T23:59:59') < new Date()) p.remove(); });
