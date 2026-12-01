@@ -6,6 +6,9 @@ import Pie from '../components/Pie.astro';
 import Accion from '../components/Accion.astro';
 import CabeceraPagina from '../components/CabeceraPagina.astro';
 import { PROVISIONAL } from '../datos/resultados';
+import { TARIFA_ENERGIA, CARGO_FIJO } from '../datos/tarifa';
+const rd2 = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2 });
+const tramoTxt = (t: { desde: number; hasta: number }) => (t.hasta === Infinity ? `${t.desde + 1} kWh o más` : `${t.desde === 0 ? 0 : t.desde + 1}–${t.hasta} kWh`);
 ---
 <Base
   noindex={PROVISIONAL}
@@ -32,7 +35,7 @@ import { PROVISIONAL } from '../datos/resultados';
           <form id="f-btu" class="space-y-4 rounded-xl border border-azul/15 p-5 sm:p-7" novalidate>
             <div class="grid grid-cols-2 gap-4">
               <div><label for="btu-area" class="campo-etiqueta">Área en m²</label><input id="btu-area" class="campo" type="number" min="4" max="300" step="0.5" value="20" inputmode="decimal" /></div>
-              <div><label for="btu-personas" class="campo-etiqueta">Personas</label><input id="btu-personas" class="campo" type="number" min="1" max="30" value="2" inputmode="numeric" /></div>
+              <div><label for="btu-personas" class="campo-etiqueta">Personas <span id="btu-personas-max" class="campo-ayuda"></span></label><input id="btu-personas" class="campo" type="number" min="1" max="30" value="2" inputmode="numeric" /></div>
             </div>
             <div><label for="btu-espacio" class="campo-etiqueta">Tipo de espacio</label>
               <select id="btu-espacio" class="campo">
@@ -45,7 +48,7 @@ import { PROVISIONAL } from '../datos/resultados';
                 <option value="1" selected>Normal</option>
                 <option value="1.15">Mucho sol (ventanales, techo de zinc o último piso)</option>
               </select></div>
-            <div><label for="btu-equipos" class="campo-etiqueta">Equipos que dan calor <span class="campo-ayuda">(TV, computadoras, neveras)</span></label><input id="btu-equipos" class="campo" type="number" min="0" max="20" value="1" inputmode="numeric" /></div>
+            <div><label for="btu-equipos" class="campo-etiqueta">Equipos que dan calor <span class="campo-ayuda">(TV, computadoras, neveras)</span> <span id="btu-equipos-max" class="campo-ayuda"></span></label><input id="btu-equipos" class="campo" type="number" min="0" max="20" value="1" inputmode="numeric" /></div>
           </form>
           <div id="r-btu" class="rounded-xl bg-azul-noche p-5 text-white sm:p-7" aria-live="polite">
             <p id="btu-vacio" class="hidden text-white/80"></p>
@@ -76,14 +79,14 @@ import { PROVISIONAL } from '../datos/resultados';
                   <option value="inv">Inverter</option>
                   <option value="conv">Convencional</option>
                 </select></div>
-              <div><label for="c-seer" class="campo-etiqueta">SEER <span class="campo-ayuda">(opcional)</span></label><input id="c-seer" class="campo" type="number" min="8" max="40" step="0.5" placeholder="Ej.: 18" inputmode="decimal" /></div>
+              <div><label for="c-seer" class="campo-etiqueta">SEER <span class="campo-ayuda">(opcional)</span></label><input id="c-seer" class="campo" type="number" min="8" max="30" step="0.5" placeholder="Elige el tipo" disabled inputmode="decimal" /></div>
             </div>
             <p id="c-seer-ayuda" class="-mt-2 text-sm text-tinta/70">El SEER viene en la etiqueta del aire (entre 8 y 40). Si lo dejas vacío usamos un valor típico.</p>
             <div class="grid grid-cols-2 gap-4">
               <div><label for="c-horas" class="campo-etiqueta">Horas por día</label><input id="c-horas" class="campo" type="number" min="1" max="24" value="8" inputmode="numeric" /></div>
               <div><label for="c-dias" class="campo-etiqueta">Días al mes</label><input id="c-dias" class="campo" type="number" min="1" max="31" value="30" inputmode="numeric" /></div>
             </div>
-            <div><label for="c-tarifa" class="campo-etiqueta">Precio del kWh (RD$) <span class="campo-ayuda">(valor de ejemplo: cámbialo por el de tu factura)</span></label><input id="c-tarifa" class="campo" type="number" min="1" max="100" step="0.1" value="10" inputmode="decimal" /></div>
+            <div><label for="c-base" class="campo-etiqueta">Consumo de tu casa sin el aire <span class="campo-ayuda">(kWh al mes; está en tu factura)</span></label><input id="c-base" class="campo" type="number" min="0" max="3000" step="10" value="150" inputmode="numeric" /></div>
           </form>
           <div class="rounded-xl bg-azul-noche p-5 text-white sm:p-7" aria-live="polite">
             <p class="dato-etiqueta !text-amarillo">Consumo estimado al mes</p>
@@ -92,7 +95,17 @@ import { PROVISIONAL } from '../datos/resultados';
               <div id="c-inv-card" class="rounded-lg bg-white/10 p-4"><p class="text-sm font-bold text-white">Aire inverter <span id="c-inv-tu" class="hidden rounded bg-amarillo px-1.5 py-0.5 text-xs font-bold text-azul-noche">Tu aire</span></p><p class="num text-xs text-white/65">SEER <span id="c-inv-seer">18</span></p><p class="num mt-1 text-2xl font-bold"><span id="c-inv-kwh">—</span> kWh</p><p id="c-inv-rd" class="num text-sm text-amarillo"></p></div>
             </div>
             <p id="c-dif" class="mt-4 hidden rounded-lg bg-white/10 p-3 text-sm"></p>
-            <p class="mt-4 text-xs text-white/60">El SEER mide la eficiencia del aire: a mayor SEER, menos luz gasta. Valores típicos: convencional 13, inverter 18. Los kWh son lo que mide tu contador. El consumo real varía con el clima y el uso.</p>
+            <p id="c-escalon" class="mt-3 text-sm text-white/80"></p>
+            <div id="c-desglose" class="mt-4 space-y-4"></div>
+            <details class="mt-4 text-sm text-white/80">
+              <summary class="cursor-pointer font-bold text-white">Ver la tarifa que usamos</summary>
+              <p class="mt-2">{TARIFA_ENERGIA.distribuidora}, vigente {TARIFA_ENERGIA.vigencia}. Cada kWh se cobra según el tramo en que cae:</p>
+              <ul class="num mt-2 space-y-1">
+                {TARIFA_ENERGIA.tramos.map((t) => <li class="flex justify-between gap-4"><span>{tramoTxt(t)}</span><span>RD$ {rd2(t.precio)}</span></li>)}
+              </ul>
+              <p class="mt-2">Cargo fijo: RD$ {rd2(CARGO_FIJO[0].monto)} hasta 100 kWh y RD$ {rd2(CARGO_FIJO[1].monto)} desde 101 kWh.</p>
+            </details>
+            <p class="mt-4 text-xs text-white/60">El SEER mide la eficiencia del aire: a mayor SEER, menos luz gasta. Valores típicos: convencional 13, inverter 18. Incluye el cargo fijo; no incluye impuestos. El consumo real varía con el clima y el uso.</p>
           </div>
         </div>
       </div>
