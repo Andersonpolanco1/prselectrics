@@ -70,7 +70,7 @@ const tabla = (b: Bloque): { columnas: string[]; filas: { t: string; p: (number 
                         ) : (
                           <li class="px-4 py-3.5">
                             <p class="font-semibold">{r.t}</p>
-                            <dl class="mt-2 grid grid-cols-2 gap-x-5 gap-y-1.5">
+                            <dl class:list={["mt-2 grid gap-x-5 gap-y-1.5", t.columnas.length === 4 ? "grid-cols-2" : "grid-cols-1"]}>
                               {t.columnas.map((col, i) => (
                                 <div class="flex items-baseline justify-between gap-2 text-sm"><dt class="text-tinta/75">{col}</dt><dd class="num shrink-0 whitespace-nowrap font-bold text-azul-noche">{r.p[i] === null ? r.nota : rd(r.p[i])}</dd></div>
                               ))}
