@@ -44,12 +44,12 @@ export const telefonoVisible = () => {
 // POR CONFIRMAR: crear la cuenta en cal.com y un tipo de evento por categoría; aquí solo van el usuario y el «slug» de cada evento.
 // Mientras CAL_USUARIO esté vacío, /reservar/ muestra el aviso y el WhatsApp en lugar del calendario.
 export const CAL_USUARIO = 'prselectrics';
-// Solo las categorías que ya tienen su evento creado en Cal.com. Agregar la línea de cada una cuando exista (slug = parte final de la URL).
+// Un evento por categoría en Cal.com (slug = parte final de la URL). Si una categoría no tiene evento, /reservar/ ofrece WhatsApp en su lugar.
 export const CAL_EVENTOS: Record<string, string> = {
   climatizacion: 'visita-climatizacion',
-  // electricidad: 'visita-electricidad',
-  // 'agua-gas': 'visita-agua-y-gas',
-  // seguridad: 'visita-seguridad-y-acceso',
+  electricidad: 'visita-electricidad',
+  'agua-gas': 'visita-agua-y-gas',
+  seguridad: 'visita-seguridad-y-acceso',
 };
 export const CAL_EVENTO_GENERAL = ''; // evento «visita técnica» general (p. ej. 'visita-tecnica'); vacío = sin evento general
 
