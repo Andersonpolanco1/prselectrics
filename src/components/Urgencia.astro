@@ -8,8 +8,9 @@ const ICONO_TEL = ['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.
 ---
 <div class:list={['flex flex-col gap-5 rounded-xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8', oscuro ? 'bg-azul-noche text-white' : 'bg-hielo']}>
   <div class="max-w-xl">
-    <h2 class="text-2xl">¿Huele a gas, hay un corto o sin luz?</h2>
-    <p class:list={['mt-2', oscuro ? 'text-white/80' : 'text-tinta/80']}>No esperes a una cita. Cuéntanos el problema y tu sector; si no contestamos enseguida es porque estamos en un trabajo, y te respondemos apenas podamos.</p>
+    <h2 class="text-2xl">¿Tienes una urgencia eléctrica o de gas?</h2>
+    <p class:list={['mt-2', oscuro ? 'text-white/80' : 'text-tinta/80']}>Si hay olor a gas, chispas o un corto, no esperes a reservar: escríbenos o llámanos y te atendemos lo antes posible.</p>
+    <p class:list={['mt-2 text-sm font-semibold', oscuro ? 'text-amarillo' : 'text-azul-oscuro']}>Si huele a gas, ventila y no enciendas luces ni llamas.</p>
   </div>
   <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
     <Accion tipo="primaria" href={waUrgencia}>Escribir por WhatsApp</Accion>
