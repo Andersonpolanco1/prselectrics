@@ -17,6 +17,8 @@ if (enc) {
   menu?.addEventListener('toggle', () => {
     document.body.style.overflow = menu.open ? 'hidden' : '';
     enc.dataset.menu = String(menu.open);
+    // El menú abierto ya trae su botón de reservar: la barra inferior se esconde para no repetirlo.
+    document.documentElement.toggleAttribute('data-menu-abierto', menu.open);
     if (menu.open) enc.dataset.scrolled = 'true'; else actualizar();
   });
 }
