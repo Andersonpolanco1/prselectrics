@@ -1,0 +1,65 @@
+---
+// Fondo temático tipo «circuito»: líneas finas punteadas con ángulos rectos que unen nodos circulares con un ícono dentro
+// (climatización, electricidad, agua). Evoca las líneas eléctricas y las del refrigerante. Decorativo: no recibe clics, oculto a lectores
+// de pantalla, solo en pantallas anchas, y trazado por las franjas libres (nunca detrás del texto).
+//   por defecto = portada oscura (blanco); `claro` = cabeceras claras (azul de marca), a la derecha.
+const { claro = false } = Astro.props as { claro?: boolean };
+const ICONOS: Record<string, string[]> = {
+  copo: ['M12 2v20', 'M4.9 7l14.2 10', 'M4.9 17 19.1 7'],
+  rayo: ['M13 2 3 14h9l-1 8 10-12h-9l1-8z'],
+  gota: ['M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z'],
+  enchufe: ['M9 2v6', 'M15 2v6', 'M6 8h12v3a6 6 0 0 1-12 0z', 'M12 17v5'],
+  termo: ['M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z'],
+  ventilador: ['M12 12a2 2 0 1 0 0 .01', 'M12 10c0-4 1-7 4-7 2 0 2 3 0 5', 'M14 12c4 0 7 1 7 4 0 2-3 2-5 0', 'M12 14c0 4-1 7-4 7-2 0-2-3 0-5', 'M10 12c-4 0-7-1-7-4 0-2 3-2 5 0'],
+  llave: ['M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.1-.6-.6-2.1z'],
+};
+type Nodo = { x: number; y: number; i: keyof typeof ICONOS };
+// Cada circuito es una línea (puntos con ángulos rectos) y los nodos que van sobre ella.
+// Portada: dos circuitos con medidas fijas (en píxeles, sin escalar con la pantalla) alineados al contenedor de la página: uno arriba, entre el
+// menú y el titular, y otro abajo, entre los botones y la barra de cifras. El componente debe envolver SOLO la zona de la portada sin las cifras.
+const heroArriba = { linea: 'M0 70 H130 V45 H330 V95 H560 V60 H700', nodos: [{ x: 130, y: 45, i: 'rayo' }, { x: 330, y: 95, i: 'copo' }, { x: 560, y: 60, i: 'termo' }] as Nodo[] };
+const heroAbajo = { linea: 'M0 65 H130 V35 H330 V80 H560 V45 H700', nodos: [{ x: 130, y: 35, i: 'gota' }, { x: 330, y: 80, i: 'ventilador' }, { x: 560, y: 45, i: 'llave' }] as Nodo[] };
+const cabecera: { linea: string; nodos: Nodo[] }[] = [
+  { linea: 'M640 60 H760 V110 H900 V70 H1040 V120 H1200', nodos: [{ x: 760, y: 110, i: 'copo' }, { x: 900, y: 70, i: 'rayo' }, { x: 1040, y: 120, i: 'gota' }] },
+  { linea: 'M700 330 H830 V300 H980 V340 H1120 V310 H1200', nodos: [{ x: 830, y: 300, i: 'ventilador' }, { x: 980, y: 340, i: 'enchufe' }, { x: 1120, y: 310, i: 'termo' }] },
+];
+const circuitos = cabecera;
+const vb = '0 0 1200 400';
+---
+{claro ? (
+  <div class="pointer-events-none absolute inset-0 hidden overflow-hidden text-azul opacity-[.16] md:block" aria-hidden="true">
+    <svg viewBox={vb} preserveAspectRatio="xMidYMid slice" class="size-full" fill="none" stroke="currentColor">
+      {circuitos.map((c) => (
+        <>
+          <path d={c.linea} stroke-width="1.2" stroke-dasharray="3 6" stroke-linecap="round" stroke-linejoin="round" />
+          {c.nodos.map((n) => (
+            <g>
+              <circle cx={n.x} cy={n.y} r="20" stroke-width="1.2" fill="currentColor" fill-opacity=".12" />
+              <svg x={n.x - 10} y={n.y - 10} width="20" height="20" viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                {ICONOS[n.i].map((p) => <path d={p} />)}
+              </svg>
+            </g>
+          ))}
+        </>
+      ))}
+    </svg>
+  </div>
+) : (
+  <div class="pointer-events-none absolute inset-0 hidden overflow-hidden text-white opacity-[.14] md:block" aria-hidden="true">
+    <div class="relative mx-auto h-full max-w-6xl">
+      {[{ c: heroArriba, cls: 'top-[78px] h-[140px]' }, { c: heroAbajo, cls: 'bottom-3 h-[110px]' }].map(({ c, cls }) => (
+        <svg viewBox={`0 0 1152 ${cls.includes('140') ? 140 : 110}`} preserveAspectRatio="xMinYMid meet" class:list={['absolute inset-x-0 w-full', cls]} fill="none" stroke="currentColor">
+          <path d={c.linea} stroke-width="1.2" stroke-dasharray="3 6" stroke-linecap="round" stroke-linejoin="round" />
+          {c.nodos.map((n) => (
+            <g>
+              <circle cx={n.x} cy={n.y} r="20" stroke-width="1.2" fill="currentColor" fill-opacity=".12" />
+              <svg x={n.x - 10} y={n.y - 10} width="20" height="20" viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                {ICONOS[n.i].map((p) => <path d={p} />)}
+              </svg>
+            </g>
+          ))}
+        </svg>
+      ))}
+    </div>
+  </div>
+)}

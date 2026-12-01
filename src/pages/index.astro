@@ -6,6 +6,8 @@ import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
 import Accion from '../components/Accion.astro';
 import Urgencia from '../components/Urgencia.astro';
+import FondoIconos from '../components/FondoIconos.astro';
+import CircuitoFranja from '../components/CircuitoFranja.astro';
 import { urlReservar } from '../datos/negocio';
 import { CATEGORIAS, DESTACADOS, GUIAS, CORTO } from '../datos/servicios';
 import { PROVISIONAL, RESULTADOS } from '../datos/resultados';
@@ -35,7 +37,9 @@ const DATOS: { n: number; t: string }[] = [
 
   <main id="contenido">
     <!-- Portada -->
-    <section id="inicio" class="relative overflow-hidden bg-azul-noche text-white">
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-azul-noche from-30% via-azul-oscuro to-azul text-white">
+      <div class="relative">
+      <FondoIconos />
       <div class="bajo-enc relative mx-auto grid max-w-6xl gap-10 px-5 pb-12 md:grid-cols-[1.2fr_1fr] md:items-center md:pb-16">
         <div>
           <h1 style="--i:0" class="entra text-[2.2rem] sm:text-5xl lg:text-[3.4rem]">Somos <span class="text-amarillo">cinta negra</span> en climatización y electricidad.</h1>
@@ -45,6 +49,7 @@ const DATOS: { n: number; t: string }[] = [
             <Accion tipo="enlace-claro" href="/precios/">Ver precios →</Accion>
           </div>
         </div>
+        <CircuitoFranja class="-my-2" />
         <div style="--i:2" class="entra" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Trabajos de PRS Electrics">
           <div class="relative aspect-[5/6] overflow-hidden rounded-xl bg-azul-oscuro shadow-2xl shadow-black/40 ring-1 ring-white/15 sm:aspect-[4/5]">
             {SLIDES.map((sl, i) => (
@@ -72,6 +77,8 @@ const DATOS: { n: number; t: string }[] = [
           </div>
         </div>
       </div>
+      </div>
+      <CircuitoFranja variante={1} class="relative mx-auto max-w-6xl px-5" />
       <!-- Datos clave -->
       <dl class="relative mx-auto grid max-w-6xl grid-cols-2 border-t border-white/15 px-5 lg:grid-cols-4" aria-label="PRS Electrics en cifras">
         {DATOS.map((d) => (

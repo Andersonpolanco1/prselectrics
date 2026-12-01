@@ -1,0 +1,31 @@
+---
+// Franja de circuito para móvil (en pantallas anchas el mismo motivo va de fondo: ver FondoIconos.astro). Va en el flujo de la página,
+// así que nunca queda detrás de texto. Decorativa: oculta a lectores de pantalla.
+//   `claro` = sobre fondo claro (azul de marca); por defecto, sobre fondo oscuro (blanco). `variante` cambia el orden de los íconos.
+const { claro = false, variante = 0, class: clase = '' } = Astro.props as { claro?: boolean; variante?: 0 | 1; class?: string };
+const I: Record<string, string[]> = {
+  copo: ['M12 2v20', 'M4.9 7l14.2 10', 'M4.9 17 19.1 7'],
+  rayo: ['M13 2 3 14h9l-1 8 10-12h-9l1-8z'],
+  gota: ['M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z'],
+  enchufe: ['M9 2v6', 'M15 2v6', 'M6 8h12v3a6 6 0 0 1-12 0z', 'M12 17v5'],
+  termo: ['M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z'],
+  ventilador: ['M12 12a2 2 0 1 0 0 .01', 'M12 10c0-4 1-7 4-7 2 0 2 3 0 5', 'M14 12c4 0 7 1 7 4 0 2-3 2-5 0', 'M12 14c0 4-1 7-4 7-2 0-2-3 0-5', 'M10 12c-4 0-7-1-7-4 0-2 3-2 5 0'],
+  llave: ['M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.1-.6-.6-2.1z'],
+};
+const nodosA = [{ x: 50, y: 16, i: 'rayo' }, { x: 180, y: 44, i: 'copo' }, { x: 310, y: 18, i: 'termo' }];
+const nodosB = [{ x: 50, y: 16, i: 'gota' }, { x: 180, y: 44, i: 'ventilador' }, { x: 310, y: 18, i: 'llave' }];
+const nodos = variante === 1 ? nodosB : nodosA;
+---
+<div class:list={['pointer-events-none md:hidden', claro ? 'text-azul opacity-[.2]' : 'text-white opacity-[.18]', clase]} aria-hidden="true">
+  <svg viewBox="0 0 360 60" class="h-14 w-full" fill="none" stroke="currentColor">
+    <path d="M0 30 H50 V16 H180 V44 H310 V18 H360" stroke-width="1.2" stroke-dasharray="3 6" stroke-linecap="round" stroke-linejoin="round" />
+    {nodos.map((n) => (
+      <g>
+        <circle cx={n.x} cy={n.y} r="14" stroke-width="1.2" fill="currentColor" fill-opacity=".12" />
+        <svg x={n.x - 7} y={n.y - 7} width="14" height="14" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          {I[n.i].map((p) => <path d={p} />)}
+        </svg>
+      </g>
+    ))}
+  </svg>
+</div>
