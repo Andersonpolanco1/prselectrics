@@ -4,21 +4,56 @@
 const menu = document.getElementById('menu-movil') as HTMLDetailsElement | null;
 menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
 
-// Encabezado: pasa a blanco al bajar (las páginas con cabecera clara lo llevan siempre blanco: data-fijo).
+// Encabezado: pasa a blanco al bajar (las páginas con cabecera clara lo llevan siempre blanco: data-fijo), se compacta y gana sombra.
 const enc = document.getElementById('encabezado');
-if (enc && !enc.dataset.fijo) {
-  const sombra = () => { enc.dataset.scrolled = String(scrollY > 24); };
-  sombra();
-  addEventListener('scroll', sombra, { passive: true });
+if (enc) {
+  const actualizar = () => {
+    enc.dataset.compacto = String(scrollY > 24);
+    if (!enc.dataset.fijo && enc.dataset.menu !== 'true') enc.dataset.scrolled = String(scrollY > 24);
+  };
+  actualizar();
+  addEventListener('scroll', actualizar, { passive: true });
+  // Menú móvil a pantalla completa: bloquea el scroll del fondo y deja el encabezado en blanco mientras está abierto.
+  menu?.addEventListener('toggle', () => {
+    document.body.style.overflow = menu.open ? 'hidden' : '';
+    enc.dataset.menu = String(menu.open);
+    if (menu.open) enc.dataset.scrolled = 'true'; else actualizar();
+  });
 }
 
-// Barra inferior del móvil: se esconde mientras haya a la vista un botón principal de la propia página (así nunca se repite «Reservar visita»)
-// y aparece en cuanto el visitante lo deja atrás.
-const barra = document.getElementById('barra-movil');
-if (barra) {
-  const principales = [...document.querySelectorAll<HTMLElement>('main .btn-primaria')];
+// Indicador amarillo bajo el enlace activo del menú: se desliza al enlace con el cursor o el foco y vuelve al activo.
+const navP = document.querySelector<HTMLElement>('nav[aria-label="Principal"]');
+const indicador = document.getElementById('nav-barra');
+if (navP && indicador) {
+  const enlacesNav = [...navP.querySelectorAll<HTMLAnchorElement>('a')];
+  const poner = (a?: HTMLElement) => {
+    if (!a || !navP.offsetWidth) { indicador.style.opacity = '0'; return; }
+    const n = navP.getBoundingClientRect(), r = a.getBoundingClientRect();
+    indicador.style.opacity = '1';
+    indicador.style.width = r.width + 'px';
+    indicador.style.transform = `translateX(${r.left - n.left}px)`;
+  };
+  const volver = () => poner(enlacesNav.find((a) => a.dataset.activo === 'true'));
+  enlacesNav.forEach((a) => { a.addEventListener('mouseenter', () => poner(a)); a.addEventListener('focus', () => poner(a)); a.addEventListener('blur', volver); });
+  navP.addEventListener('mouseleave', volver);
+  new MutationObserver(volver).observe(navP, { attributes: true, subtree: true, attributeFilter: ['data-activo'] });
+  addEventListener('resize', volver);
+  document.fonts?.ready.then(volver);
+  volver();
+}
+
+// Botones «Reservar visita» fijos (barra inferior del móvil y botón del encabezado): se esconden mientras haya a la vista el botón principal
+// de reservar de la propia página (así nunca se repite) y aparecen en cuanto el visitante lo deja atrás.
+const barraMovil = document.getElementById('barra-movil');
+const encReservar = document.getElementById('enc-reservar');
+if (barraMovil || encReservar) {
+  const principales = [...document.querySelectorAll<HTMLElement>('main a.btn-primaria[href^="/reservar"]')];
   const visibles = new Set<Element>();
-  const actualizar = () => { barra.dataset.oculta = String(visibles.size > 0); };
+  const actualizar = () => {
+    const ocultar = visibles.size > 0;
+    if (barraMovil) barraMovil.dataset.oculta = String(ocultar);
+    if (encReservar) { encReservar.dataset.oculto = String(ocultar); encReservar.toggleAttribute('inert', ocultar); }
+  };
   const io = new IntersectionObserver((es) => {
     es.forEach((x) => (x.isIntersecting ? visibles.add(x.target) : visibles.delete(x.target)));
     actualizar();
@@ -31,11 +66,10 @@ if (barra) {
 const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
 const secciones = enlaces.map((a) => (a.hash ? document.querySelector(a.hash) : null)).filter(Boolean) as Element[];
 if (secciones.length) {
+  // Cada sección activa solo su propio enlace: al entrar a la franja central se marca y al salir (hacia arriba o hacia abajo) se desmarca.
   const activo = new IntersectionObserver((es) => es.forEach((x) => {
-    if (!x.isIntersecting) return;
     enlaces.forEach((a) => {
-      const on = a.hash === '#' + x.target.id;
-      a.dataset.activo = String(on);
+      if (a.hash === '#' + x.target.id) a.dataset.activo = String(x.isIntersecting);
     });
   }), { rootMargin: '-45% 0px -50% 0px' });
   secciones.forEach((s) => activo.observe(s));

@@ -14,6 +14,8 @@ export const NEGOCIO = {
   horario: '', // p. ej. «Lunes a sábado, 8:00 a. m. a 6:00 p. m.»
   instagram: 'https://www.instagram.com/prselectrics/',
   instagramUsuario: '@prselectrics',
+  // Dato real leído de la API de Meta el 2026-12-01 (5,850 seguidores y 322 publicaciones). Se muestra redondeado hacia abajo; actualizar de vez en cuando.
+  instagramSeguidores: 5800,
   // POR CONFIRMAR: otras redes. Solo se muestran si se llenan (enlace completo).
   facebook: '',
   // Clientes y servicios realizados: ver src/datos/resultados.ts (provisionales).
@@ -25,8 +27,8 @@ export const NEGOCIO = {
     { src: '/img/trabajos/inverter.webp', cat: 'Climatización', titulo: 'Aire inverter con manómetro digital', enlace: 'https://www.instagram.com/reel/Deh2pavsFdh/' },
     { src: '/img/trabajos/tarjeta.webp', cat: 'Climatización', titulo: 'Diagnóstico de la tarjeta electrónica', enlace: 'https://www.instagram.com/reel/DehceHgBubJ/' },
     { src: '/img/trabajos/panel.webp', cat: 'Electricidad', titulo: 'Revisión de breakers y cableado', enlace: 'https://www.instagram.com/reel/DczBE_9xe3D/' },
-    { src: '/img/trabajos/manometros.webp', cat: 'Climatización', titulo: 'Carga y medición con equipo profesional', enlace: NEGOCIO_IG },
-    { src: '/img/trabajos/calentador.webp', cat: 'Agua y gas', titulo: 'Calentador instalado con su breaker', enlace: NEGOCIO_IG },
+    { src: '/img/trabajos/inversor.webp', cat: 'Electricidad', titulo: 'Respaldo con inversor y baterías', enlace: 'https://www.instagram.com/reel/DfKpSOEsmdg/' },
+    { src: '/img/trabajos/calentador.webp', cat: 'Agua y gas', titulo: 'Calentador instalado con su breaker', enlace: 'https://www.instagram.com/reel/DfaP-6TPCKJ/' },
   ],
 };
 

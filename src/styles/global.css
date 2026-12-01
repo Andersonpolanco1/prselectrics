@@ -120,3 +120,7 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
 
 /* Barra inferior del móvil: oculta mientras se ve la portada, para no repetir el botón de arriba */
 .js #barra-movil[data-oculta="true"] { transform: translateY(100%); }
+
+/* Botón «Reservar visita» del encabezado: aparece al bajar de la portada, cuando ya no hay otro botón de reservar a la vista */
+#enc-reservar { transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+.js #enc-reservar[data-oculto="true"] { opacity: 0; transform: translateY(-6px); visibility: hidden; pointer-events: none; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
