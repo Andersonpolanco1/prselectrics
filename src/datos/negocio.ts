@@ -25,7 +25,7 @@ export const NEGOCIO = {
   fotos: [
     { src: '/img/trabajos/vacio-azotea.webp', cat: 'Climatización', titulo: 'Vacío del sistema en azotea', enlace: 'https://www.instagram.com/reel/De-iwksR77m/' },
     { src: '/img/trabajos/inverter.webp', cat: 'Climatización', titulo: 'Aire inverter con manómetro digital', enlace: 'https://www.instagram.com/reel/Deh2pavsFdh/' },
-    { src: '/img/trabajos/tarjeta.webp', cat: 'Climatización', titulo: 'Aires, calentadores, bombas e inversores', enlace: 'https://www.instagram.com/reel/DehceHgBubJ/' },
+    { src: '/img/trabajos/instalacion-calentador.webp', cat: 'Agua y gas', titulo: 'Lo que debe tener una buena instalación', enlace: 'https://www.instagram.com/reel/DehceHgBubJ/' },
     { src: '/img/trabajos/panel.webp', cat: 'Electricidad', titulo: 'Revisión de breakers y cableado', enlace: 'https://www.instagram.com/reel/DczBE_9xe3D/' },
     { src: '/img/trabajos/inversor.webp', cat: 'Electricidad', titulo: 'Respaldo con inversor y baterías', enlace: 'https://www.instagram.com/reel/DfKpSOEsmdg/' },
     { src: '/img/trabajos/calentador.webp', cat: 'Agua y gas', titulo: 'Calentador instalado con su breaker', enlace: 'https://www.instagram.com/reel/DfaP-6TPCKJ/' },
