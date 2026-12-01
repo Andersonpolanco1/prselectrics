@@ -33,15 +33,13 @@ const tramoTxt = (t: { desde: number; hasta: number }) => (t.hasta === Infinity 
         <!-- ¿Qué aire necesito? -->
         <div data-panel="h-btu" class="mt-6 grid gap-5 lg:grid-cols-2">
           <form id="f-btu" class="space-y-4 rounded-xl border border-azul/15 p-5 sm:p-7" novalidate>
+            <div><label for="btu-espacio" class="campo-etiqueta">¿Qué espacio vas a enfriar?</label>
+              <select id="btu-espacio" class="campo"><option value="hab-peq" data-m2="9" data-recargo="0">Habitación pequeña (≈ 9 m²)</option><option value="hab" data-m2="14" data-recargo="0">Habitación principal (≈ 14 m²)</option><option value="sala" data-m2="20" data-recargo="0" selected>Sala (≈ 20 m²)</option><option value="comedor" data-m2="12" data-recargo="0">Comedor (≈ 12 m²)</option><option value="sala-comedor" data-m2="32" data-recargo="0">Sala y comedor juntos (≈ 32 m²)</option><option value="cocina" data-m2="10" data-recargo="4000">Cocina (≈ 10 m²)</option><option value="oficina" data-m2="15" data-recargo="0">Oficina pequeña (≈ 15 m²)</option><option value="local" data-m2="40" data-recargo="0">Local comercial pequeño (≈ 40 m²)</option><option value="otro" data-m2="" data-recargo="0">Otro (escribo los m²)</option></select></div>
             <div class="grid grid-cols-2 gap-4">
-              <div><label for="btu-area" class="campo-etiqueta">Área en m²</label><input id="btu-area" class="campo" type="number" min="4" max="300" step="0.5" value="20" inputmode="decimal" /></div>
+              <div><label for="btu-area" class="campo-etiqueta">Área en m² <span class="campo-ayuda">(puedes cambiarla)</span></label><input id="btu-area" class="campo" type="number" min="4" max="300" step="0.5" value="20" inputmode="decimal" /></div>
               <div><label for="btu-personas" class="campo-etiqueta">Personas <span id="btu-personas-max" class="campo-ayuda"></span></label><input id="btu-personas" class="campo" type="number" min="1" max="30" value="2" inputmode="numeric" /></div>
             </div>
-            <div><label for="btu-espacio" class="campo-etiqueta">Tipo de espacio</label>
-              <select id="btu-espacio" class="campo">
-                <option value="0" selected>Cuarto, sala, comedor u oficina</option>
-                <option value="4000">Cocina o espacio con cocina</option>
-              </select></div>
+            <p id="btu-area-ayuda" class="-mt-2 text-sm text-tinta/70"></p>
             <div><label for="btu-sol" class="campo-etiqueta">Sol y calor</label>
               <select id="btu-sol" class="campo">
                 <option value="0.9">Poco sol (sombra, sin ventanales)</option>
@@ -57,6 +55,8 @@ const tramoTxt = (t: { desde: number; hasta: number }) => (t.hasta === Infinity 
               <p class="num mt-1 text-5xl font-bold"><span id="btu-rec">12,000</span> <span class="text-2xl">BTU</span></p>
               <p id="btu-ton" class="mt-1 text-white/80"></p>
               <p id="btu-est" class="mt-4 text-sm text-white/75"></p>
+              <p id="btu-calculo" class="num mt-2 rounded-lg bg-white/10 p-3 text-xs leading-relaxed text-white/80"></p>
+              <p id="btu-nota" class="mt-3 text-sm text-white/80"></p>
               <p id="btu-aviso" class="mt-3 hidden rounded-lg bg-white/10 p-3 text-sm"></p>
               <div class="mt-6 flex flex-col gap-2 sm:flex-row">
                 <a id="btu-cta" href="/reservar/" class="btn btn-primaria">Reservar instalación de este aire</a>

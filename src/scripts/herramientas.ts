@@ -20,14 +20,26 @@ const calcBtu = () => {
   const area = num('btu-area'), lim = limBtu(), personas = entre(num('btu-personas') || 1, ...lim.personas), equipos = entre(num('btu-equipos') || 0, ...lim.equipos);
   const vacio = document.getElementById('btu-vacio')!, res = document.getElementById('btu-res')!;
   if (!(area >= AREA[0])) { vacio.textContent = Number.isNaN(area) ? 'Escribe el área de tu espacio y verás aquí el aire recomendado.' : 'Escribe un área de al menos 4 m².'; vacio.classList.remove('hidden'); res.classList.add('hidden'); return; }
-  const cocina = parseFloat((document.getElementById('btu-espacio') as HTMLSelectElement).value);
+  const opEsp = (document.getElementById('btu-espacio') as HTMLSelectElement).selectedOptions[0];
+  const cocina = parseFloat(opEsp.dataset.recargo || '0');
   const sol = parseFloat((document.getElementById('btu-sol') as HTMLSelectElement).value);
-  const estimado = (area * 600 + Math.max(0, personas - 2) * 600 + equipos * 400 + cocina) * sol;
+  const porArea = area * 600, porPersonas = Math.max(0, personas - 2) * 600, porEquipos = equipos * 400;
+  const estimado = (porArea + porPersonas + porEquipos + cocina) * sol;
   const rec = TAMANOS.find((t) => t * 1.05 >= estimado) ?? 60000;
   vacio.classList.add('hidden'); res.classList.remove('hidden');
   document.getElementById('btu-rec')!.textContent = fmt(rec);
   document.getElementById('btu-ton')!.textContent = `≈ ${(rec / 12000).toLocaleString('es-DO', { maximumFractionDigits: 1 })} tonelada${rec === 12000 ? '' : 's'} de refrigeración`;
   document.getElementById('btu-est')!.textContent = `Tu espacio necesita unos ${fmt(estimado)} BTU. Recomendamos el tamaño de aire igual o superior más cercano.`;
+  // Cálculo explicado paso a paso, con los números del cliente
+  const partes = [`${area} m² × 600 = ${fmt(porArea)}`];
+  if (porPersonas) partes.push(`${personas - 2} persona${personas - 2 === 1 ? '' : 's'} extra × 600 = ${fmt(porPersonas)}`);
+  if (porEquipos) partes.push(`${equipos} equipo${equipos === 1 ? '' : 's'} × 400 = ${fmt(porEquipos)}`);
+  if (cocina) partes.push(`cocina = ${fmt(cocina)}`);
+  document.getElementById('btu-calculo')!.textContent = `(${partes.join(' + ')})${sol !== 1 ? ` × ${sol} de sol` : ''} = ${fmt(estimado)} BTU`;
+  const m2Tipico = parseFloat(opEsp.dataset.m2 || '0');
+  document.getElementById('btu-nota')!.textContent = m2Tipico && Math.abs(area - m2Tipico) < 0.01
+    ? `Calculado con un espacio típico de ${m2Tipico} m². Si el tuyo es más grande, aumenta los m² arriba (si es más pequeño, redúcelos): el aire recomendado cambia con el tamaño.`
+    : 'Calculado con los m² que indicaste. Si el espacio es más grande, aumenta los m²; recuerda que la regla supone techo de altura normal (unos 2.5 m).';
   const aviso = document.getElementById('btu-aviso')!;
   const grande = estimado > 36000;
   aviso.classList.toggle('hidden', !grande);
@@ -36,6 +48,12 @@ const calcBtu = () => {
   const detalle = `Quiero cotizar un aire de ${fmt(rec)} BTU (espacio de ${area} m², ${personas} persona${personas === 1 ? '' : 's'}).`;
   cta.setAttribute('href', '/reservar/?categoria=climatizacion&servicio=' + encodeURIComponent('Instalación de aires') + '&detalle=' + encodeURIComponent(detalle));
 };
+document.getElementById('btu-espacio')?.addEventListener('change', () => {
+  const m2 = (document.getElementById('btu-espacio') as HTMLSelectElement).selectedOptions[0].dataset.m2;
+  const ar = document.getElementById('btu-area') as HTMLInputElement;
+  if (m2) ar.value = m2;
+  else { ar.value = ''; ar.focus(); }
+});
 ['btu-area', 'btu-personas', 'btu-equipos', 'btu-espacio', 'btu-sol'].forEach((id) => document.getElementById(id)?.addEventListener('input', calcBtu));
 calcBtu();
 // En el celular el resultado queda debajo del formulario: al terminar de escribir el área, lo mostramos.
