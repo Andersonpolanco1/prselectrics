@@ -12,6 +12,21 @@ if (enc && !enc.dataset.fijo) {
   addEventListener('scroll', sombra, { passive: true });
 }
 
+// Barra inferior del móvil: se esconde mientras haya a la vista un botón principal de la propia página (así nunca se repite «Reservar visita»)
+// y aparece en cuanto el visitante lo deja atrás.
+const barra = document.getElementById('barra-movil');
+if (barra) {
+  const principales = [...document.querySelectorAll<HTMLElement>('main .btn-primaria')];
+  const visibles = new Set<Element>();
+  const actualizar = () => { barra.dataset.oculta = String(visibles.size > 0); };
+  const io = new IntersectionObserver((es) => {
+    es.forEach((x) => (x.isIntersecting ? visibles.add(x.target) : visibles.delete(x.target)));
+    actualizar();
+  });
+  principales.forEach((el) => io.observe(el));
+  actualizar();
+}
+
 // Enlace activo del menú según la sección visible (solo en la portada, donde existen esas secciones).
 const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
 const secciones = enlaces.map((a) => (a.hash ? document.querySelector(a.hash) : null)).filter(Boolean) as Element[];

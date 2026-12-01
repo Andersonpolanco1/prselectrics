@@ -46,9 +46,15 @@ const calendarioListo = Boolean(CAL_USUARIO);
       <div id="contexto" class="mt-6 hidden rounded-xl bg-hielo p-4 text-tinta/90"></div>
 
       {calendarioListo ? (
-        <div class="mt-6 overflow-hidden rounded-xl border border-azul/15 bg-white">
-          <iframe id="cal" title="Calendario de reservas" loading="lazy" class="block h-[44rem] w-full border-0 md:h-[48rem]" data-usuario={CAL_USUARIO} data-eventos={JSON.stringify(CAL_EVENTOS)} data-general={CAL_EVENTO_GENERAL}></iframe>
+        <>
+        <div id="cal-caja" class="mt-6 rounded-xl border border-azul/15 bg-white">
+          <div id="cal" class="min-h-[28rem] w-full" data-usuario={CAL_USUARIO} data-eventos={JSON.stringify(CAL_EVENTOS)} data-general={CAL_EVENTO_GENERAL}></div>
         </div>
+        <div id="sin-cal" class="mt-6 hidden rounded-xl border border-azul/15 bg-white p-6 sm:p-8">
+          <p id="sin-cal-texto" class="medida text-lg text-tinta/85"></p>
+          <div id="sin-cal-wa" class="mt-5 hidden"><Accion tipo="primaria" href={enlaceWhatsApp('Hola, quiero reservar una visita.\n\nServicio: \nDía que me conviene: \nCiudad y sector: \nNombre: ')}>Reservar por WhatsApp</Accion></div>
+        </div>
+        </>
       ) : (
         <div class="mt-6 rounded-xl border border-azul/15 bg-white p-6 sm:p-8">
           <h2 class="text-2xl">El calendario se abre muy pronto.</h2>
@@ -56,7 +62,7 @@ const calendarioListo = Boolean(CAL_USUARIO);
           <div class="mt-6"><Accion tipo="primaria" href={enlaceWhatsApp('Hola, quiero reservar una visita.\n\nServicio: \nDía que me conviene: \nCiudad y sector: \nNombre: ')}>Reservar por WhatsApp</Accion></div>
         </div>
       )}
-      <p class="mt-3 text-sm text-tinta/70">La reserva la gestiona Cal.com. Al reservar aceptas nuestra <a href="/privacidad/" class="enlace !min-h-0 !text-sm">política de privacidad</a>.</p>
+      <p class="mt-3 text-sm text-tinta/70">La reserva la gestiona Cal.com. Al reservar aceptas nuestra <a href="/privacidad/" class="enlace-texto">política de privacidad</a>.</p>
     </section>
 
     <section class="mx-auto grid max-w-6xl gap-12 px-5 pb-16 md:grid-cols-2 md:pb-24">
@@ -94,12 +100,44 @@ const calendarioListo = Boolean(CAL_USUARIO);
     const nombres: Record<string, string> = {};
     const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-cat]')];
     botones.forEach((b) => (nombres[b.dataset.cat!] = b.textContent!.trim()));
-    const cal = document.getElementById('cal') as HTMLIFrameElement | null;
+    const cal = document.getElementById('cal') as HTMLElement | null;
     const contexto = document.getElementById('contexto')!;
     const elegir = document.getElementById('elegir')!;
     let categoria = q.get('categoria') && nombres[q.get('categoria')!] ? q.get('categoria')! : '';
     const servicio = q.get('servicio') ?? '';
     const detalle = q.get('detalle') ?? '';
+
+    // Calendario: se usa el embed oficial de Cal.com (no un iframe fijo), que ajusta solo su altura a lo que muestra
+    // (calendario, horas y formulario) y evita el desplazamiento doble en el móvil. Se vuelve a montar solo si cambia el evento o las notas.
+    const w = window as any;
+    let montado = '';
+    const montarCal = (caja: HTMLElement, enlace: string, notas: string) => {
+      if (montado === enlace + '|' + notas) return;
+      montado = enlace + '|' + notas;
+      if (!w.Cal) {
+        // Cargador oficial de Cal.com (https://cal.com/docs/embed): crea la función Cal y carga embed.js
+        ((C: any, A: string, L: string) => {
+          const p = (a: any, ar: any) => { a.q.push(ar); };
+          const d = C.document;
+          C.Cal = C.Cal || function (...ar: any[]) {
+            const cal = C.Cal;
+            if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; }
+            if (ar[0] === L) {
+              const api: any = function (...a: any[]) { p(api, a); };
+              const ns = ar[1];
+              api.q = api.q || [];
+              if (typeof ns === 'string') { cal.ns[ns] = cal.ns[ns] || api; p(cal.ns[ns], ar); p(cal, ['initNamespace', ns]); } else p(cal, ar);
+              return;
+            }
+            p(cal, ar);
+          };
+        })(window, 'https://app.cal.com/embed/embed.js', 'init');
+        w.Cal('init', { origin: 'https://app.cal.com' });
+      }
+      caja.replaceChildren();
+      w.Cal('inline', { elementOrSelector: caja, calLink: enlace, layout: 'month_view', config: { layout: 'month_view', theme: 'light', ...(notas ? { notes: notas } : {}) } });
+      w.Cal('ui', { theme: 'light', hideEventTypeDetails: false, layout: 'month_view' });
+    };
 
     const pintar = () => {
       botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === categoria)));
@@ -109,11 +147,19 @@ const calendarioListo = Boolean(CAL_USUARIO);
       if (!cal) return;
       const eventos = JSON.parse(cal.dataset.eventos!) as Record<string, string>;
       const evento = (categoria && eventos[categoria]) || cal.dataset.general!;
+      // Sin evento para esa categoría (o sin categoría elegida): no se abre un calendario que daría error.
+      const caja = document.getElementById('cal-caja')!, sinCal = document.getElementById('sin-cal')!;
+      caja.classList.toggle('hidden', !evento);
+      sinCal.classList.toggle('hidden', !!evento);
+      if (!evento) {
+        document.getElementById('sin-cal-texto')!.textContent = categoria
+          ? 'Esta especialidad todavía no tiene calendario en línea. Cuéntanos qué necesitas y el día que te conviene por WhatsApp, y te confirmamos la visita.'
+          : 'Elige una especialidad para ver los horarios disponibles.';
+        document.getElementById('sin-cal-wa')!.classList.toggle('hidden', !categoria);
+        return;
+      }
       const notas = [servicio && 'Servicio: ' + servicio, detalle].filter(Boolean).join('\n');
-      const url = new URL(`https://cal.com/${cal.dataset.usuario}/${evento}`);
-      url.searchParams.set('layout', 'month_view');
-      if (notas) url.searchParams.set('notes', notas);
-      if (cal.src !== url.toString()) cal.src = url.toString();
+      montarCal(cal, `${cal.dataset.usuario}/${evento}`, notas);
     };
     // Sin categoría en la dirección, se pregunta primero qué se necesita.
     if (!categoria) elegir.classList.remove('hidden');

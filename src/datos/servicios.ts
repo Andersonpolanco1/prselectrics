@@ -123,10 +123,12 @@ export const DESTACADOS: Record<string, string[]> = {
   seguridad: ['Instalación de controles de acceso', 'Configuración y ajuste'],
 };
 export const CORTO: Record<string, string> = { climatizacion: 'climatización', electricidad: 'electricidad', 'agua-gas': 'agua y gas', seguridad: 'seguridad' };
+// Cada categoría con falla común enlaza a su guía de La escuelita con el MISMO gancho, para que se lea como una sola función.
+const GANCHO_ESCUELITA = '¿Algo falla? Míralo en la escuelita';
 export const GUIAS: Record<string, { texto: string; enlace: string }> = {
-  climatizacion: { texto: 'Qué le pasa a tu aire', enlace: '/escuelita/#aires' },
-  electricidad: { texto: 'Señales de que necesitas ayuda', enlace: '/escuelita/#electricidad' },
-  'agua-gas': { texto: 'Señales y qué hacer', enlace: '/escuelita/#agua-gas' },
+  climatizacion: { texto: GANCHO_ESCUELITA, enlace: '/escuelita/#aires' },
+  electricidad: { texto: GANCHO_ESCUELITA, enlace: '/escuelita/#electricidad' },
+  'agua-gas': { texto: GANCHO_ESCUELITA, enlace: '/escuelita/#agua-gas' },
 };
 
 // «Ten esto a mano»: lo que el cliente debería tener listo según la categoría que elige en el formulario (y el ejemplo del campo «cuéntanos el problema»).

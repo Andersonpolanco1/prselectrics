@@ -49,7 +49,7 @@ const li = 'inline-flex min-h-11 items-center hover:text-amarillo md:min-h-0';
 </footer>
 
 {barra && (
-  <div id="barra-movil" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_auto] gap-2 border-t border-azul/10 bg-white/95 px-3 pt-2.5 shadow-[0_-8px_24px_rgba(6,31,63,.12)] backdrop-blur transition-transform duration-300 md:hidden" style="padding-bottom:max(.65rem, env(safe-area-inset-bottom))">
+  <div id="barra-movil" data-oculta="true" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_auto] gap-2 border-t border-azul/10 bg-white/95 px-3 pt-2.5 shadow-[0_-8px_24px_rgba(6,31,63,.12)] backdrop-blur transition-transform duration-300 md:hidden" style="padding-bottom:max(.65rem, env(safe-area-inset-bottom))">
     <a href={urlReservar()} class="btn btn-primaria">Reservar visita</a>
     <a href={waDuda(tema)} aria-label="Escribir por WhatsApp" class="btn btn-azul !size-12 !p-0"><Icono paths={ICONO_WA} class="size-6" /></a>
   </div>

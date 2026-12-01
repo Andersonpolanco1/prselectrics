@@ -46,6 +46,26 @@ Sin local físico: atienden en todo el país (`zona: 'Todo el país'`). Confirma
 
 La web ya no tiene servidor: no hay panel admin, seguimiento por código ni reseñas. Las reservas son un calendario de **Cal.com** incrustado en `/reservar/`.
 
+**Propuesta de configuración (PROPUESTA mía, no datos del negocio: confirmar con el dueño antes de usarla).** Supone un técnico con una cuenta; con dos técnicos se duplica la capacidad por día.
+
+| Ajuste en Cal.com | Valor propuesto | Por qué |
+|---|---|---|
+| Días disponibles | Lunes a sábado (domingo cerrado) | Urgencias van aparte, por WhatsApp. |
+| Horario (en *Availability*) | Tres ventanas por día: 8:00–10:00, 11:00–13:00 y 14:00–16:00 | Cada ventana mide 2 h, así que ofrece un solo turno (8:00, 11:00 y 2:00 p. m.). Ajustar al horario real. |
+| Duración: Climatización | 120 min | Mantenimiento o instalación de un aire. |
+| Duración: Electricidad / Agua y gas | 90 min | Diagnóstico y reparación habitual. |
+| Duración: Seguridad y acceso | 120 min | Instalación de un control de acceso. |
+| Tiempo de traslado (buffer después de cada visita) | 45 min | Moverse entre sectores. |
+| Intervalo entre horarios | Por defecto (la duración del evento) | El máximo permitido es 120 min; los turnos se definen con las ventanas de arriba. Queda 1 h libre entre uno y otro para traslado y almuerzo. |
+| Máximo de visitas por día | 3 (en cada tipo de evento) | Es lo que cabe en la jornada; con un buffer de 45 min entre cada una. |
+| Antelación mínima | 24 horas | Igual que la regla del sitio anterior: desde mañana. |
+| Hasta cuándo se puede reservar | 30 días | Evita agendas lejanas. |
+| Confirmación | Automática (o manual, si prefiere aprobar cada una) | Ver «Dónde se ven las reservas». |
+| Preguntas obligatorias | Servicio exacto, sector, referencia, teléfono (WhatsApp) y detalle | Para llegar sabiendo qué se va a resolver. |
+| Días bloqueados | Feriados de República Dominicana | Agregarlos en su calendario. |
+
+Datos que hacen falta del dueño: horario real, cuántos técnicos hay, si trabaja los sábados y cuánto dura de verdad cada tipo de visita.
+
 Para activarlo (una sola vez):
 1. Crear la cuenta en cal.com y conectar Google Calendar.
 2. Crear **un tipo de evento por categoría** con estos *slugs* (o cambiarlos en `CAL_EVENTOS` de `src/datos/negocio.ts`): `visita-climatizacion`, `visita-electricidad`, `visita-agua-y-gas`, `visita-seguridad-y-acceso`, más `visita-tecnica` como general.

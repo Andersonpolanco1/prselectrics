@@ -107,7 +107,7 @@ const DATOS: { n: number; t: string }[] = [
       <p class="revelar medida mt-4 text-lg text-tinta/80">Elige la especialidad y reserva: tu visita ya queda con el servicio elegido.</p>
       <div class="mt-10 divide-y divide-azul/15 border-y border-azul/15">
         {CATEGORIAS.map((c) => (
-          <article id={`cat-${c.id}`} class="revelar grid scroll-mt-24 gap-5 py-8 md:grid-cols-[1fr_1.2fr_auto] md:items-start md:gap-10">
+          <article id={`cat-${c.id}`} class="revelar grid scroll-mt-24 gap-5 py-8 md:grid-cols-[1fr_1.2fr_15rem] md:items-start md:gap-10">
             <div>
               <h3 class="text-2xl">{c.titulo}</h3>
               <p class="mt-2 text-tinta/80">{c.texto}</p>
@@ -115,9 +115,9 @@ const DATOS: { n: number; t: string }[] = [
             <ul class="space-y-2 text-tinta/90">
               {(DESTACADOS[c.id] ?? []).map((d) => <li class="flex gap-3"><span class="mt-[.6rem] size-1.5 shrink-0 rounded-full bg-azul"></span>{d}</li>)}
             </ul>
-            <div class="flex flex-col items-start gap-1 md:items-end">
-              <Accion tipo="azul" href={urlReservar({ categoria: c.id })}>Reservar {CORTO[c.id] ?? c.titulo.toLowerCase()}</Accion>
-              {GUIAS[c.id] && <Accion tipo="enlace" href={GUIAS[c.id].enlace}>{GUIAS[c.id].texto} →</Accion>}
+            <div class="flex flex-col gap-1">
+              <Accion tipo="azul" class="w-full" href={urlReservar({ categoria: c.id })}>Reservar {CORTO[c.id] ?? c.titulo.toLowerCase()}</Accion>
+              {GUIAS[c.id] && <Accion tipo="enlace" class="text-sm no-underline hover:underline" href={GUIAS[c.id].enlace}>{GUIAS[c.id].texto} →</Accion>}
             </div>
           </article>
         ))}
@@ -128,7 +128,7 @@ const DATOS: { n: number; t: string }[] = [
     <section class="bg-white pb-16 md:pb-24">
       <div class="mx-auto max-w-6xl px-5">
         <Urgencia />
-        <p class="mt-6 text-tinta/80">¿Todavía comparando? <a href="/precios/" class="enlace">Mira las tarifas</a> o <a href="/nosotros/" class="enlace">conoce cómo trabajamos</a>.</p>
+        <p class="mt-6 text-tinta/80">¿Todavía comparando? <a href="/precios/" class="enlace-texto">Mira las tarifas</a> o <a href="/nosotros/" class="enlace-texto">conoce cómo trabajamos</a>.</p>
       </div>
     </section>
   </main>
